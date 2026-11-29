@@ -214,7 +214,7 @@ namespace OverSmithed.WorldMap
             _velocity = Vector3.zero;
             // Scaled time: a local pause opened meanwhile also holds the load (a scene must not load with time stopped).
             yield return new WaitForSeconds(_launchDelay);
-            if (!SceneFlow.StartLevel(node.SceneName))
+            if (!SceneFlow.StartLevel(node.Definition))
             {
                 Debug.LogWarning($"[MapWalker] Could not start {node.SceneName}.", this);
                 LevelLaunchCancelledRpc();
@@ -243,7 +243,7 @@ namespace OverSmithed.WorldMap
             LevelNode start = null;
             foreach (var node in LevelNode.All)
             {
-                if (!string.IsNullOrEmpty(SceneFlow.LastLevelScene) && node.SceneName == SceneFlow.LastLevelScene)
+                if (SceneFlow.LastLevel != null && node.Definition == SceneFlow.LastLevel)
                 {
                     start = node;
                     break;

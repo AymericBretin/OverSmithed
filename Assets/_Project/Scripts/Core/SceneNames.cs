@@ -11,7 +11,7 @@ namespace OverSmithed.Core
         public const string Lobby = "Lobby";
         public const string WorldMap = "WorldMap";
 
-        /// <summary>First level (the graybox shop). Later levels come with LevelDefinition (FLOW-6).</summary>
+        /// <summary>Scene of level 1 (Village). Levels are started from their LevelDefinition (FLOW-6), not by name.</summary>
         public const string Game = "Game";
 
         /// <summary>Story cutscene played the first time level 1 starts (UI-13).</summary>

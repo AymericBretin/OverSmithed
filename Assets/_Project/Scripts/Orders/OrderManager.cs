@@ -10,26 +10,17 @@ namespace OverSmithed.Orders
 {
     /// <summary>
     /// The customer orders of the level (in-scene NetworkObject <c>Orders</c> in a level scene). The host creates them
-    /// during the shift: <see cref="_ordersAtStart"/> at "Go!", then more and more often (<see cref="_ramp"/>, CR-16)
-    /// while there is room. Each order is an item picked in <see cref="_menu"/>, weighted by the difficulty.
+    /// during the shift: <see cref="LevelDefinition.OrdersAtStart"/> at "Go!", then more and more often
+    /// (<see cref="Ramp"/>, CR-16) while there is room. Each order is an item picked in the level's menu, weighted by
+    /// the difficulty. The menu and the rhythm come from the <see cref="LevelDefinition"/> of the shift (FLOW-6).
     /// Network: one NetworkList written by the host only; NGO copies it to every machine in the same order (a late
     /// joiner gets the whole list). Every machine raises <see cref="OrderAdded"/> / <see cref="OrderRemoved"/> and logs
     /// the changes.
     /// </summary>
     public class OrderManager : NetworkBehaviour
     {
-        [Header("Menu")]
-        [Tooltip("Items the customers of this level can order, with how often at the start and at the end of the " +
-                 "shift (the level definition will hold this list later). \"Fill weights from recipes\" below sets " +
-                 "the weights from the work of each item: simple items first, long ones later.")]
-        [SerializeField] private List<OrderMenuEntry> _menu = new();
+        [Tooltip("Menu, orders at start and difficulty ramp are set on the level (LevelDefinition of the Shift).")]
         [SerializeField] private ItemDatabase _itemDatabase;
-
-        [Header("Rhythm")]
-        [Tooltip("Orders that come in at once when the shift starts (picked at difficulty 0).")]
-        [SerializeField, Min(0)] private int _ordersAtStart = 2;
-        [Tooltip("How the orders get faster and harder during the shift.")]
-        [SerializeField] private OrderRamp _ramp = new();
 
         [Header("Delivery")]
         [SerializeField, Min(0)] private int _coinsPerOrder = 20;
@@ -85,11 +76,17 @@ namespace OverSmithed.Orders
 
         public int Count => _orders.Count;
         public Order this[int index] => _orders[index];
+        // Used when the shift has no level (a badly set test scene): default ramp, no menu.
+        private static readonly OrderRamp FallbackRamp = new();
+
+        /// <summary>The level of the shift (menu, rhythm), null when there is no shift or it has no level.</summary>
+        public LevelDefinition Level => ShiftTimer.Current != null ? ShiftTimer.Current.Level : null;
+
         /// <summary>The difficulty settings of this level (read only).</summary>
-        public OrderRamp Ramp => _ramp;
+        public OrderRamp Ramp => Level != null && Level.Ramp != null ? Level.Ramp : FallbackRamp;
 
         /// <summary>Open orders at most right now (grows with the difficulty).</summary>
-        public int MaxOrders => _ramp.MaxOpenAt(Difficulty);
+        public int MaxOrders => Ramp.MaxOpenAt(Difficulty);
 
         /// <summary>
         /// Every machine: the difficulty now, 0 (start values) to 1 (end values), from the synced shift time.
@@ -104,7 +101,7 @@ namespace OverSmithed.Orders
                 {
                     return 0f;
                 }
-                return _ramp.DifficultyAt(1f - shift.TimeLeft / shift.Duration);
+                return Ramp.DifficultyAt(1f - shift.TimeLeft / shift.Duration);
             }
         }
 
@@ -264,7 +261,8 @@ namespace OverSmithed.Orders
             _patienceClock.Value = 0d;
             _nextId = 1;
             _timer = 0f;
-            for (var i = 0; i < _ordersAtStart; i++)
+            var ordersAtStart = Level != null ? Level.OrdersAtStart : 0;
+            for (var i = 0; i < ordersAtStart; i++)
             {
                 TryAddOrder();
             }
@@ -288,7 +286,7 @@ namespace OverSmithed.Orders
                 }
             }
             // The interval of the difficulty now: the wait shrinks during the shift.
-            var interval = _ramp.IntervalAt(Difficulty);
+            var interval = Ramp.IntervalAt(Difficulty);
             _timer += Time.deltaTime;
             if (_timer < interval)
             {
@@ -308,7 +306,7 @@ namespace OverSmithed.Orders
         private bool TryAddOrder()
         {
             var difficulty = Difficulty;
-            if (_orders.Count >= _ramp.MaxOpenAt(difficulty))
+            if (_orders.Count >= Ramp.MaxOpenAt(difficulty))
             {
                 return false;
             }
@@ -317,7 +315,7 @@ namespace OverSmithed.Orders
             {
                 return false;
             }
-            var patience = _ramp.PatienceAt(difficulty);
+            var patience = Ramp.PatienceAt(difficulty);
             _orders.Add(new Order
             {
                 Id = _nextId++,
@@ -335,9 +333,15 @@ namespace OverSmithed.Orders
         /// </summary>
         private ItemDefinition PickItem(float difficulty)
         {
+            var menu = Level != null ? Level.Menu : null;
+            if (menu == null)
+            {
+                Debug.LogWarning("[Orders] The shift has no level, so no menu.", this);
+                return null;
+            }
             var total = 0f;
             var count = 0;
-            foreach (var entry in _menu)
+            foreach (var entry in menu)
             {
                 if (IsOrderable(entry))
                 {
@@ -353,7 +357,7 @@ namespace OverSmithed.Orders
             if (total <= 0f)
             {
                 var index = Random.Range(0, count);
-                foreach (var entry in _menu)
+                foreach (var entry in menu)
                 {
                     if (IsOrderable(entry) && index-- == 0)
                     {
@@ -364,7 +368,7 @@ namespace OverSmithed.Orders
             }
             var pick = Random.value * total;
             OrderMenuEntry last = null;
-            foreach (var entry in _menu)
+            foreach (var entry in menu)
             {
                 if (!IsOrderable(entry))
                 {
@@ -505,34 +509,6 @@ namespace OverSmithed.Orders
             if (IsServer && IsSpawned && _orders.Count > 0)
             {
                 RemoveOrder(_orders[0].Id);
-            }
-        }
-
-        private void OnValidate()
-        {
-            if (_menu.Count == 0)
-            {
-                Debug.LogWarning($"[Orders] '{name}': the menu is empty, no order will come.", this);
-            }
-            var startWeight = 0f;
-            foreach (var entry in _menu)
-            {
-                if (entry == null || entry.Item == null)
-                {
-                    Debug.LogWarning($"[Orders] '{name}': empty entry in the menu.", this);
-                }
-                else if (_itemDatabase != null && !_itemDatabase.TryGet(entry.Item.Id, out _))
-                {
-                    Debug.LogWarning($"[Orders] '{name}': {entry.Item.name} is not in the item database.", this);
-                }
-                else
-                {
-                    startWeight += entry.WeightStart;
-                }
-            }
-            if (_menu.Count > 0 && startWeight <= 0f)
-            {
-                Debug.LogWarning($"[Orders] '{name}': every start weight is 0, the first orders are picked at random.", this);
             }
         }
     }
