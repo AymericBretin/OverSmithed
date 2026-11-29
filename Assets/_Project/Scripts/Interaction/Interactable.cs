@@ -47,6 +47,9 @@ namespace OverSmithed.Interaction
         /// <summary>False while attached to a holder: players aim at the holder instead.</summary>
         public bool CanBeTargeted => Holder == null;
 
+        // A moving counter can make aiming and host reach follow its current item, rather than its full footprint.
+        internal System.Func<Vector3> InteractionAnchor { get; set; }
+
         private void Awake()
         {
             if (_area == null)
@@ -128,11 +131,11 @@ namespace OverSmithed.Interaction
         /// <summary>Point of the object closest to <paramref name="point"/> (world space).</summary>
         public Vector3 ClosestPoint(Vector3 point)
         {
-            return _area != null && _area.enabled ? _area.bounds.ClosestPoint(point) : transform.position;
+            return InteractionAnchor?.Invoke() ?? (_area != null && _area.enabled ? _area.bounds.ClosestPoint(point) : transform.position);
         }
 
         /// <summary>Center of the object (world space).</summary>
-        public Vector3 Center => _area != null && _area.enabled ? _area.bounds.center : transform.position;
+        public Vector3 Center => InteractionAnchor?.Invoke() ?? (_area != null && _area.enabled ? _area.bounds.center : transform.position);
 
         /// <summary>
         /// <paramref name="highlighter"/> (a local player) aims at this object. Calling it again does nothing.

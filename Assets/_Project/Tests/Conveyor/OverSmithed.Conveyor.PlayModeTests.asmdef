@@ -1,0 +1,5 @@
+{
+    "name": "OverSmithed.Conveyor.PlayModeTests",
+    "references": ["OverSmithed.Runtime", "Unity.Netcode.Runtime"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}
