@@ -1,0 +1,5 @@
+{
+    "name": "OverSmithed.PlayModeTests",
+    "references": ["OverSmithed.Runtime"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}
