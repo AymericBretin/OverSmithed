@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using OverSmithed.Levels;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -14,10 +15,10 @@ namespace OverSmithed.Core
     public class SceneFlow : MonoBehaviour
     {
         /// <summary>
-        /// Host only: the level scene started last in this session (null before the first level). The world map
-        /// walker starts on its spot when the players come back to the map.
+        /// Host only: the level started last in this session (null before the first level). The world map walker
+        /// starts on its spot when the players come back to the map.
         /// </summary>
-        public static string LastLevelScene { get; private set; }
+        public static LevelDefinition LastLevel { get; private set; }
 
         /// <summary>Host only: raised when a networked scene starts loading (the loading screen listens).</summary>
         public static event Action<string> NetworkSceneLoadStarted;
@@ -40,7 +41,7 @@ namespace OverSmithed.Core
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
-            LastLevelScene = null;
+            LastLevel = null;
             NetworkSceneLoadStarted = null;
             NetworkSceneLoadFailed = null;
             CoverBeforeLoad = null;
@@ -77,7 +78,7 @@ namespace OverSmithed.Core
 
         private void HandleServerStarted()
         {
-            LastLevelScene = null;
+            LastLevel = null;
             LoadNetworkScene(SceneNames.Lobby);
         }
 
@@ -95,14 +96,19 @@ namespace OverSmithed.Core
             return LoadNetworkScene(SceneNames.WorldMap);
         }
 
-        /// <summary>Host only: takes everyone to a level scene.</summary>
-        public static bool StartLevel(string sceneName)
+        /// <summary>Host only: takes everyone to a level (loads the scene of its LevelDefinition).</summary>
+        public static bool StartLevel(LevelDefinition level)
         {
-            if (!LoadNetworkScene(sceneName))
+            if (level == null || !level.IsBuilt)
+            {
+                Debug.LogWarning($"[SceneFlow] Could not start {(level != null ? level.name : "no level")}: no scene.");
+                return false;
+            }
+            if (!LoadNetworkScene(level.SceneName))
             {
                 return false;
             }
-            LastLevelScene = sceneName;
+            LastLevel = level;
             return true;
         }
 
