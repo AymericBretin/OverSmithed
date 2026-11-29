@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5195196557637842893}
   - component: {fileID: 335570503673860586}
   - component: {fileID: 6652068700309981925}
+  - component: {fileID: 4346382494601603989}
   m_Layer: 5
   m_Name: UICanvas_World
   m_TagString: Untagged
@@ -97,3 +98,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 695f49a5e4fd241de86fc5ae077c70b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.FaceCamera
+--- !u!114 &4346382494601603989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3243801439776536045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 939a15fad4c624828971216906033362, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.WorldUiOnTop

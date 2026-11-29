@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e83523247963a4cf1b9a0f8b0231e05a, type: 3}
+  m_Name: Item_MagicStaff
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Items.ItemDefinition
+  _id: 14
+  _displayName: Magic Staff
+  _icon: {fileID: 21300000, guid: a58ad15cbd4a14216b3c1d76fa51a5dd, type: 3}
+  _prefab: {fileID: 8877928226160218433, guid: 998816323f0c140c1b9178794edfd8a0, type: 3}

@@ -11,7 +11,7 @@ using UnityEngine;
 namespace OverSmithed.Orders
 {
     /// <summary>
-    /// Where players give finished items (CR-12). A player brings a forge tray holding one finished item: if an open
+    /// Where players give finished items (CR-12). A player brings a forge tray whose parts make a finished item: if an open
     /// order wants it, the order is completed (<see cref="OrderManager.TryDeliverItem"/>: coins for the team), the tray
     /// leaves, and a few seconds later it comes back WORN on the return counter, where worn trays pile up. A worn tray
     /// must be polished before it can be used again (CR-19). Anything else is refused and stays in the hands.
@@ -43,7 +43,7 @@ namespace OverSmithed.Orders
         }
 
         /// <summary>
-        /// Host: true if <paramref name="held"/> can be delivered now: a tray holding one finished item that an open
+        /// Host: true if <paramref name="held"/> can be delivered now: a tray whose parts make an item that an open
         /// order wants, during the shift. Asked before the player lets go of it.
         /// </summary>
         public bool CanTake(NetworkItem held)
@@ -52,7 +52,7 @@ namespace OverSmithed.Orders
             {
                 return false;
             }
-            var item = tray.SingleContent;
+            var item = tray.Result;
             var orders = OrderManager.Current;
             var shift = ShiftTimer.Current;
             if (item == null || orders == null || !orders.IsSpawned || (shift != null && shift.State != ShiftState.Playing))
@@ -80,7 +80,7 @@ namespace OverSmithed.Orders
             {
                 return false;
             }
-            var item = held.GetComponent<Tray>().SingleContent;
+            var item = held.GetComponent<Tray>().Result;
             if (!OrderManager.Current.TryDeliverItem(item.Id))
             {
                 return false;

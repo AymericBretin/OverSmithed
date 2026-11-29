@@ -28,7 +28,7 @@ namespace OverSmithed.UI
         /// Each raw material is a group, with the stations it goes through, in order (ore: furnace then anvil).
         /// The station that joins several parts (the assembly table, like the plate in Overcooked) is not shown:
         /// every order ends there, so players learn it once (Aymeric's choice).
-        /// Example, sword = blade + handle: [ore: furnace → anvil] [wood: workbench].
+        /// Example, sword = blade + strap: [ore: furnace → anvil] [leather: workbench].
         /// </summary>
         public static OrderCardData FromRecipe(ItemDefinition result, RecipeDatabase recipes)
         {

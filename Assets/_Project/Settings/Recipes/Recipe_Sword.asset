@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Crafting.RecipeDefinition
   _inputs:
   - {fileID: 11400000, guid: 85a1d4a7de7d64573bb61dcfd5849b89, type: 2}
-  - {fileID: 11400000, guid: 8e6846838729545389891d8b09855966, type: 2}
+  - {fileID: 11400000, guid: ff2e84580c8724418a6cc803f5407d96, type: 2}
   _station: 4
   _output: {fileID: 11400000, guid: 43ccbac7173a3403e91eaf79f5b65f55, type: 2}
   _workTime: 0
+  _strikes: 10

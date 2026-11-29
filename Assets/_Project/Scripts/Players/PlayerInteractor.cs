@@ -24,6 +24,10 @@ namespace OverSmithed.Players
         [SerializeField] private float _maxAngle = 70f;
         [Tooltip("The current target is kept unless another one is better by more than this: no flicker between two counters.")]
         [SerializeField] private float _switchMargin = 0.05f;
+        [Tooltip("Extra score for a target whose center is 90° off the facing direction (less for smaller angles). A " +
+                 "counter in a corner only touches the probe with its tip, as much as its two neighbours: facing it " +
+                 "diagonally, this makes it win.")]
+        [SerializeField, Min(0f)] private float _anglePenalty = 0.15f;
 
         private NetworkPlayer _player;
 
@@ -106,8 +110,11 @@ namespace OverSmithed.Players
                 return false;
             }
 
-            // Two counters side by side both touch the probe: the one whose center is nearer wins.
-            score = distance + 0.1f * Flat(interactable.Center - probe).magnitude;
+            // Two counters side by side both touch the probe: the one whose center is nearer, and more in front, wins
+            // (a corner counter faced diagonally beats its two neighbours).
+            var toCenter = Flat(interactable.Center - position);
+            var centerAngle = toCenter.sqrMagnitude > 0.0001f ? Vector3.Angle(forward, toCenter) : 0f;
+            score = distance + 0.1f * Flat(interactable.Center - probe).magnitude + _anglePenalty * (centerAngle / 90f);
             return true;
         }
 

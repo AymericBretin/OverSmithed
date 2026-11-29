@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e83523247963a4cf1b9a0f8b0231e05a, type: 3}
-  m_Name: Item_Handle
+  m_Name: Item_HammerHead
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Items.ItemDefinition
-  _id: 8
-  _displayName: Handle
-  _icon: {fileID: 21300000, guid: c4a572bc2ffd1431fb12bfa548f7ad1b, type: 3}
-  _prefab: {fileID: 1508853739416631988, guid: 2318326056894470a8b555361b29426b, type: 3}
+  _id: 18
+  _displayName: Hammer Head
+  _icon: {fileID: 21300000, guid: 8bf795d2dae22445abc9ae17d127b0ac, type: 3}
+  _prefab: {fileID: 6264218495037639704, guid: 56a1145e7639248e6a5a218378bb6612, type: 3}

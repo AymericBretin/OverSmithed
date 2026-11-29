@@ -7,12 +7,14 @@ namespace OverSmithed.Crafting
     /// The grindstone's look (CR-19), local to each machine (it reads the synced station): while someone polishes, the
     /// wheel spins up and sparks fly; the rust spots of the worn tray (children of its model named "Rust...") shrink
     /// with the progress, so the tray visibly gets cleaner; when it is done, a bright shine burst.
+    /// A hand-work look (<see cref="HandWorkEffects"/>, tool <see cref="HandTool.Polish"/>): the worker holding Use is
+    /// posed by PlayerHammerAnimation (both hands press the tray against the wheel, two passes per loop, from the
+    /// station's replicated work time); on each pass the tray is pressed hardest: a gush of sparks and a small wobble.
     /// </summary>
-    public class GrindstoneEffects : MonoBehaviour
+    public class GrindstoneEffects : HandWorkEffects
     {
         private const string RustPrefix = "Rust";
 
-        [SerializeField] private Station _station;
         [Tooltip("The wheel model: it turns around its local X axis.")]
         [SerializeField] private Transform _wheel;
         [Tooltip("Wheel speed (degrees per second) while polishing.")]
@@ -24,27 +26,56 @@ namespace OverSmithed.Crafting
         [SerializeField, Min(0f)] private float _sparkRate = 40f;
         [Tooltip("Played on the tray when it is clean again.")]
         [SerializeField] private ParticleSystem _shineBurst;
+        [Header("Passes (the worker's polishing loop)")]
+        [Tooltip("Seconds of one pass of the worker (the animation loop has two).")]
+        [SerializeField, Min(0.1f)] private float _passTime = 0.5f;
+        [Tooltip("Extra sparks thrown when the tray is pressed hardest, once per pass.")]
+        [SerializeField, Min(0)] private int _passSparks = 14;
+        [Tooltip("Small wobble of the tray on each pass (its visual only).")]
+        [SerializeField, Range(0f, 0.3f)] private float _passWobble = 0.06f;
 
         private float _spin; // 0 stopped .. 1 full speed
         private readonly Dictionary<Transform, Vector3> _rustRest = new();
         private Transform _rustOwner;
         private readonly List<Transform> _scratch = new();
 
-        private void OnEnable()
+        public override HandTool Tool => HandTool.Polish;
+
+        protected override float HoldBlowTime => _passTime;
+
+        // The middle of a pass: the hands push the tray furthest into the wheel.
+        protected override float ContactPhase => 0.5f;
+
+        protected override void OnEnable()
         {
+            base.OnEnable();
             if (_station != null)
             {
                 _station.WorkCompleted += HandleWorkCompleted;
             }
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             if (_station != null)
             {
                 _station.WorkCompleted -= HandleWorkCompleted;
             }
             RestoreRust();
+        }
+
+        protected override void OnContact()
+        {
+            if (_sparks != null && _passSparks > 0)
+            {
+                _sparks.Emit(_passSparks);
+            }
+            var item = _station.Item;
+            if (item != null && _passWobble > 0f && item.TryGetComponent<OverSmithed.Items.ItemVisualMotion>(out var motion))
+            {
+                motion.Wobble(_passWobble);
+            }
         }
 
         private void HandleWorkCompleted(Station station)
@@ -58,12 +89,13 @@ namespace OverSmithed.Crafting
             Instantiate(_shineBurst, position, Quaternion.identity);
         }
 
-        private void Update()
+        protected override void Update()
         {
             if (_station == null)
             {
                 return;
             }
+            base.Update();
             var working = _station.IsSpawned && _station.IsWorking;
             _spin = Mathf.MoveTowards(_spin, working ? 1f : 0f, Time.deltaTime / _spinUpTime);
             if (_wheel != null && _spin > 0f)

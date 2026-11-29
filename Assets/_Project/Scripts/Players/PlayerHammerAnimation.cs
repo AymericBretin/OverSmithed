@@ -6,7 +6,8 @@ namespace OverSmithed.Players
 {
     /// <summary>
     /// Every machine poses the accepted worker of a hand-work station from the station's replicated clock: the hammer
-    /// loop at the anvil, the saw loop at the workbench (<see cref="HandWorkEffects.Tool"/>). The tool is a local
+    /// loop at the anvil, the saw loop at the workbench, the polishing loop at the grindstone (no prop: both hands press
+    /// the tray against the wheel) (<see cref="HandWorkEffects.Tool"/>). The tool is a local
     /// prop, attached to the current skin's hand; neither owner input nor local animation events decide who is
     /// working. (Named after its first tool, the hammer; Ewan's anvil tests use that name.)
     /// </summary>
@@ -27,6 +28,8 @@ namespace OverSmithed.Players
         // The "Hammer" layer holds one state per tool, each driven by its own phase parameter.
         private static readonly int HammerState = Animator.StringToHash("Hammer");
         private static readonly int SawState = Animator.StringToHash("Saw");
+        private static readonly int PolishState = Animator.StringToHash("Polish");
+        private static readonly int PolishPhaseId = Animator.StringToHash("PolishPhase");
         private static readonly int PhaseId = Animator.StringToHash("HammerPhase");
         private static readonly int SawPhaseId = Animator.StringToHash("SawPhase");
 
@@ -115,14 +118,14 @@ namespace OverSmithed.Players
             if (_playing != tool || !IsWorking)
             {
                 // Start (or change) the tool's state at once: no blend from another tool's pose.
-                _animator.Play(tool == HandTool.Saw ? SawState : HammerState, _layer, 0f);
+                _animator.Play(StateFor(tool), _layer, 0f);
                 _playing = tool;
             }
             ShowProp(tool);
             IsWorking = true;
             _animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             _animator.SetLayerWeight(_layer, 1f);
-            _animator.SetFloat(tool == HandTool.Saw ? SawPhaseId : PhaseId, active.AnimationPhase);
+            _animator.SetFloat(PhaseFor(tool), active.AnimationPhase);
 
             // Face the work with the skin only: player movement and network transform remain authoritative.
             var forward = active.Station.ItemPoint.position - transform.position;
@@ -131,7 +134,21 @@ namespace OverSmithed.Players
                 _animator.transform.rotation = Quaternion.LookRotation(forward);
         }
 
-        // The prop of the tool in the hand, the other one hidden.
+        private static int StateFor(HandTool tool) => tool switch
+        {
+            HandTool.Saw => SawState,
+            HandTool.Polish => PolishState,
+            _ => HammerState,
+        };
+
+        private static int PhaseFor(HandTool tool) => tool switch
+        {
+            HandTool.Saw => SawPhaseId,
+            HandTool.Polish => PolishPhaseId,
+            _ => PhaseId,
+        };
+
+        // The prop of the tool in the hand, the others hidden (polishing: empty hands).
         private void ShowProp(HandTool tool)
         {
             if (tool == HandTool.Hammer && _hammer == null && _hammerPrefab != null)
