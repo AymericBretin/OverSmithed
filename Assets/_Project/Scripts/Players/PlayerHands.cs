@@ -237,7 +237,7 @@ namespace OverSmithed.Players
                 return;
             }
             // The target may be gone by the time the request arrives (despawned): nothing to do.
-            if (target.TryGet(out var networkObject))
+            if (target.TryGet(out var networkObject, NetworkManager))
             {
                 TryInteract(networkObject);
             }

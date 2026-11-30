@@ -148,12 +148,17 @@ namespace OverSmithed.Counters
                 return held.TryGetComponent<Tray>(out var tray) && tray.Absorb(item);
             }
 
-            var point = ItemPoint;
-            item.StopPhysics();
-            item.transform.SetPositionAndRotation(point.position, point.rotation);
+            PlaceItemAtSurface(item);
             Watch(item);
             _item.Value = item.NetworkObject;
             return true;
+        }
+
+        protected virtual void PlaceItemAtSurface(NetworkItem item)
+        {
+            var point = ItemPoint;
+            item.StopPhysics();
+            item.transform.SetPositionAndRotation(point.position, point.rotation);
         }
 
         /// <summary>False while the item lying here may not be taken (a furnace on fire). True for a plain counter.</summary>
