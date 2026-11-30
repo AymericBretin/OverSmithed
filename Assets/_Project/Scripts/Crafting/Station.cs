@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using OverSmithed.Counters;
 using OverSmithed.Players;
 using OverSmithed.Items;
+using OverSmithed.Levels;
+using OverSmithed.Orders;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -20,6 +22,11 @@ namespace OverSmithed.Crafting
     /// Network: only a small <see cref="WorkState"/> travels, written when the work starts, pauses or ends (and on each
     /// strike); every machine computes the current progress from it with the shared network clock, so the bar is
     /// smooth everywhere.
+    /// CHOICE: when the item has several recipes here (a hot ingot on the anvil: blade, axe head or hammer head), the
+    /// players pick one before working (<see cref="Choices"/>, <see cref="ChosenOutput"/>, a small menu shows them).
+    /// Only the parts useful for the level's menu are offered; the host picks first the one the oldest order needs;
+    /// a player cycles it with Throw (<see cref="CycleChoice"/>); the first strike (or the start of the work) locks it.
+    /// Network: one NetworkVariable with the id of the chosen item.
     /// </summary>
     public class Station : Counter
     {
@@ -78,6 +85,11 @@ namespace OverSmithed.Crafting
         [SerializeField, Min(0f)] private float _minStrikeInterval = 0.08f;
 
         private readonly NetworkVariable<WorkState> _work = new();
+        // The item the players chose to make from the item on the station (its id; 0 = none). Host writes.
+        private readonly NetworkVariable<int> _choice = new();
+        // Every machine: scratch lists for the recipes of the item on the station.
+        private readonly List<RecipeDefinition> _found = new();
+        private readonly List<RecipeDefinition> _choices = new();
         // Host: players holding Use on this station (hand work only).
         private readonly HashSet<PlayerWork> _workers = new();
         private readonly List<PlayerWork> _gone = new();
@@ -99,6 +111,9 @@ namespace OverSmithed.Crafting
 
         /// <summary>Every machine, tap stations: new strike(s) were made (the count, 1 or more if they came together).</summary>
         public event Action<Station, int> Struck;
+
+        /// <summary>Every machine: the chosen recipe changed (the choice menu pops).</summary>
+        public event Action<Station> ChoiceChanged;
 
         public StationKind Kind => _kind;
 
@@ -122,13 +137,74 @@ namespace OverSmithed.Crafting
         {
             get
             {
+                var choices = Choices;
+                if (choices.Count <= 1)
+                {
+                    return choices.Count == 1 ? choices[0] : null;
+                }
+                foreach (var recipe in choices)
+                {
+                    if (recipe.Output != null && recipe.Output.Id == _choice.Value)
+                    {
+                        return recipe;
+                    }
+                }
+                return choices[0];
+            }
+        }
+
+        /// <summary>
+        /// Every machine: the recipes the players can pick for the item on the station, in the database order. Only
+        /// those whose output is used by an item of the level's menu (all of them if none is, or with no level).
+        /// The list is reused: read it right away.
+        /// </summary>
+        public IReadOnlyList<RecipeDefinition> Choices
+        {
+            get
+            {
+                _choices.Clear();
                 var item = Item;
                 if (item == null || _recipes == null || item.Definition == null)
                 {
-                    return null;
+                    return _choices;
                 }
-                return _recipes.TryFind(_kind, item.Definition, out var recipe) ? recipe : null;
+                _recipes.FindAll(_kind, item.Definition, _found);
+                var level = ShiftTimer.Current != null ? ShiftTimer.Current.Level : null;
+                foreach (var recipe in _found)
+                {
+                    if (level == null || IsUsefulFor(level, recipe.Output))
+                    {
+                        _choices.Add(recipe);
+                    }
+                }
+                if (_choices.Count == 0)
+                {
+                    _choices.AddRange(_found);
+                }
+                return _choices;
             }
+        }
+
+        /// <summary>Every machine: the item the chosen recipe makes (null if nothing to make here).</summary>
+        public ItemDefinition ChosenOutput => CurrentRecipe != null ? CurrentRecipe.Output : null;
+
+        /// <summary>
+        /// Every machine: true while the players can still change what to make: several choices, no work done on this
+        /// item yet (the first strike locks it), and the shift lets players act (not during the 3-2-1 or after the end).
+        /// </summary>
+        public bool CanChoose => IsSpawned && ShiftTimer.AllowsPlayerActions && !IsWorking && Progress <= 0f
+                                 && Choices.Count > 1;
+
+        private bool IsUsefulFor(LevelDefinition level, ItemDefinition output)
+        {
+            foreach (var entry in level.Menu)
+            {
+                if (entry != null && _recipes.LeadsTo(output, entry.Item))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>Every machine: true while the work is going on.</summary>
@@ -194,6 +270,62 @@ namespace OverSmithed.Crafting
         {
             base.OnNetworkSpawn();
             _work.OnValueChanged += HandleWorkChanged;
+            _choice.OnValueChanged += HandleChoiceChanged;
+        }
+
+        private void HandleChoiceChanged(int previous, int current) => ChoiceChanged?.Invoke(this);
+
+        /// <summary>
+        /// Host: <paramref name="player"/> asks for the next choice (Throw with empty hands in front of the station).
+        /// Refused when out of reach, holding something, or once the work started. Goes round the list.
+        /// </summary>
+        public bool CycleChoice(PlayerWork player)
+        {
+            if (!IsServer || !IsSpawned || player == null || !player.CanStrikeAt(this) || !CanChoose)
+            {
+                return false;
+            }
+            var choices = Choices;
+            var current = CurrentRecipe;
+            var index = 0;
+            for (var i = 0; i < choices.Count; i++)
+            {
+                if (choices[i] == current)
+                {
+                    index = i;
+                }
+            }
+            _choice.Value = choices[(index + 1) % choices.Count].Output.Id;
+            return true;
+        }
+
+        // Host: when an item arrives, pick what the oldest open order needs (else the first choice).
+        private void PickDefaultChoice()
+        {
+            var choices = Choices;
+            if (choices.Count <= 1)
+            {
+                _choice.Value = 0;
+                return;
+            }
+            var orders = OrderManager.Current;
+            if (orders != null && orders.IsSpawned)
+            {
+                // The list is oldest first (ids grow).
+                for (var i = 0; i < orders.Count; i++)
+                {
+                    var wanted = orders.GetItem(orders[i]);
+                    foreach (var recipe in choices)
+                    {
+                        if (_recipes.LeadsTo(recipe.Output, wanted))
+                        {
+                            _choice.Value = recipe.Output.Id;
+                            return;
+                        }
+                    }
+                }
+            }
+            _choice.Value = choices[0].Output.Id;
         }
 
         protected override bool Accepts(NetworkItem item)
@@ -247,6 +379,7 @@ namespace OverSmithed.Crafting
         public override void OnNetworkDespawn()
         {
             _work.OnValueChanged -= HandleWorkChanged;
+            _choice.OnValueChanged -= HandleChoiceChanged;
             _workers.Clear();
             _activeWorker = null;
             _hostProgress = 0f;
@@ -333,10 +466,11 @@ namespace OverSmithed.Crafting
             {
                 return;
             }
-            // A new item (or none) always starts from zero.
+            // A new item (or none) always starts from zero, with a fresh choice.
             _hostProgress = 0f;
             _itemStrikes = 0;
             WriteState(false, 0f);
+            PickDefaultChoice();
             if (_autoStart)
             {
                 StartWork();

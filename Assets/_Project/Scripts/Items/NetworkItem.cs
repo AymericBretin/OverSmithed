@@ -30,6 +30,12 @@ namespace OverSmithed.Items
         [SerializeField] private BoxCollider _collider;
         [Tooltip("Small cloud played where a special item comes back after a fall.")]
         [SerializeField] private ParticleSystem _poofPrefab;
+        [Header("Landing on a full counter")]
+        [Tooltip("An item that lands on top of a counter that cannot take it (already full) is pushed off its edge at " +
+                 "this speed (m/s), toward a free side, so it never stays out of reach at the back of the counter.")]
+        [SerializeField, Min(0f)] private float _pushOffSpeed = 2.4f;
+        [Tooltip("Small hop (m/s up) given with the push, so it clears the counter's edge.")]
+        [SerializeField, Min(0f)] private float _pushOffLift = 1.4f;
 
         private readonly NetworkVariable<int> _itemId = new(ItemDefinition.NoneId);
         // Host-written copy of "thrown and still flying", so every machine can show the throw trail (2 writes per throw).
@@ -40,6 +46,8 @@ namespace OverSmithed.Items
         private int _visualItemId = ItemDefinition.NoneId;
         private bool _isThrown;
         private PlayerHands _thrower;
+        // Host: game time of the last push off a full counter (one push, then let it fly).
+        private float _lastPushOff = float.MinValue;
 
         /// <summary>The item leaves the network (destroyed, end of level). For example a counter holding it becomes empty.</summary>
         public event System.Action<NetworkItem> Despawned;
@@ -300,10 +308,23 @@ namespace OverSmithed.Items
             // Contact normals are from the counter surface, unlike Rigidbody.velocity which may already have been
             // changed by the collision solver. Hitting a counter's side or underside still bounces.
             var counter = collision.collider.GetComponentInParent<Counter>();
-            if (counter != null && counter.IsSpawned && counter.CanAccept(this) && Touches(collision, topOnly: true)
-                && counter.TryPlace(this))
+            if (counter != null && counter.IsSpawned && Touches(collision, topOnly: true))
             {
-                return;
+                if (counter.CanAccept(this) && counter.TryPlace(this))
+                {
+                    return;
+                }
+                // On top of a full counter: it would lie loose there and could slide out of reach at the back.
+                PushOffCounter(counter);
+            }
+            else if (counter == null && Touches(collision, topOnly: true))
+            {
+                // On top of the item a counter holds (a strong throw onto a full counter): the same, push it off.
+                var holder = CounterHolding(collision.collider.GetComponentInParent<NetworkItem>());
+                if (holder != null)
+                {
+                    PushOffCounter(holder);
+                }
             }
 
             if (!_isThrown)
@@ -325,6 +346,108 @@ namespace OverSmithed.Items
             // catch it. It can still be picked up normally with Interact.
             SetThrown(false);
             _thrower = null;
+        }
+
+        // Host: pushes this free item off the top of a counter that cannot take it, toward a free side (the one most
+        // toward the nearest player), so it falls on the floor within reach.
+        private void PushOffCounter(Counter counter)
+        {
+            if (Time.time - _lastPushOff < 0.3f)
+            {
+                return;
+            }
+            _lastPushOff = Time.time;
+            var direction = PushOffDirection(counter);
+            _body.linearVelocity = direction * _pushOffSpeed + Vector3.up * _pushOffLift;
+            _body.angularVelocity = Vector3.zero;
+            SetThrown(false);
+            _thrower = null;
+        }
+
+        // Host: the counter (or station) holding this item, or null (free, in hands, or no item).
+        private static Counter CounterHolding(NetworkItem item)
+        {
+            if (item == null || item.HasPhysics)
+            {
+                return null;
+            }
+            foreach (var counter in FindObjectsByType<Counter>())
+            {
+                if (counter.IsSpawned && counter.Item == item)
+                {
+                    return counter;
+                }
+            }
+            return null;
+        }
+
+        private Vector3 PushOffDirection(Counter counter)
+        {
+            var origin = counter.transform.position;
+            var size = counter.TryGetComponent<BoxCollider>(out var box)
+                ? Vector3.Scale(box.size, counter.transform.lossyScale) : Vector3.one;
+            Vector3 best = Flat(counter.transform.forward).normalized;
+            var bestScore = float.MinValue;
+            var toPlayer = DirectionToNearestPlayer(origin);
+            foreach (var side in new[] { counter.transform.forward, -counter.transform.forward,
+                         counter.transform.right, -counter.transform.right })
+            {
+                var direction = Flat(side).normalized;
+                // The cell beside the counter, at counter-top height: free if no wall or other counter is there
+                // (players and items don't count).
+                var reach = Mathf.Abs(Vector3.Dot(direction, counter.transform.right)) > 0.5f ? size.x : size.z;
+                var center = origin + direction * (reach * 0.5f + 0.5f) + Vector3.up * 0.6f;
+                if (IsBlocked(center))
+                {
+                    continue;
+                }
+                var score = toPlayer.sqrMagnitude > 0f ? Vector3.Dot(direction, toPlayer) : (side == counter.transform.forward ? 1f : 0f);
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    best = direction;
+                }
+            }
+            return best;
+        }
+
+        private bool IsBlocked(Vector3 center)
+        {
+            foreach (var hit in Physics.OverlapBox(center, new Vector3(0.3f, 0.25f, 0.3f), Quaternion.identity, ~0,
+                         QueryTriggerInteraction.Ignore))
+            {
+                if (hit.GetComponentInParent<NetworkItem>() == null && hit.GetComponentInParent<NetworkPlayer>() == null)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static Vector3 DirectionToNearestPlayer(Vector3 from)
+        {
+            var best = Vector3.zero;
+            var bestDistance = float.MaxValue;
+            foreach (var player in NetworkPlayer.Spawned)
+            {
+                if (player == null)
+                {
+                    continue;
+                }
+                var offset = Flat(player.transform.position - from);
+                if (offset.sqrMagnitude < bestDistance)
+                {
+                    bestDistance = offset.sqrMagnitude;
+                    best = offset.normalized;
+                }
+            }
+            return best;
+        }
+
+        private static Vector3 Flat(Vector3 vector)
+        {
+            vector.y = 0f;
+            return vector;
         }
 
         // True if the item really touches the other collider (not a speculative contact). topOnly: only contacts on

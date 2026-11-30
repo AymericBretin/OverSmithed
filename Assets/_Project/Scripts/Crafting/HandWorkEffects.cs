@@ -8,10 +8,12 @@ namespace OverSmithed.Crafting
     {
         Hammer = 0,
         Saw = 1,
+        /// <summary>No tool: both hands press the tray against the grindstone (hold Use).</summary>
+        Polish = 2,
     }
 
     /// <summary>
-    /// The looks of a station worked by hand (anvil, workbench): which tool the worker uses and the rhythm of the
+    /// The looks of a station worked by hand (anvil, workbench, grindstone): which tool the worker uses and the rhythm of the
     /// blows. TAP stations: each strike (<see cref="Station.Struck"/>, seen on every machine) plays one blow; when the
     /// player taps faster than a blow, the pose speeds up to catch up. HOLD stations: the rhythm comes from the
     /// station's replicated work time. Either way every machine shows the same blow at the same moment.

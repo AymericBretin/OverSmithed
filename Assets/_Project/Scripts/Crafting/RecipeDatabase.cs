@@ -18,7 +18,10 @@ namespace OverSmithed.Crafting
 
         // A plain loop: there are a few dozen recipes at most, and nothing to rebuild when one is edited.
 
-        /// <summary>"What does this station make with this item?" Returns false if nothing.</summary>
+        /// <summary>
+        /// "What does this station make with this item?" The first recipe when there are several (a station offers
+        /// them as a choice, see <see cref="FindAll"/>). Returns false if nothing.
+        /// </summary>
         public bool TryFind(StationKind station, ItemDefinition input, out RecipeDefinition recipe)
         {
             foreach (var candidate in _recipes)
@@ -50,13 +53,72 @@ namespace OverSmithed.Crafting
 
         /// <summary>
         /// True if some recipe of this station uses all of <paramref name="items"/> (maybe with more items to add).
-        /// For example blade alone on a tray: yes (blade + handle = sword).
+        /// For example blade alone on a tray: yes (blade + strap = sword).
         /// </summary>
         public bool CanStillMake(StationKind station, IReadOnlyList<ItemDefinition> items)
         {
+            return CanStillMake(station, items, null);
+        }
+
+        /// <summary>
+        /// Same, only with the recipes <paramref name="allowed"/> accepts (for example the items of the level's menu).
+        /// Null = every recipe.
+        /// </summary>
+        public bool CanStillMake(StationKind station, IReadOnlyList<ItemDefinition> items, System.Predicate<RecipeDefinition> allowed)
+        {
             foreach (var candidate in _recipes)
             {
-                if (IsUsable(candidate) && candidate.Station == station && candidate.ContainsInputs(items))
+                if (IsUsable(candidate) && candidate.Station == station && candidate.ContainsInputs(items)
+                    && (allowed == null || allowed(candidate)))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Every recipe of this station that works <paramref name="input"/> alone, in the database order (the anvil
+        /// turns a hot ingot into a blade, an axe head or a hammer head: the player picks one). Clears the list first.
+        /// </summary>
+        public void FindAll(StationKind station, ItemDefinition input, List<RecipeDefinition> into)
+        {
+            into.Clear();
+            foreach (var candidate in _recipes)
+            {
+                if (IsUsable(candidate) && candidate.Station == station && candidate.HasSingleInput(input))
+                {
+                    into.Add(candidate);
+                }
+            }
+        }
+
+        /// <summary>
+        /// True if <paramref name="part"/> is <paramref name="target"/> or is used, maybe through several steps, to make
+        /// it (an axe head leads to the axe; a blade does not).
+        /// </summary>
+        public bool LeadsTo(ItemDefinition part, ItemDefinition target)
+        {
+            return LeadsTo(part, target, 0);
+        }
+
+        private bool LeadsTo(ItemDefinition part, ItemDefinition target, int depth)
+        {
+            if (part == null || target == null || depth > 10)
+            {
+                return false;
+            }
+            if (part == target)
+            {
+                return true;
+            }
+            if (!TryFindByOutput(target, out var recipe))
+            {
+                return false;
+            }
+            foreach (var input in recipe.Inputs)
+            {
+                if (LeadsTo(part, input, depth + 1))
                 {
                     return true;
                 }
@@ -111,14 +173,44 @@ namespace OverSmithed.Crafting
             }
         }
 
+        // A work station offers every recipe of one item as a choice: never more than MaxChoicesPerItem.
+        private void WarnAboutTooManyChoices()
+        {
+            var counts = new Dictionary<(StationKind, ItemDefinition), int>();
+            foreach (var recipe in _recipes)
+            {
+                if (!IsUsable(recipe) || recipe.Station == StationKind.Tray || recipe.Inputs.Count != 1)
+                {
+                    continue;
+                }
+                var key = (recipe.Station, recipe.Inputs[0]);
+                counts[key] = counts.TryGetValue(key, out var count) ? count + 1 : 1;
+            }
+            foreach (var pair in counts)
+            {
+                if (pair.Value > MaxChoicesPerItem)
+                {
+                    Debug.LogWarning($"[RecipeDatabase] {pair.Key.Item2.name} has {pair.Value} recipes on the " +
+                                     $"{pair.Key.Item1}: {MaxChoicesPerItem} at most (the choice menu gets too heavy).", this);
+                }
+            }
+        }
+
         private static bool IsUsable(RecipeDefinition recipe)
         {
             return recipe != null && recipe.FindProblem() == null;
         }
 
 #if UNITY_EDITOR
+        /// <summary>
+        /// Most things a station may offer for one item (Aymeric's rule: the choice menu slows the rush down, 3 is the
+        /// most it can show).
+        /// </summary>
+        public const int MaxChoicesPerItem = 3;
+
         private void OnValidate()
         {
+            WarnAboutTooManyChoices();
             for (var i = 0; i < _recipes.Count; i++)
             {
                 var recipe = _recipes[i];
@@ -144,7 +236,10 @@ namespace OverSmithed.Crafting
                     {
                         Debug.LogWarning($"[RecipeDatabase] '{recipe.name}' is in the list twice.", recipe);
                     }
-                    else if (other.Station == recipe.Station && other.HasInputs(recipe.Inputs))
+                    // Same items on a work station = a choice for the players (hot ingot on the anvil: blade, axe
+                    // head, hammer head). On a forge tray the parts must say which item they make: only one.
+                    else if (other.Station == recipe.Station && recipe.Station == StationKind.Tray
+                             && other.HasInputs(recipe.Inputs))
                     {
                         Debug.LogWarning($"[RecipeDatabase] '{recipe.name}' and '{other.name}' use the same items " +
                                          $"on the same station: only '{other.name}' is used.", recipe);

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using OverSmithed.Interaction;
 using OverSmithed.Items;
+using OverSmithed.Levels;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -9,12 +10,15 @@ namespace OverSmithed.Crafting
     /// <summary>
     /// A forge tray (CR-11), like a plate in Overcooked. It is an item (carried, put on counters, dropped; never
     /// thrown) with two extras:
-    /// - parts can be put on a clean single tray; a part that can no longer make any Tray recipe with the others is
-    ///   refused; when the parts match a recipe they become its output, on the tray, with a pop;
+    /// - parts can be put on a clean single tray; a part that can no longer make an item of the level's menu with the
+    ///   others is refused. The tray KEEPS its parts (like a burger in Overcooked): while they match a Tray recipe it
+    ///   shows that recipe's item (<see cref="Result"/>, with a pop), and one more part can turn it into another item
+    ///   (axe + stick = spear). The delivery point reads <see cref="Result"/>;
     /// - clean empty trays (or worn ones) stack: one networked object shows the whole pile (<see cref="Count"/>),
     ///   and taking from a pile creates a new single tray.
     /// The host decides everything; the parts (item ids) and the pile size travel as network data, and every machine
-    /// builds the visuals itself under the item's visual (so they follow the hands and light up with the tray).
+    /// finds the result and builds the visuals itself under the item's visual (so they follow the hands and light up
+    /// with the tray).
     /// </summary>
     [RequireComponent(typeof(NetworkItem))]
     public class Tray : NetworkBehaviour
@@ -26,7 +30,9 @@ namespace OverSmithed.Crafting
         [SerializeField] private float _stackStep = 0.07f;
         [Tooltip("Distance (m) between two parts lying side by side on the tray (along its width).")]
         [SerializeField] private float _contentsSpacing = 0.2f;
-        [Header("Pop when the parts become the final item")]
+        [Tooltip("The parts never take more than this (m) across the tray: with many parts they get closer.")]
+        [SerializeField, Min(0f)] private float _contentsMaxWidth = 0.4f;
+        [Header("Pop when the parts make an item")]
         [SerializeField] private float _popScale = 1.3f;
         [SerializeField, Min(0.01f)] private float _popTime = 0.3f;
         [Tooltip("Optional burst of 3D sparks where the final item appears.")]
@@ -41,6 +47,8 @@ namespace OverSmithed.Crafting
         private bool _dirty;
         private ItemDefinition _shownDefinition;
         private float _popLeft;
+        private bool _popOnRebuild;
+        private ItemDefinition _result;
         private readonly List<ItemDefinition> _scratch = new();
 
         /// <summary>Number of trays in this pile (1 = a single tray).</summary>
@@ -53,11 +61,13 @@ namespace OverSmithed.Crafting
         public bool IsWorn => _config != null && _item != null && _item.Definition == _config.WornTray;
 
         /// <summary>
-        /// Every machine: the only item lying on the tray (for example the finished sword to deliver, CR-12), or null
-        /// if the tray is empty or holds several parts.
+        /// Every machine: the item the parts on the tray make (a Tray recipe with exactly these parts, for example the
+        /// sword to deliver), or null if they make nothing (yet).
         /// </summary>
-        public ItemDefinition SingleContent => _contents.Count == 1 && _config != null && _config.Items != null
-            ? _config.Items.Get(_contents[0]) : null;
+        public ItemDefinition Result => _result;
+
+        /// <summary>Number of parts lying on the tray.</summary>
+        public int PartCount => _contents.Count;
 
         private void Awake()
         {
@@ -70,6 +80,7 @@ namespace OverSmithed.Crafting
         {
             _contents.OnListChanged += HandleContentsChanged;
             _count.OnValueChanged += HandleCountChanged;
+            _result = FindResult();
             _dirty = true;
         }
 
@@ -98,7 +109,10 @@ namespace OverSmithed.Crafting
             return CanAdd(incoming.Definition);
         }
 
-        /// <summary>Host: true if this part can be put on the tray now.</summary>
+        /// <summary>
+        /// Host: true if this part can be put on the tray now: with the parts already here, it can still make an item
+        /// of the level's menu (any Tray recipe in a scene with no level).
+        /// </summary>
         public bool CanAdd(ItemDefinition part)
         {
             if (part == null || !IsClean || Count != 1 || _config.Recipes == null)
@@ -107,12 +121,29 @@ namespace OverSmithed.Crafting
             }
             FillContents(_scratch);
             _scratch.Add(part);
-            return _config.Recipes.CanStillMake(StationKind.Tray, _scratch);
+            var level = ShiftTimer.Current != null ? ShiftTimer.Current.Level : null;
+            if (level == null)
+            {
+                return _config.Recipes.CanStillMake(StationKind.Tray, _scratch);
+            }
+            return _config.Recipes.CanStillMake(StationKind.Tray, _scratch, recipe => IsOnMenu(level, recipe.Output));
+        }
+
+        private static bool IsOnMenu(LevelDefinition level, ItemDefinition item)
+        {
+            foreach (var entry in level.Menu)
+            {
+                if (entry != null && entry.Item == item)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>
         /// Host: puts <paramref name="incoming"/> onto this tray (a part, or a pile of trays) and removes it from the
-        /// network. The parts become the final item when they match a recipe. False if it can't go here.
+        /// network. False if it can't go here.
         /// </summary>
         public bool Absorb(NetworkItem incoming)
         {
@@ -129,7 +160,6 @@ namespace OverSmithed.Crafting
                 _contents.Add(incoming.Definition.Id);
             }
             incoming.NetworkObject.Despawn();
-            TryFuse();
             return true;
         }
 
@@ -174,28 +204,22 @@ namespace OverSmithed.Crafting
             return true;
         }
 
-        private void TryFuse()
+        // Every machine: the item of the Tray recipe made of exactly these parts (null: none, or a single part).
+        private ItemDefinition FindResult()
         {
-            if (_contents.Count < 2 || _config.Recipes == null)
+            if (_contents.Count < 2 || _config == null || _config.Recipes == null)
             {
-                return;
+                return null;
             }
             FillContents(_scratch);
-            if (!_config.Recipes.TryFind(StationKind.Tray, _scratch, out var recipe) || recipe.Output == null)
-            {
-                return;
-            }
-            _contents.Clear();
-            _contents.Add(recipe.Output.Id);
-            FusedRpc(recipe.Output.Id);
+            return _config.Recipes.TryFind(StationKind.Tray, _scratch, out var recipe) ? recipe.Output : null;
         }
 
-        [Rpc(SendTo.ClientsAndHost)]
-        private void FusedRpc(int outputId)
+        // Every machine: the parts now make a (new) item → pop + burst.
+        private void PlayMadeEffect()
         {
-            var output = _config != null && _config.Items != null ? _config.Items.Get(outputId) : null;
-            Debug.Log($"[Tray] The parts became {(output != null ? output.DisplayName : $"item {outputId}")}.", this);
-            _popLeft = _popTime;
+            Debug.Log($"[Tray] The parts make {_result.DisplayName}.", this);
+            _popOnRebuild = true;
             if (_fuseBurst != null)
             {
                 var height = _contentsHeight + _stackStep * (Count - 1);
@@ -222,7 +246,17 @@ namespace OverSmithed.Crafting
 
         // ---------- Looks (every machine) ----------
 
-        private void HandleContentsChanged(NetworkListEvent<int> change) => _dirty = true;
+        private void HandleContentsChanged(NetworkListEvent<int> change)
+        {
+            _dirty = true;
+            var previous = _result;
+            _result = FindResult();
+            if (_result != null && _result != previous)
+            {
+                PlayMadeEffect();
+            }
+        }
+
         private void HandleCountChanged(int previous, int current) => _dirty = true;
 
         private void LateUpdate()
@@ -235,6 +269,12 @@ namespace OverSmithed.Crafting
             if (_dirty || _shownDefinition != _item.Definition)
             {
                 Rebuild();
+            }
+            if (_popOnRebuild)
+            {
+                // After the rebuild: the pop scales the new contents.
+                _popOnRebuild = false;
+                _popLeft = _popTime;
             }
             if (_contentsRoot != null && _popLeft > 0f)
             {
@@ -269,19 +309,31 @@ namespace OverSmithed.Crafting
                 }
             }
 
-            // The parts, side by side across the tray (centered), on top of the pile.
+            // On top of the pile: the item the parts make, or else the parts side by side across the tray (centered).
             _contentsRoot = new GameObject("Contents").transform;
             _contentsRoot.SetParent(_extras, false);
             _contentsRoot.localPosition = Vector3.up * (_contentsHeight + _stackStep * (Count - 1));
-            FillContents(_scratch);
-            for (var i = 0; i < _scratch.Count; i++)
+            if (_result != null)
             {
-                if (_scratch[i].Prefab == null)
+                if (_result.Prefab != null)
                 {
-                    continue;
+                    Instantiate(_result.Prefab, _contentsRoot, false);
                 }
-                var part = Instantiate(_scratch[i].Prefab, _contentsRoot, false);
-                part.transform.localPosition = Vector3.forward * ((i - (_scratch.Count - 1) * 0.5f) * _contentsSpacing);
+            }
+            else
+            {
+                FillContents(_scratch);
+                var spacing = _scratch.Count > 1
+                    ? Mathf.Min(_contentsSpacing, _contentsMaxWidth / (_scratch.Count - 1)) : 0f;
+                for (var i = 0; i < _scratch.Count; i++)
+                {
+                    if (_scratch[i].Prefab == null)
+                    {
+                        continue;
+                    }
+                    var part = Instantiate(_scratch[i].Prefab, _contentsRoot, false);
+                    part.transform.localPosition = Vector3.forward * ((i - (_scratch.Count - 1) * 0.5f) * spacing);
+                }
             }
 
             if (TryGetComponent<Interactable>(out var interactable))
