@@ -71,6 +71,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ddc3524e711a412392e2f917cbc4ff5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5834958859447185966}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ddc3524e711a412392e2f917cbc4ff5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7031430672657797206}
   m_SourcePrefab: {fileID: 100100000, guid: 2ddc3524e711a412392e2f917cbc4ff5, type: 3}
 --- !u!1 &1308843074682173595 stripped
 GameObject:
@@ -99,3 +102,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7031430672657797206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308843074682173595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31110040398ab46d795893da6b1986c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Players.CharacterHeadScale
+  _headScale: 0.85
+  _headBoneName: head
+  _accessories:
+  - {fileID: 4398968142954277187}
+  _accessoryScale: 0.75
+  _accessoryPivot: {x: 0, y: 0.85, z: 0}
+  _accessoryOffset: {x: 0, y: 0.16, z: 0}
+--- !u!137 &4398968142954277187 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -6636935591857967991, guid: 2ddc3524e711a412392e2f917cbc4ff5, type: 3}
+  m_PrefabInstance: {fileID: 2227197168901686730}
+  m_PrefabAsset: {fileID: 0}
