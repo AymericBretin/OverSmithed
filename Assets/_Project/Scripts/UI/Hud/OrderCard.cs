@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using OverSmithed.Crafting;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,8 +25,9 @@ namespace OverSmithed.UI
         [SerializeField] private Image _resultCard;
         [Tooltip("Row of tabs under the main panel (drawn behind it, so the tabs seem to come out from under it).")]
         [SerializeField] private RectTransform _tabs;
-        [Tooltip("Inactive child copied for each group: a panel with a 'Materials' row and, under it, a 'Stations' " +
-                 "row (with an inactive 'ArrowTemplate' shown between two stations).")]
+        [Tooltip("Inactive child copied for each group: a panel with a 'Materials' row (with an inactive " +
+                 "'CountTemplate' text for \"×2\") and, under it, a 'Stations' row (with an inactive 'ArrowTemplate' " +
+                 "shown between two stations).")]
         [SerializeField] private RectTransform _tabTemplate;
         [SerializeField] private IconView _iconPrefab;
 
@@ -98,6 +100,15 @@ namespace OverSmithed.UI
                     var icon = Instantiate(_iconPrefab, materials);
                     icon.SetSize(_materialIconSize);
                     icon.Show(material.Icon, material.DisplayName);
+                }
+                // A group needed several times (halberd: 2 sticks): "×2" after its materials.
+                var countTemplate = materials.Find("CountTemplate");
+                if (group.Count > 1 && countTemplate != null)
+                {
+                    var count = Instantiate(countTemplate, materials);
+                    count.name = "Count";
+                    count.gameObject.SetActive(true);
+                    count.GetComponent<TMP_Text>().text = "\u00d7" + group.Count;
                 }
 
                 // Stations are used in order, left to right: an arrow goes between two of them (furnace → anvil).
@@ -242,6 +253,7 @@ namespace OverSmithed.UI
                 StationKind.Anvil => UiSprite.StationAnvil,
                 StationKind.Workbench => UiSprite.StationWorkbench,
                 StationKind.Tray => UiSprite.StationAssemblyTable,
+                StationKind.SewingTable => UiSprite.StationSewingTable,
                 _ => UiSprite.None,
             };
         }
@@ -255,6 +267,7 @@ namespace OverSmithed.UI
                 StationKind.Anvil => "A",
                 StationKind.Workbench => "W",
                 StationKind.Tray => "T",
+                StationKind.SewingTable => "S",
                 _ => "?",
             };
         }
@@ -267,6 +280,7 @@ namespace OverSmithed.UI
                 StationKind.Anvil => new Color(0.40f, 0.43f, 0.50f),
                 StationKind.Workbench => new Color(0.58f, 0.38f, 0.20f),
                 StationKind.Tray => new Color(0.22f, 0.47f, 0.75f),
+                StationKind.SewingTable => new Color(0.70f, 0.30f, 0.45f),
                 _ => Color.gray,
             };
         }

@@ -253,6 +253,7 @@ MonoBehaviour:
   _maxHeightGap: 1.2
   _maxAngle: 70
   _switchMargin: 0.05
+  _anglePenalty: 0.15
 --- !u!114 &4241680389930699402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -375,6 +376,11 @@ MonoBehaviour:
     Position: {x: 0.008302015, y: -0.01847746, z: -0.03155804}
     Euler: {x: 341.64395, y: 86.09025, z: 95.59479}
     Scale: {x: 0.75, y: 0.75, z: 0.75}
+  _scissors:
+    Prefab: {fileID: 919132149155446097, guid: f4f2b7c77db7f40e3b671e0edd783fc9, type: 3}
+    Position: {x: -0.088526085, y: -0.073889315, z: -0.06269048}
+    Euler: {x: 52.83881, y: 80.71287, z: 201.25569}
+    Scale: {x: 0.31250003, y: 0.31250003, z: 0.31250003}
 --- !u!114 &2597849742275253576
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -388,6 +394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Players.PlayerDashTrail
   _trail: {fileID: 1447708290962713388}
+  _minDashTime: 0.03
 --- !u!1 &8257111962428553630
 GameObject:
   m_ObjectHideFlags: 0

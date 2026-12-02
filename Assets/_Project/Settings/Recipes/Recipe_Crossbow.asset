@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92c59b3f381db4382bc1a965bbdeedd6, type: 3}
+  m_Name: Recipe_Crossbow
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Crafting.RecipeDefinition
+  _inputs:
+  - {fileID: 11400000, guid: 8e6846838729545389891d8b09855966, type: 2}
+  - {fileID: 11400000, guid: f3481a848b5fd4ffc84784c09b2b5eb8, type: 2}
+  - {fileID: 11400000, guid: e09cff67471a64ef6b2bf737c81e022b, type: 2}
+  _station: 4
+  _output: {fileID: 11400000, guid: fe5915a07c56446dc8a5d33dddbbaca9, type: 2}
+  _workTime: 0
+  _strikes: 10

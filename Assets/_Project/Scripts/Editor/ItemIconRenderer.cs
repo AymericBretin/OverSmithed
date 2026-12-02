@@ -16,7 +16,7 @@ namespace OverSmithed.Editor
     /// never touched. An item with no icon, or with an old photo, gets a new photo. So new items get an icon by
     /// running the menu again, and a hand-made sprite put in the Icon field replaces the photo for good.
     /// Stations work the same way, in the UI theme (keys StationAnvil…): their temporary pictogram is a photo of
-    /// the tool used there (hammer, saw, wrench), until real pictograms are drawn.
+    /// the tool used there (hammer, saw, wrench, scissors), until real pictograms are drawn.
     /// Rendering happens in a preview scene (in memory only): open scenes are not changed.
     /// </summary>
     public static class ItemIconRenderer
@@ -45,6 +45,7 @@ namespace OverSmithed.Editor
             (UiSprite.StationAnvil, "Assets/ThirdParty/KayKit/RPGToolsBits/Models/hammer.fbx"),
             (UiSprite.StationWorkbench, "Assets/ThirdParty/KayKit/RPGToolsBits/Models/saw.fbx"),
             (UiSprite.StationAssemblyTable, "Assets/ThirdParty/KayKit/RPGToolsBits/Models/wrench_A.fbx"),
+            (UiSprite.StationSewingTable, "Assets/ThirdParty/KayKit/RPGToolsBits/Models/scissors.fbx"),
         };
 
         [MenuItem("OverSmithed/Render Icon Photos")]

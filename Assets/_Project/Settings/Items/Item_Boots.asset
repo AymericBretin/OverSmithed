@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e83523247963a4cf1b9a0f8b0231e05a, type: 3}
+  m_Name: Item_Boots
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Items.ItemDefinition
+  _id: 34
+  _displayName: Boots
+  _icon: {fileID: 21300000, guid: 073aad120d0a24f92aedeb4882aa8ac7, type: 3}
+  _prefab: {fileID: 6113534489807902539, guid: 4728f8d551dea47b780d125479cb2d55, type: 3}
