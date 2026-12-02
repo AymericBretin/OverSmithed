@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e83523247963a4cf1b9a0f8b0231e05a, type: 3}
-  m_Name: Item_Strap
+  m_Name: Item_GoldOre
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Items.ItemDefinition
-  _id: 12
-  _displayName: Strap
-  _icon: {fileID: 21300000, guid: 81e02016c28b44e75b23af85c8effe18, type: 3}
-  _prefab: {fileID: 8338326517577293339, guid: 4902b4ce9546c4d828daf7cd39689a2d, type: 3}
+  _id: 21
+  _displayName: Gold Ore
+  _icon: {fileID: 21300000, guid: eabfa9fed9b544f4a90a8ce2768790c2, type: 3}
+  _prefab: {fileID: 2383749036668879882, guid: 4be9f6afa16d6458aaa4a0c2eb79cb2b, type: 3}

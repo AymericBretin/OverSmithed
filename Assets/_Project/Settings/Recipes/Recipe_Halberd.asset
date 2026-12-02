@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92c59b3f381db4382bc1a965bbdeedd6, type: 3}
+  m_Name: Recipe_Halberd
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Crafting.RecipeDefinition
+  _inputs:
+  - {fileID: 11400000, guid: 8e6846838729545389891d8b09855966, type: 2}
+  - {fileID: 11400000, guid: 8e6846838729545389891d8b09855966, type: 2}
+  - {fileID: 11400000, guid: 17f0ae51acd4b41a0938ac53d74e980d, type: 2}
+  - {fileID: 11400000, guid: 85a1d4a7de7d64573bb61dcfd5849b89, type: 2}
+  _station: 4
+  _output: {fileID: 11400000, guid: 50c0856d8a2af446ba4249c4c3419bc6, type: 2}
+  _workTime: 0
+  _strikes: 10

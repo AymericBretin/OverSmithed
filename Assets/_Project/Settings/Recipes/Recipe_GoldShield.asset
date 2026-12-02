@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92c59b3f381db4382bc1a965bbdeedd6, type: 3}
+  m_Name: Recipe_GoldShield
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Crafting.RecipeDefinition
+  _inputs:
+  - {fileID: 11400000, guid: 7a308df2860e94ed3b195ff723de0708, type: 2}
+  - {fileID: 11400000, guid: af0ac389c5bc346bf833faeb5ff683b1, type: 2}
+  _station: 4
+  _output: {fileID: 11400000, guid: 1a18c2a502dab49f1986749f660e4352, type: 2}
+  _workTime: 0
+  _strikes: 10

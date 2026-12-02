@@ -14,5 +14,7 @@ namespace OverSmithed.Crafting
         Tray = 4,
         /// <summary>Polishes worn trays (CR-19). A chore station: never used by item recipes.</summary>
         Grindstone = 5,
+        /// <summary>Sews leather and cloth into parts (CR-18: bow string, leather patch, cloth panel...).</summary>
+        SewingTable = 6,
     }
 }

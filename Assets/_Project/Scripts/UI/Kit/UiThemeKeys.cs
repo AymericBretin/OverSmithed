@@ -64,10 +64,12 @@ namespace OverSmithed.UI
         Ribbon = 24,
         /// <summary>Plain white rounded rectangle, tinted by its color (dark inset of fields, scrollbar track).</summary>
         RoundedRect = 25,
-        /// <summary>Station icons, shown under the materials of an order card (flame, anvil, saw, blueprint).</summary>
+        /// <summary>Station icons, shown under the materials of an order card (flame, anvil, saw, blueprint, scissors).</summary>
         StationFurnace = 26,
         StationAnvil = 27,
         StationWorkbench = 28,
         StationAssemblyTable = 29,
+        /// <summary>Sewing table (CR-18): scissors.</summary>
+        StationSewingTable = 30,
     }
 }

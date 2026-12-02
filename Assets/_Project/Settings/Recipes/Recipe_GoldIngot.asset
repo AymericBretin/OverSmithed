@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92c59b3f381db4382bc1a965bbdeedd6, type: 3}
+  m_Name: Recipe_GoldIngot
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Crafting.RecipeDefinition
+  _inputs:
+  - {fileID: 11400000, guid: e183d33bd71864901bc85dca9d09fb68, type: 2}
+  _station: 1
+  _output: {fileID: 11400000, guid: 7a308df2860e94ed3b195ff723de0708, type: 2}
+  _workTime: 6
+  _strikes: 10

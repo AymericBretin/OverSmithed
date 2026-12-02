@@ -35,7 +35,7 @@ namespace OverSmithed.Crafting
         [Tooltip("How much the item squashes and rocks on each stroke (0 = not at all).")]
         [SerializeField, Range(0f, 0.4f)] private float _itemWobble = 0.14f;
         [SerializeField] private List<DustColor> _dustColors = new();
-        [Tooltip("The saw lying on the bench: hidden while a player saws with it.")]
+        [Tooltip("The tool lying on the bench (saw, scissors): hidden while a player works with it.")]
         [SerializeField] private GameObject _benchSaw;
 
         private Color _currentColor;

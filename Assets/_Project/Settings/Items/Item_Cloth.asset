@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e83523247963a4cf1b9a0f8b0231e05a, type: 3}
+  m_Name: Item_Cloth
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Items.ItemDefinition
+  _id: 20
+  _displayName: Cloth
+  _icon: {fileID: 21300000, guid: 79d849e87b71d442ca42983bd6ea9d17, type: 3}
+  _prefab: {fileID: 4833305510477442176, guid: 5c96bf0c127034257ac588bb8def8cf7, type: 3}

@@ -17,7 +17,19 @@ MonoBehaviour:
   _sceneName: 
   _preview: {fileID: 0}
   _shiftDuration: 180
-  _menu: []
+  _menu:
+  - Item: {fileID: 11400000, guid: a56cc47492c2641d9a31af607168a6d2, type: 2}
+    WeightStart: 3
+    WeightEnd: 1
+  - Item: {fileID: 11400000, guid: 1a18c2a502dab49f1986749f660e4352, type: 2}
+    WeightStart: 3
+    WeightEnd: 1
+  - Item: {fileID: 11400000, guid: bf4bbaeb804fc437ba2707da7bbe7f30, type: 2}
+    WeightStart: 2
+    WeightEnd: 1.7
+  - Item: {fileID: 11400000, guid: 50c0856d8a2af446ba4249c4c3419bc6, type: 2}
+    WeightStart: 0
+    WeightEnd: 3
   _ordersAtStart: 2
   _ramp:
     Difficulty:
