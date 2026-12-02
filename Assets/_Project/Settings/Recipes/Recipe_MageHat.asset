@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Recipe_MageHat
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Crafting.RecipeDefinition
   _inputs:
-  - {fileID: 11400000, guid: 4815b635979284e0886484d48a48301e, type: 2}
+  - {fileID: 11400000, guid: af0ac389c5bc346bf833faeb5ff683b1, type: 2}
   - {fileID: 11400000, guid: 98f17754fd3b249389a8144e8119d512, type: 2}
   _station: 4
   _output: {fileID: 11400000, guid: 65bc9bd65c8ed4bbb9c8b9d2eac049ce, type: 2}
