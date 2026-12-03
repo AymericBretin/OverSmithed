@@ -29,6 +29,10 @@ namespace OverSmithed.Items
         [Tooltip("Time (seconds) of a wobble (a hit on a station).")]
         [SerializeField] private float _wobbleTime = 0.2f;
 
+        private float _pourElapsed = float.MaxValue;
+        private float _pourDuration;
+        private Transform _pourParent;
+
         private Transform _visual;
         private Vector3 _restPosition;
         private Quaternion _restRotation;
@@ -60,6 +64,14 @@ namespace OverSmithed.Items
             _wobbleAmount = amount;
             _wobbleElapsed = 0f;
             _wobbleSide = -_wobbleSide;
+        }
+
+        /// <summary>A host-approved bucket pour. Only the visual tilts; its networked anchor stays in the hands.</summary>
+        public void Pour(float duration)
+        {
+            _pourElapsed = 0f;
+            _pourDuration = Mathf.Max(0.1f, duration);
+            _pourParent = transform.parent;
         }
 
         private void Awake()
@@ -179,6 +191,22 @@ namespace OverSmithed.Items
                 // Tilt around the camera's forward-ish axis (world Z) so the rock reads from the top-down view.
                 shownRotation = Quaternion.AngleAxis(_wobbleSide * k * 60f, Vector3.forward) * rotation;
                 _wobbleElapsed += deltaTime;
+            }
+
+            if (_pourElapsed < _pourDuration)
+            {
+                if (transform.parent != _pourParent)
+                {
+                    _pourElapsed = float.MaxValue;
+                }
+                else
+                {
+                    var t = Mathf.Clamp01(_pourElapsed / _pourDuration);
+                    t = 1f - (1f - t) * (1f - t);
+                    var tip = Mathf.Sin(Mathf.PI * t);
+                    shownRotation *= Quaternion.Euler(80f * tip, 0f, 0f);
+                    _pourElapsed += deltaTime;
+                }
             }
 
             _visual.SetPositionAndRotation(position, shownRotation);
