@@ -28,6 +28,8 @@ namespace OverSmithed.Levels
     /// (<see cref="AllowsPlayerActions"/>, read by NetworkPlayer.CanAct).
     /// It points to the <see cref="LevelDefinition"/> of its scene (<see cref="Level"/>): the shift time comes from it,
     /// and the orders and stars read their settings there too. Same scene on every machine = same asset: nothing to sync.
+    /// When time is up, the host turns the team's coins into 0 to 3 stars with the level's limits and sends the same
+    /// <see cref="Result"/> to every machine (CR-17).
     /// </summary>
     public class ShiftTimer : NetworkBehaviour
     {
@@ -43,6 +45,10 @@ namespace OverSmithed.Levels
         // tick (a few bytes). Declared BEFORE _state: NetworkVariables are applied in this order on the clients, so a
         // client that sees a new step already has its time.
         private readonly NetworkVariable<float> _timeLeft = new();
+
+        // The end result (coins + stars), written by the host just before the step becomes Ended. Also declared BEFORE
+        // _state: a client that sees Ended already has the result.
+        private readonly NetworkVariable<ShiftResult> _result = new();
 
         private readonly NetworkVariable<ShiftState> _state = new(ShiftState.Waiting);
 
@@ -75,6 +81,15 @@ namespace OverSmithed.Levels
 
         /// <summary>Seconds of play of this shift (from the level).</summary>
         public float Duration => _level != null ? _level.ShiftDuration : FallbackDuration;
+
+        /// <summary>
+        /// Every machine: true once the shift is over; then <see cref="Result"/> holds its coins and stars. Read it
+        /// from <see cref="StateChanged"/> (Ended): the result is already there.
+        /// </summary>
+        public bool HasResult => IsSpawned && _state.Value == ShiftState.Ended;
+
+        /// <summary>Every machine: coins and stars of the finished shift (all zero until <see cref="HasResult"/>).</summary>
+        public ShiftResult Result => HasResult ? _result.Value : default;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -199,12 +214,27 @@ namespace OverSmithed.Levels
             }
         }
 
-        // Host: both values change in the same frame, so they leave in the same network message.
+        // Host: the values change in the same frame, so they leave in the same network message.
         private void SetStep(ShiftState state, float timeLeft)
         {
             _hostTimeLeft = timeLeft;
             _timeLeft.Value = timeLeft;
+            // Ended: the coins are final (deliveries are refused once the shift is not playing). A new shift clears them.
+            _result.Value = state == ShiftState.Ended ? MakeResult() : default;
             _state.Value = state;
+        }
+
+        // Host: the team's coins and the stars this level gives for them (CR-17).
+        private ShiftResult MakeResult()
+        {
+            var orders = Orders.OrderManager.Current;
+            var coins = orders != null ? orders.TeamCoins : 0;
+            if (_level == null)
+            {
+                Debug.LogWarning("[Shift] No level set on the shift: 0 stars.", this);
+                return new ShiftResult(coins, 0);
+            }
+            return new ShiftResult(coins, _level.StarsFor(coins));
         }
 
         // Every machine.
@@ -220,7 +250,7 @@ namespace OverSmithed.Levels
                     Debug.Log($"[Shift] Go! {FormatTime(Duration)} on the clock.");
                     break;
                 case ShiftState.Ended:
-                    Debug.Log("[Shift] Time's up! The shift is over.");
+                    Debug.Log($"[Shift] Time's up! The shift is over: {_result.Value}.");
                     break;
             }
             StateChanged?.Invoke(current);
