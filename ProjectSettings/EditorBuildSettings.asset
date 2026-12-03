@@ -27,6 +27,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Forest.unity
     guid: 28583ab2c5f17411a88ae4e1dcd83eda
   - enabled: 1
+    path: Assets/_Project/Scenes/Islands.unity
+    guid: 9e66d52a12dc94c6fbbb928a987e7bc7
+  - enabled: 1
     path: Assets/_Project/Scenes/PlayerBarrierTest.unity
     guid: 5053b34d8f7877a4d9f01e71d2394c4b
   m_configObjects:
