@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Levels.LevelDefinition
   _number: 3
   _displayName: Floating Islands
-  _sceneName: 
-  _preview: {fileID: 0}
-  _shiftDuration: 180
+  _sceneName: Islands
+  _preview: {fileID: 21300000, guid: cd563f024c0d546299b1b7bbc5bf4a10, type: 3}
+  _shiftDuration: 210
   _menu:
   - Item: {fileID: 11400000, guid: 65bc9bd65c8ed4bbb9c8b9d2eac049ce, type: 2}
     WeightStart: 3

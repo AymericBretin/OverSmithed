@@ -3809,6 +3809,8 @@ MonoBehaviour:
     Title: The Old Forge
   - Scene: Forest
     Title: The Forest
+  - Scene: Islands
+    Title: The Floating Islands
   _joiningTitle: Joining the game
   _curtain: {fileID: 9168592818904654954}
   _beamHeight: 60
