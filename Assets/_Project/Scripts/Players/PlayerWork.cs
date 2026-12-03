@@ -1,4 +1,6 @@
 using OverSmithed.Crafting;
+using OverSmithed.Items;
+using OverSmithed.Interaction;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,6 +8,7 @@ using UnityEngine.InputSystem;
 namespace OverSmithed.Players
 {
     /// <summary>
+    /// Use with a held water bucket puts out the furnace fire, with a host-approved pour on every peer.
     /// Working a station by hand with Use. HOLD stations (grindstone, CR-19): the owner machine reads Use and the
     /// station in front of the player, and tells the host only when that changes (start / stop), not every frame. The
     /// host keeps the list of workers on each station and checks the rules itself every frame (in reach, empty hands,
@@ -19,6 +22,14 @@ namespace OverSmithed.Players
     [RequireComponent(typeof(NetworkPlayer), typeof(PlayerHands), typeof(PlayerInteractor))]
     public class PlayerWork : NetworkBehaviour
     {
+        [Header("Water bucket")]
+        [SerializeField] private ItemDefinition _waterBucket;
+        [Tooltip("Splash and steam played on every peer after the host accepts a pour.")]
+        [SerializeField] private GameObject _waterSplashPrefab;
+
+        /// <summary>Every machine: the host accepted a pour with this bucket (arms and bucket animation).</summary>
+        public event System.Action<NetworkItem> Poured;
+
         private NetworkPlayer _player;
         private PlayerHands _hands;
         private PlayerInteractor _interactor;
@@ -64,6 +75,17 @@ namespace OverSmithed.Players
             if (!IsSpawned || !IsOwner)
             {
                 return;
+            }
+            // A held bucket uses the same button; hand-work stations still require empty hands.
+            if (_player.CanAct && _player.IsInputConnected && IsWaterBucket(_hands.HeldItem)
+                && TryGetUseAction(out var use) && use.WasPressedThisFrame())
+            {
+                var target = _interactor.Current;
+                if (target != null && target.TryGetComponent<StationOverheat>(out var fire)
+                    && fire.IsSpawned && fire.IsOnFire)
+                {
+                    PourRpc(new NetworkObjectReference(fire.NetworkObject));
+                }
             }
             // Tap stations: one strike per press.
             var tapped = TappedStation();
@@ -128,6 +150,54 @@ namespace OverSmithed.Players
             var target = _interactor.Current;
             return target != null && target.TryGetComponent<Station>(out var station) && station.NeedsHandWork
                    && station.IsSpawned ? station : null;
+        }
+
+        private bool IsWaterBucket(NetworkItem item)
+        {
+            return _waterBucket != null && item != null && item.IsSpawned && item.Definition == _waterBucket;
+        }
+
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        private void PourRpc(NetworkObjectReference target)
+        {
+            if (target.TryGet(out var networkObject, NetworkManager)
+                && networkObject.TryGetComponent<StationOverheat>(out var fire))
+            {
+                HostPour(fire);
+            }
+        }
+
+        /// <summary>
+        /// Host: Use with a held bucket. Re-check possession, facing, reach and game state on receipt.
+        /// Extinguish is atomic: simultaneous requests produce only one splash. The reusable bucket stays held;
+        /// the burnt item stays in the furnace and can now be removed.
+        /// </summary>
+        public bool HostPour(StationOverheat fire)
+        {
+            if (!IsServer || !IsSpawned || !isActiveAndEnabled || !_player.CanAct || !_player.IsInputConnected
+                || !IsWaterBucket(_hands.HeldItem) || fire == null || !fire.IsSpawned || !fire.isActiveAndEnabled
+                || fire.NetworkManager != NetworkManager || !fire.Station.isActiveAndEnabled
+                || fire.Station.Kind != StationKind.Furnace || !_interactor.CanTarget(fire.GetComponent<Interactable>())
+                || !fire.Extinguish())
+            {
+                return false;
+            }
+            PouredRpc(new NetworkObjectReference(_hands.HeldItem.NetworkObject), fire.Station.ItemPoint.position);
+            return true;
+        }
+
+        [Rpc(SendTo.ClientsAndHost)]
+        private void PouredRpc(NetworkObjectReference bucket, Vector3 furnacePosition)
+        {
+            if (bucket.TryGet(out var item, NetworkManager))
+            {
+                Poured?.Invoke(item.GetComponent<NetworkItem>());
+            }
+            if (_waterSplashPrefab != null)
+            {
+                var splash = Instantiate(_waterSplashPrefab, furnacePosition, Quaternion.identity);
+                Destroy(splash, 3f);
+            }
         }
 
         // Sent by the owner machine on each press of Use at a tap station, run on the host (which checks the rules).

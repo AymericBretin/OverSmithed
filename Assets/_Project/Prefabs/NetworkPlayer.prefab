@@ -235,6 +235,8 @@ MonoBehaviour:
   _reachTime: 0.25
   _throwAngle: 55
   _throwTime: 0.3
+  _pourTime: 0.65
+  _pourAngle: 30
 --- !u!114 &9074585975890402828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,6 +357,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Players.PlayerWork
   ShowTopMostFoldoutHeaderGroup: 1
+  _waterBucket: {fileID: 11400000, guid: 932a05d01e90a4706b1ef49a8fb3f6b4, type: 2}
+  _waterSplashPrefab: {fileID: 3287688897039417855, guid: 6c739f89daedc4ec69fd3e48c4a01c99, type: 3}
 --- !u!114 &5406750474824814120
 MonoBehaviour:
   m_ObjectHideFlags: 0

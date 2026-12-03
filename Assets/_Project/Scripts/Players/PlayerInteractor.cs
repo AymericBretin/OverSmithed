@@ -51,6 +51,13 @@ namespace OverSmithed.Players
             SetCurrent(canAim ? FindBest() : null);
         }
 
+        /// <summary>Also used by the host to validate Use: the target must be within the facing probe.</summary>
+        public bool CanTarget(Interactable target)
+        {
+            return target != null && target.isActiveAndEnabled && TryScore(target, ProbePoint, transform.position,
+                Flat(transform.forward).normalized, out _);
+        }
+
         private Interactable FindBest()
         {
             var probe = ProbePoint;

@@ -46,6 +46,13 @@ namespace OverSmithed.Players
         [Tooltip("Time (seconds) of the throw swing. The arms stay forward this long, then go down.")]
         [SerializeField] private float _throwTime = 0.3f;
 
+        [Tooltip("Time (seconds) of the bucket pour: lift the arms, tip the bucket, then return to carrying.")]
+        [SerializeField, Min(0.1f)] private float _pourTime = 0.65f;
+        [SerializeField] private float _pourAngle = 30f;
+
+        private NetworkItem _pendingPour;
+        private float _pendingPourUntil;
+        private PlayerWork _work;
         private NetworkPlayer _player;
         private PlayerMovement _movement;
         private PlayerHands _hands;
@@ -74,6 +81,7 @@ namespace OverSmithed.Players
 
         private void Awake()
         {
+            _work = GetComponent<PlayerWork>();
             _player = GetComponent<NetworkPlayer>();
             _movement = GetComponent<PlayerMovement>();
             _hands = GetComponent<PlayerHands>();
@@ -84,11 +92,20 @@ namespace OverSmithed.Players
         {
             _lastPosition = transform.position;
             _hands.Thrown += HandleThrown;
+            if (_work != null)
+            {
+                _work.Poured += HandlePoured;
+            }
         }
 
         private void OnDisable()
         {
+            _pendingPour = null;
             _hands.Thrown -= HandleThrown;
+            if (_work != null)
+            {
+                _work.Poured -= HandlePoured;
+            }
             StopFollowing();
         }
 
@@ -97,6 +114,14 @@ namespace OverSmithed.Players
         {
             _lastThrowTime = Time.time;
             StartGesture(-_throwAngle, _throwTime, easeOut: true);
+        }
+
+        private void HandlePoured(NetworkItem bucket)
+        {
+            // The reliable RPC can arrive before the held-item variable / parent update (pick up then Use).
+            // Wait briefly for this exact bucket; never apply its gesture to a different item in the hands.
+            _pendingPour = bucket;
+            _pendingPourUntil = Time.time + _pourTime;
         }
 
         private void StartGesture(float angle, float time, bool easeOut)
@@ -182,6 +207,19 @@ namespace OverSmithed.Players
                     StartGesture(_reachAngle, _reachTime, easeOut: false);
                 }
                 _lastHeldItem = heldItem;
+            }
+            if (_pendingPour != null)
+            {
+                if (Time.time > _pendingPourUntil)
+                {
+                    _pendingPour = null;
+                }
+                else if (heldItem == _pendingPour && heldItem.transform.parent == transform)
+                {
+                    StartGesture(-_pourAngle, _pourTime, easeOut: true);
+                    heldItem.GetComponent<ItemVisualMotion>()?.Pour(_pourTime);
+                    _pendingPour = null;
+                }
             }
             var gesturing = _gestureElapsed < _gestureTime;
 
