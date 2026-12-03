@@ -1,0 +1,6 @@
+{
+    "name": "OverSmithed.ResultsScreenTests",
+    "references": ["OverSmithed.Runtime", "Unity.Netcode.Runtime", "Unity.Networking.Transport", "Unity.TextMeshPro", "UnityEngine.UI"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}
