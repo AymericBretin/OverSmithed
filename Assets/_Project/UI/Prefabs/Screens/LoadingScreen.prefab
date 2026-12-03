@@ -3807,6 +3807,8 @@ MonoBehaviour:
     Title: The Village
   - Scene: StoryIntro
     Title: The Old Forge
+  - Scene: Forest
+    Title: The Forest
   _joiningTitle: Joining the game
   _curtain: {fileID: 9168592818904654954}
   _beamHeight: 60

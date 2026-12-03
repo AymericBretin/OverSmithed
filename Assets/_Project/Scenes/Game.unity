@@ -1771,6 +1771,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
+    - target: {fileID: 740766937965141263, guid: 2aaaa5abb22e8447db4025e99505587f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1548198930146306375, guid: 2aaaa5abb22e8447db4025e99505587f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2952,6 +2956,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 405222976}
     m_Modifications:
+    - target: {fileID: 984833254197501448, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_fontSize
+      value: 36
+      objectReference: {fileID: 0}
+    - target: {fileID: 984833254197501448, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 36
+      objectReference: {fileID: 0}
     - target: {fileID: 2010018791436329725, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
       propertyPath: m_Name
       value: ResultsScreen
@@ -3035,6 +3047,38 @@ PrefabInstance:
     - target: {fileID: 2489399983418914834, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3081635356131781657, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 30.850586
+      objectReference: {fileID: 0}
+    - target: {fileID: 3746362139759556640, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277159823575359603, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1389.6885
+      objectReference: {fileID: 0}
+    - target: {fileID: 4277159823575359603, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 18.951904
+      objectReference: {fileID: 0}
+    - target: {fileID: 4283987279600838972, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 160.49951
+      objectReference: {fileID: 0}
+    - target: {fileID: 4283987279600838972, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 163.99268
+      objectReference: {fileID: 0}
+    - target: {fileID: 5542678199247468926, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 46.753906
+      objectReference: {fileID: 0}
+    - target: {fileID: 5542678199247468926, guid: 179644e4c5cb24bee8a41d40c5370f4e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 880.8745
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3411,6 +3455,10 @@ PrefabInstance:
     - target: {fileID: 8110414975415963088, guid: a549ae10755574ed4b5df27c595c955f, type: 3}
       propertyPath: m_Name
       value: VillageShopDecor
+      objectReference: {fileID: 0}
+    - target: {fileID: 8110414975415963088, guid: a549ae10755574ed4b5df27c595c955f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4334,6 +4382,10 @@ PrefabInstance:
     - target: {fileID: 7616911706219250718, guid: 8f40d68d371834aaebb8bb530b834c7c, type: 3}
       propertyPath: m_Name
       value: UIEventSystem
+      objectReference: {fileID: 0}
+    - target: {fileID: 7616911706219250718, guid: 8f40d68d371834aaebb8bb530b834c7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8936459907133244456, guid: 8f40d68d371834aaebb8bb530b834c7c, type: 3}
       propertyPath: m_LocalPosition.x

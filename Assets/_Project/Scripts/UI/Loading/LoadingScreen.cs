@@ -52,6 +52,7 @@ namespace OverSmithed.UI
             new() { Scene = SceneNames.WorldMap, Title = "World Map" },
             new() { Scene = SceneNames.Game, Title = "The Village" },
             new() { Scene = "StoryIntro", Title = "The Old Forge" },
+            new() { Scene = "Forest", Title = "The Forest" },
         };
         [SerializeField] private string _joiningTitle = "Joining the game";
 
