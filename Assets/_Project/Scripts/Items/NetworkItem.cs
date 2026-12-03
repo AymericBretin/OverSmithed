@@ -111,6 +111,25 @@ namespace OverSmithed.Items
             }
         }
 
+        /// <summary>
+        /// Host only: a current (the river) carries this free item at this velocity. It is no longer a throw, so
+        /// nobody can catch it any more.
+        /// </summary>
+        public void Drift(Vector3 velocity)
+        {
+            if (!IsServer || !HasPhysics)
+            {
+                return;
+            }
+            if (_isThrown)
+            {
+                SetThrown(false);
+                _thrower = null;
+            }
+            _body.linearVelocity = velocity;
+            _body.angularVelocity *= 0.92f;
+        }
+
         /// <summary>Host only: the item stops moving by itself (it goes in hands or on a counter).</summary>
         public void StopPhysics()
         {
