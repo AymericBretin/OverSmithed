@@ -59,4 +59,4 @@ MonoBehaviour:
     Interval: {x: 28, y: 14}
     MaxOpen: {x: 3, y: 4}
     Patience: {x: 70, y: 50}
-  _starCoins: 3c00000078000000b4000000i
+  _starCoins: 2800000064000000a0000000i

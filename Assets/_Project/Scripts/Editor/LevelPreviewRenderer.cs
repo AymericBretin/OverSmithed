@@ -17,8 +17,8 @@ namespace OverSmithed.Editor
     public static class LevelPreviewRenderer
     {
         public const string PhotoFolder = "Assets/_Project/UI/Sprites/LevelPreviews/Photos";
-        private const int Width = 640;
-        private const int Height = 360;
+        private const int Width = 1280;
+        private const int Height = 720;
 
         [MenuItem("OverSmithed/Render Level Previews")]
         public static void RenderAll()
@@ -170,7 +170,9 @@ namespace OverSmithed.Editor
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = false;
-            importer.maxTextureSize = 1024;
+            importer.maxTextureSize = 2048;
+            // Uncompressed: the photo is shown big on the level card, compression blurs it.
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.SaveAndReimport();
         }
 
