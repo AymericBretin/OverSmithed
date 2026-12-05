@@ -47,11 +47,18 @@ namespace OverSmithed.Levels
                  "(CR-15 / CR-16).")]
         [SerializeField] private int[] _starCoins = { 60, 120, 180 };
 
+        [Header("Music")]
+        [Tooltip("Looping track of this level (FLOW-12). Empty: the default level music of the MusicDirector.")]
+        [SerializeField] private AudioClip _music;
+
         public int Number => _number;
         public string DisplayName => _displayName;
         public string SceneName => _sceneName;
         public bool IsBuilt => !string.IsNullOrEmpty(_sceneName);
         public Sprite Preview => _preview;
+
+        /// <summary>Music of this level; null: the default level music.</summary>
+        public AudioClip Music => _music;
 
         /// <summary>Seconds of play of this level's shift.</summary>
         public float ShiftDuration => _shiftDuration;

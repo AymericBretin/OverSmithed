@@ -138,6 +138,12 @@ namespace OverSmithed.UI
         /// <summary>The loading screen of the session (Bootstrap), null before it exists.</summary>
         public static LoadingScreen Instance { get; private set; }
 
+        /// <summary>
+        /// A real load starts covering this machine, with the scene that comes next (not for the debug preview, nor
+        /// for a client joining a game: its scene is not known yet). The music fades out under the shutter.
+        /// </summary>
+        public static event Action<string> CoverStarted;
+
         /// <summary>Debug: true while the screen is held open by <see cref="ShowPreview"/>.</summary>
         public bool IsPreviewing { get; private set; }
 
@@ -146,6 +152,7 @@ namespace OverSmithed.UI
         {
             IsVisible = false;
             Instance = null;
+            CoverStarted = null;
         }
 
         private void Awake()
@@ -333,6 +340,10 @@ namespace OverSmithed.UI
 
         private void Show(string sceneName)
         {
+            if (sceneName != null && !IsPreviewing)
+            {
+                CoverStarted?.Invoke(sceneName);
+            }
             if (sceneName != null || _phase == Phase.Hidden)
             {
                 SetDestination(sceneName);
