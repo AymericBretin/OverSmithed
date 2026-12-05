@@ -30,6 +30,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Islands.unity
     guid: 9e66d52a12dc94c6fbbb928a987e7bc7
   - enabled: 1
+    path: Assets/_Project/Scenes/Castle.unity
+    guid: 0bfb5854c9f8d4b74a0ff545faccddc7
+  - enabled: 1
     path: Assets/_Project/Scenes/PlayerBarrierTest.unity
     guid: 5053b34d8f7877a4d9f01e71d2394c4b
   m_configObjects:
