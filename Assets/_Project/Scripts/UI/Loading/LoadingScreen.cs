@@ -54,6 +54,7 @@ namespace OverSmithed.UI
             new() { Scene = "StoryIntro", Title = "The Old Forge" },
             new() { Scene = "Forest", Title = "The Forest" },
             new() { Scene = "Islands", Title = "The Floating Islands" },
+            new() { Scene = "Castle", Title = "The Castle Forge" },
         };
         [SerializeField] private string _joiningTitle = "Joining the game";
 

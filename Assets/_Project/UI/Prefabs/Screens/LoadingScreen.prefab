@@ -3811,6 +3811,8 @@ MonoBehaviour:
     Title: The Forest
   - Scene: Islands
     Title: The Floating Islands
+  - Scene: Castle
+    Title: The Castle Forge
   _joiningTitle: Joining the game
   _curtain: {fileID: 9168592818904654954}
   _beamHeight: 60

@@ -5,9 +5,11 @@ namespace OverSmithed.UI
 {
     /// <summary>
     /// Keeps a World Space canvas turned like the camera, so it is always readable (progress bars above stations...).
-    /// Uses the main camera. Outside Play Mode it is only a preview: the canvas is turned like the game camera just
-    /// before the canvases build their mesh (a World Space canvas reads its rotation there, not when a camera draws),
-    /// then put back once a view has drawn, so the scene and the prefabs never save a changed rotation.
+    /// Uses the main camera. Outside Play Mode it can show a preview (OFF by default, menu OverSmithed/Preview Station
+    /// Bars In Scene): the canvas is turned like the game camera just before the canvases build their mesh (a World
+    /// Space canvas reads its rotation there, not when a camera draws), then put back once a view has drawn, so the
+    /// scene and the prefabs never save a changed rotation. That flip happens every frame, so while it is on the bars
+    /// and the move / rotate handles of a selected station shake in the Scene view: keep it off to edit a level.
     /// </summary>
     [ExecuteAlways]
     [DisallowMultipleComponent]
@@ -17,9 +19,18 @@ namespace OverSmithed.UI
         private Quaternion _savedRotation;
         private bool _previewing;
 
+#if UNITY_EDITOR
+        /// <summary>EditorPrefs key of the edit mode preview (off by default).</summary>
+        public const string PreviewPrefKey = "OverSmithed.FaceCamera.EditPreview";
+
+        private static bool PreviewInEditMode => UnityEditor.EditorPrefs.GetBool(PreviewPrefKey, false);
+#else
+        private static bool PreviewInEditMode => false;
+#endif
+
         private void OnEnable()
         {
-            if (!Application.isPlaying)
+            if (!Application.isPlaying && PreviewInEditMode)
             {
                 Canvas.willRenderCanvases += HandleWillRenderCanvases;
                 RenderPipelineManager.endCameraRendering += HandleEndCameraRendering;

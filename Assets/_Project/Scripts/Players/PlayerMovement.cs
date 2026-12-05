@@ -147,6 +147,19 @@ namespace OverSmithed.Players
         }
 
         /// <summary>
+        /// Owner machine only: moves the player by this much right away, stopping on walls like a normal move. Used
+        /// when the room pushes them (the turning plank of the Castle Forge sweeps them out of its way).
+        /// </summary>
+        public void Nudge(Vector3 displacement)
+        {
+            if (!IsOwner || _controller == null || !_controller.enabled)
+            {
+                return;
+            }
+            _controller.Move(displacement);
+        }
+
+        /// <summary>
         /// Owner machine only: puts the player at <paramref name="position"/> right away (no smoothing on the
         /// other machines), standing still. Used to come back after a fall.
         /// </summary>
