@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using OverSmithed.Levels;
 using TMPro;
 using UnityEngine;
@@ -69,6 +70,7 @@ namespace OverSmithed.UI
                     _lastCountdownSecond = second;
                     // Each number fades out just before the next one.
                     Show(second.ToString(), _countdownColor, 0.6f);
+                    AudioManager.Play(Sfx.ShiftCount);
                 }
             }
             else
@@ -83,10 +85,12 @@ namespace OverSmithed.UI
             if (state == ShiftState.Playing)
             {
                 Show("Go!", _goColor, _goTime);
+                AudioManager.Play(Sfx.ShiftGo);
             }
             else if (state == ShiftState.Ended)
             {
                 Show("Time's up!", _endColor, _endTime);
+                AudioManager.Play(Sfx.ShiftEnd);
             }
         }
 

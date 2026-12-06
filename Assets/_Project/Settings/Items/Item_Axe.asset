@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Axe
   _icon: {fileID: 21300000, guid: 6658b4b108bb14c4fac5e41b0c751a94, type: 3}
   _prefab: {fileID: 3513435290584875851, guid: 0f111a741f6d74056a9abfcfeffa803e, type: 3}
+  _soundMaterial: 0

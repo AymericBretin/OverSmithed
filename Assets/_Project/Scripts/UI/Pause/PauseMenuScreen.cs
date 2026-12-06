@@ -140,6 +140,7 @@ namespace OverSmithed.UI
 
             _content.SetActive(true);
             ShowList(_resumeButton);
+            AudioManager.Play(Sfx.UiOpen);
         }
 
         private void Close()

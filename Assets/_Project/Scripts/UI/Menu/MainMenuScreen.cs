@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using OverSmithed.Core;
 using OverSmithed.Networking;
 using OverSmithed.Players;
 using TMPro;
@@ -138,6 +139,7 @@ namespace OverSmithed.UI
             _openPanel = panel;
             _openedBy = openedBy;
             panel.SetActive(true);
+            AudioManager.Play(Sfx.UiOpen);
             ShowStatus(string.Empty);
             RefreshInteractable();
             _keepSelection.Select(firstSelected);

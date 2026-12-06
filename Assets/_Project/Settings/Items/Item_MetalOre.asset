@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Metal Ore
   _icon: {fileID: 21300000, guid: 29e8b1af11c8143faa2112f2f5715412, type: 3}
   _prefab: {fileID: 2825108942572350498, guid: f9bae440376e84f5db3d9fc513ed7dfb, type: 3}
+  _soundMaterial: 3

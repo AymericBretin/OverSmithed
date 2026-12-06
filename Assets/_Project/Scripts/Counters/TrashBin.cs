@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using OverSmithed.Interaction;
 using OverSmithed.Items;
 using Unity.Netcode;
@@ -25,7 +26,24 @@ namespace OverSmithed.Counters
             }
 
             item.NetworkObject.Despawn();
+            NotifyDiscarded();
             return true;
+        }
+
+        /// <summary>Host only: something was thrown away here (also a tray emptied over the bin): every machine hears it.</summary>
+        public void NotifyDiscarded()
+        {
+            if (IsServer && IsSpawned)
+            {
+                DiscardedRpc();
+            }
+        }
+
+        // Sent by the host to every machine (host included): a one-time event, only for looks.
+        [Rpc(SendTo.ClientsAndHost)]
+        private void DiscardedRpc()
+        {
+            AudioManager.PlayAt(Sfx.Trash, transform.position);
         }
     }
 }

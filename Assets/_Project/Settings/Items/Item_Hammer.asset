@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Hammer
   _icon: {fileID: 21300000, guid: ef417db298c114ae09009bd4cb9992f7, type: 3}
   _prefab: {fileID: 6517586628608477538, guid: 6ca94fa4810d64d8286e47ecbf6cded2, type: 3}
+  _soundMaterial: 0

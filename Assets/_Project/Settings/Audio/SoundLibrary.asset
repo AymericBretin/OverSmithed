@@ -1,0 +1,440 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e56e99e646d04722be9bfa6a44a1fb7, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Core.SoundLibrary
+  _entries:
+  - Id: 1
+    Clips:
+    - {fileID: 8300000, guid: 81482ad15a263444cba1895c9841a0f2, type: 3}
+    - {fileID: 8300000, guid: 94576b5dc7019494585e846edc7e96e1, type: 3}
+    Volume: 0.3
+    PitchJitter: 0.01
+    MinInterval: 0.04
+    MaxVoices: 2
+    PausesWithGame: 0
+  - Id: 2
+    Clips:
+    - {fileID: 8300000, guid: 6c65b61486c6f48d99edcd9f5aa4dba7, type: 3}
+    - {fileID: 8300000, guid: 17599a31be5574e298ff22f11573942b, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.03
+    MinInterval: 0.05
+    MaxVoices: 2
+    PausesWithGame: 0
+  - Id: 3
+    Clips:
+    - {fileID: 8300000, guid: 85cb5175c5cdb4f2fac4118c1fe2f0ed, type: 3}
+    Volume: 0.4
+    PitchJitter: 0.01
+    MinInterval: 0.05
+    MaxVoices: 2
+    PausesWithGame: 0
+  - Id: 4
+    Clips:
+    - {fileID: 8300000, guid: ec6244bdf831a47f1bd53ae12fb20bca, type: 3}
+    - {fileID: 8300000, guid: 843f459b249134effb7ae6e9976e6423, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.02
+    MinInterval: 0.2
+    MaxVoices: 1
+    PausesWithGame: 0
+  - Id: 5
+    Clips:
+    - {fileID: 8300000, guid: 64f8fa4fe514b48a9b7fa0f5bddbfe74, type: 3}
+    - {fileID: 8300000, guid: 80de2263882f14ebbbee61a469a7ecc7, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.05
+    MinInterval: 0.15
+    MaxVoices: 2
+    PausesWithGame: 0
+  - Id: 6
+    Clips:
+    - {fileID: 8300000, guid: 5f1e4e117b34c419c96d87f1d283386f, type: 3}
+    - {fileID: 8300000, guid: 0c9c74adb50c54e988f3e64b56ca68c5, type: 3}
+    - {fileID: 8300000, guid: b27d5d9d21a814c049df2b93a5bdfca2, type: 3}
+    Volume: 0.6
+    PitchJitter: 0.04
+    MinInterval: 0.2
+    MaxVoices: 1
+    PausesWithGame: 0
+  - Id: 7
+    Clips:
+    - {fileID: 8300000, guid: e9880285262824f949fefd021af2f3c9, type: 3}
+    Volume: 0.35
+    PitchJitter: 0.05
+    MinInterval: 0.2
+    MaxVoices: 1
+    PausesWithGame: 0
+  - Id: 20
+    Clips:
+    - {fileID: 8300000, guid: f903fff5ad44b4dacaaf699fb7d539c4, type: 3}
+    Volume: 0.45
+    PitchJitter: 0
+    MinInterval: 0.15
+    MaxVoices: 2
+    PausesWithGame: 0
+  - Id: 21
+    Clips:
+    - {fileID: 8300000, guid: df28a6a4f3394434a9739fc9a4fca8fd, type: 3}
+    Volume: 0.4
+    PitchJitter: 0
+    MinInterval: 0.15
+    MaxVoices: 2
+    PausesWithGame: 0
+  - Id: 22
+    Clips:
+    - {fileID: 8300000, guid: 4d0ed8662fe0a4e30819571bd3755c10, type: 3}
+    - {fileID: 8300000, guid: 924934d7e905644db8cff9a1f6d4ef36, type: 3}
+    - {fileID: 8300000, guid: 6b319b81ebb5b4f928bb03f866fa3ef6, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.06
+    MinInterval: 0.06
+    MaxVoices: 3
+    PausesWithGame: 0
+  - Id: 24
+    Clips:
+    - {fileID: 8300000, guid: 2cca7bae813894ba9b4af17fcd962d0d, type: 3}
+    Volume: 0.55
+    PitchJitter: 0
+    MinInterval: 0.5
+    MaxVoices: 1
+    PausesWithGame: 0
+  - Id: 40
+    Clips:
+    - {fileID: 8300000, guid: 5199a5f231e374d5bb62b1d4da8551d1, type: 3}
+    - {fileID: 8300000, guid: eb92d10db8b804fea839470eec1be927, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.08
+    MinInterval: 0.04
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 41
+    Clips:
+    - {fileID: 8300000, guid: e52557190b2f943078bb2851a9f07749, type: 3}
+    - {fileID: 8300000, guid: 3fe3c903693ec421dbbf2b5371c383b0, type: 3}
+    - {fileID: 8300000, guid: f65e46bb3a17140a0802afc821d176cd, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.07
+    MinInterval: 0.05
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 42
+    Clips:
+    - {fileID: 8300000, guid: eec0e56aea378483185b9c1e9efa84fa, type: 3}
+    - {fileID: 8300000, guid: f83d94956d6fa42799d1c1e3f0fa6009, type: 3}
+    Volume: 0.32
+    PitchJitter: 0.08
+    MinInterval: 0.08
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 43
+    Clips:
+    - {fileID: 8300000, guid: 86801c758e67749cbaebcca06f3ea95f, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.04
+    MinInterval: 0.1
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 44
+    Clips:
+    - {fileID: 8300000, guid: 53d0fb1b4cc2e466d9356bd64ccc2a26, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.05
+    MinInterval: 0.1
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 60
+    Clips:
+    - {fileID: 8300000, guid: 20d99fd6cf0c3424593a96080b349ba2, type: 3}
+    - {fileID: 8300000, guid: 31fb382fcc1f84171a04989af9f2cda6, type: 3}
+    - {fileID: 8300000, guid: f886d9d275cd843218be70bf72188039, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.08
+    MinInterval: 0.04
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 61
+    Clips:
+    - {fileID: 8300000, guid: 49c7928cf445a458fa27204b9a795c78, type: 3}
+    - {fileID: 8300000, guid: 9305b7fec643b4cf0929284d9bd8f2ac, type: 3}
+    - {fileID: 8300000, guid: 1dba1e2d3c5524b4d89ed0fc16b34ab5, type: 3}
+    Volume: 0.55
+    PitchJitter: 0.08
+    MinInterval: 0.04
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 62
+    Clips:
+    - {fileID: 8300000, guid: 678f7e195b7c64357b105e1edf87e774, type: 3}
+    - {fileID: 8300000, guid: 8501152b0c5da494d8d50255233af457, type: 3}
+    - {fileID: 8300000, guid: 1a9e77376ddda471ba01fc9b388e0120, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.08
+    MinInterval: 0.04
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 63
+    Clips:
+    - {fileID: 8300000, guid: 3c2fa22f857114fe6aa7a56297abaa93, type: 3}
+    - {fileID: 8300000, guid: df182536b41654e86aa516d9e0ea7c27, type: 3}
+    - {fileID: 8300000, guid: c320ddc91467f45f79927b4894b7dc3b, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.08
+    MinInterval: 0.04
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 64
+    Clips:
+    - {fileID: 8300000, guid: 0e5e157ff8cea4ac0b72a5c4e27ee644, type: 3}
+    - {fileID: 8300000, guid: ff1d8672990894d30b78688e9751f5a5, type: 3}
+    - {fileID: 8300000, guid: ced7d31af1cec42078f726d97d6f9066, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.07
+    MinInterval: 0.04
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 65
+    Clips:
+    - {fileID: 8300000, guid: 67347c6567b174955beb33e82fcb0127, type: 3}
+    - {fileID: 8300000, guid: 6bd6a1ea5df084022baf62841538d3a5, type: 3}
+    - {fileID: 8300000, guid: a80bb3da647ac4be1b59e901c58acfbb, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.06
+    MinInterval: 0.04
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 80
+    Clips:
+    - {fileID: 8300000, guid: 9a96648a4e1704f7fb2344a4392514c1, type: 3}
+    - {fileID: 8300000, guid: e801a0298b5ac4a87a37aecd56958ca9, type: 3}
+    - {fileID: 8300000, guid: c23f68a12a9ba4717b5326cd66c46383, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.08
+    MinInterval: 0.05
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 81
+    Clips:
+    - {fileID: 8300000, guid: 814f2db9966024b0e8dcb51e580166f4, type: 3}
+    - {fileID: 8300000, guid: be00c8efdfdfe4e3ca1d5ddc604f8d17, type: 3}
+    - {fileID: 8300000, guid: d388ca7b0bbb5432e8abc964d992bf15, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.07
+    MinInterval: 0.05
+    MaxVoices: 3
+    PausesWithGame: 1
+  - Id: 82
+    Clips:
+    - {fileID: 8300000, guid: 0dc35a6287dc146d7809bdd439ad4639, type: 3}
+    - {fileID: 8300000, guid: d609c0369ee934492989775a70f3f233, type: 3}
+    - {fileID: 8300000, guid: 485eb4f9bed4641b788ab1fecd950c75, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.05
+    MinInterval: 0.1
+    MaxVoices: 2
+    PausesWithGame: 1
+  - Id: 83
+    Clips:
+    - {fileID: 8300000, guid: 0211c56600bf44b7084fc6ac82c47c18, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.02
+    MinInterval: 0.1
+    MaxVoices: 2
+    PausesWithGame: 1
+  - Id: 100
+    Clips:
+    - {fileID: 8300000, guid: 165cdc8bcc58247bb94664d41c3afa3a, type: 3}
+    - {fileID: 8300000, guid: a10479edec5f045be9d3a05f9b01b0ea, type: 3}
+    - {fileID: 8300000, guid: ec5ea5dc5d2ce4718bb5ea4178fc3204, type: 3}
+    - {fileID: 8300000, guid: e5523e6e1d67c41b8813f2345736cb87, type: 3}
+    Volume: 0.55
+    PitchJitter: 0.06
+    MinInterval: 0.05
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 101
+    Clips:
+    - {fileID: 8300000, guid: 322d04dd7af0d497e8de0724dd67eac7, type: 3}
+    - {fileID: 8300000, guid: 09c1f8d18516747a9b87ee4b2b6d2177, type: 3}
+    - {fileID: 8300000, guid: 5ce1c5a3d3b2f44659db721746a5a8b9, type: 3}
+    Volume: 0.4
+    PitchJitter: 0.08
+    MinInterval: 0.05
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 102
+    Clips:
+    - {fileID: 8300000, guid: 29adca49c13f645c6a9bac23943a0343, type: 3}
+    - {fileID: 8300000, guid: 7a9b8cfc8d7b146938521c231c826c0b, type: 3}
+    - {fileID: 8300000, guid: 81b5cb70a917344fabec69ef1702db48, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.06
+    MinInterval: 0.05
+    MaxVoices: 4
+    PausesWithGame: 1
+  - Id: 103
+    Clips:
+    - {fileID: 8300000, guid: 903dbe1f048b54bd3bf4af5f5781b419, type: 3}
+    Volume: 0.35
+    PitchJitter: 0
+    MinInterval: 0
+    MaxVoices: 8
+    PausesWithGame: 1
+  - Id: 104
+    Clips:
+    - {fileID: 8300000, guid: 5e9edaa9ce3f845bfbb526f08adb1297, type: 3}
+    Volume: 0.55
+    PitchJitter: 0
+    MinInterval: 0
+    MaxVoices: 8
+    PausesWithGame: 1
+  - Id: 105
+    Clips:
+    - {fileID: 8300000, guid: b6a7d592357314c7c8dae41c77b63fa1, type: 3}
+    Volume: 0.55
+    PitchJitter: 0
+    MinInterval: 0
+    MaxVoices: 8
+    PausesWithGame: 1
+  - Id: 106
+    Clips:
+    - {fileID: 8300000, guid: a8b41b2fc822b485a850225a057a8ed5, type: 3}
+    Volume: 0.5
+    PitchJitter: 0
+    MinInterval: 0
+    MaxVoices: 8
+    PausesWithGame: 1
+  - Id: 107
+    Clips:
+    - {fileID: 8300000, guid: 40ba5c2770d3b43c59667b7c2b802ce9, type: 3}
+    Volume: 0.55
+    PitchJitter: 0.04
+    MinInterval: 0.2
+    MaxVoices: 2
+    PausesWithGame: 1
+  - Id: 108
+    Clips:
+    - {fileID: 8300000, guid: fe2b73ae835c149219d69b80124b0d6c, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.05
+    MinInterval: 0.2
+    MaxVoices: 2
+    PausesWithGame: 1
+  - Id: 109
+    Clips:
+    - {fileID: 8300000, guid: 572c7d2567bdb4978bbbc94c5f7c3410, type: 3}
+    Volume: 0.55
+    PitchJitter: 0.05
+    MinInterval: 0.2
+    MaxVoices: 2
+    PausesWithGame: 1
+  - Id: 110
+    Clips:
+    - {fileID: 8300000, guid: 219b6f248f88c4062a4716e5d79d2cad, type: 3}
+    Volume: 0.4
+    PitchJitter: 0.02
+    MinInterval: 0.08
+    MaxVoices: 3
+    PausesWithGame: 1
+  - Id: 111
+    Clips:
+    - {fileID: 8300000, guid: 81482ad15a263444cba1895c9841a0f2, type: 3}
+    - {fileID: 8300000, guid: 94576b5dc7019494585e846edc7e96e1, type: 3}
+    Volume: 0.4
+    PitchJitter: 0.01
+    MinInterval: 0.05
+    MaxVoices: 2
+    PausesWithGame: 1
+  - Id: 130
+    Clips:
+    - {fileID: 8300000, guid: c923c018d144748e589f9af5709b341a, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.02
+    MinInterval: 0.6
+    MaxVoices: 1
+    PausesWithGame: 1
+  - Id: 131
+    Clips:
+    - {fileID: 8300000, guid: 2e395340a731845ab9a781f8024bbb03, type: 3}
+    - {fileID: 8300000, guid: 4e9fc5a3e1cb04f01b71e7d1509e24f7, type: 3}
+    Volume: 0.6
+    PitchJitter: 0.04
+    MinInterval: 0.1
+    MaxVoices: 2
+    PausesWithGame: 1
+  - Id: 132
+    Clips:
+    - {fileID: 8300000, guid: 91062d3f2c72b47fcae12da9ed8f4315, type: 3}
+    Volume: 0.5
+    PitchJitter: 0
+    MinInterval: 0.3
+    MaxVoices: 1
+    PausesWithGame: 1
+  - Id: 133
+    Clips:
+    - {fileID: 8300000, guid: 753e14293df844f3c861341d1c3c1726, type: 3}
+    Volume: 0.55
+    PitchJitter: 0
+    MinInterval: 0.2
+    MaxVoices: 1
+    PausesWithGame: 0
+  - Id: 134
+    Clips:
+    - {fileID: 8300000, guid: 6823910b8a5144e219ad0af2eed2038c, type: 3}
+    Volume: 0.6
+    PitchJitter: 0
+    MinInterval: 0.5
+    MaxVoices: 1
+    PausesWithGame: 0
+  - Id: 135
+    Clips:
+    - {fileID: 8300000, guid: 0a0bd107722e4469eba361b6dc5848fd, type: 3}
+    Volume: 0.5
+    PitchJitter: 0
+    MinInterval: 0.2
+    MaxVoices: 1
+    PausesWithGame: 1
+  - Id: 136
+    Clips:
+    - {fileID: 8300000, guid: affbda50fce314db9b9dc1b825b4e55b, type: 3}
+    Volume: 0.6
+    PitchJitter: 0
+    MinInterval: 1
+    MaxVoices: 1
+    PausesWithGame: 0
+  - Id: 137
+    Clips:
+    - {fileID: 8300000, guid: 37cc1f5a9ab104e4097c542f0b83acdb, type: 3}
+    Volume: 0.6
+    PitchJitter: 0
+    MinInterval: 0.1
+    MaxVoices: 3
+    PausesWithGame: 0
+  - Id: 138
+    Clips:
+    - {fileID: 8300000, guid: 6501e0260aa774fe29dd6fe4af56fe14, type: 3}
+    - {fileID: 8300000, guid: ed8524832136446ceaf4e412f84db3b9, type: 3}
+    - {fileID: 8300000, guid: b862836683840438185d3fedc8766193, type: 3}
+    Volume: 0.3
+    PitchJitter: 0.03
+    MinInterval: 0.06
+    MaxVoices: 2
+    PausesWithGame: 0
+  - Id: 112
+    Clips:
+    - {fileID: 8300000, guid: b0c65f4d203f7427ab412ad6dc6827cb, type: 3}
+    Volume: 0.6
+    PitchJitter: 0
+    MinInterval: 0.12
+    MaxVoices: 3
+    PausesWithGame: 1

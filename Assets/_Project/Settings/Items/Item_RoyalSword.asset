@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Royal Sword
   _icon: {fileID: 21300000, guid: fb3176537f699459a9a323354a966b74, type: 3}
   _prefab: {fileID: 7815380379219094884, guid: 2e6d89e993a81475d92f0ab75f93bfef, type: 3}
+  _soundMaterial: 0

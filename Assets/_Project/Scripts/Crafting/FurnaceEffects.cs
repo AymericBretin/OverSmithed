@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using OverSmithed.Effects;
 using UnityEngine;
 
@@ -94,6 +95,8 @@ namespace OverSmithed.Crafting
             }
         }
 
+        private readonly LoopedSound _burnSound = new(Sfx.FurnaceLoop);
+
         private void OnEnable()
         {
             if (_station != null)
@@ -111,6 +114,7 @@ namespace OverSmithed.Crafting
             _heat = 0f;
             _flash = 0f;
             ApplyHeat(0f, 1f);
+            _burnSound.Stop();
         }
 
         private void HandleWorkCompleted(Station station)
@@ -150,6 +154,8 @@ namespace OverSmithed.Crafting
             // A ready item waiting = fully hot, like at the very end of the work.
             var progress = !spawned ? 0f : _station.IsWorking ? _station.Progress : 1f;
             ApplyHeat(deltaTime, progress);
+            // The fire crackles while it is hot (the overheat fire has its own, louder sound).
+            _burnSound.Update(_heat > 0.02f, transform, _heat);
         }
 
         private void ApplyHeat(float deltaTime, float progress)

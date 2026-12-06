@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using UnityEngine;
 
 namespace OverSmithed.MenuScene
@@ -72,6 +73,7 @@ namespace OverSmithed.MenuScene
                 _sparks.Emit(_sparkCount);
             }
             _flash = 1f;
+            AudioManager.PlayAt(Sfx.AnvilStrike, _sparks != null ? _sparks.transform.position : transform.position, 0.3f);
         }
     }
 }

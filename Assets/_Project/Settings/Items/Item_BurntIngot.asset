@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Burnt Ingot
   _icon: {fileID: 21300000, guid: 59680585c85c444b1b951bef42db3441, type: 3}
   _prefab: {fileID: 1879242770333412216, guid: 0f70ce7839424403991ec36aa150a159, type: 3}
+  _soundMaterial: 0

@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Cloth
   _icon: {fileID: 21300000, guid: 79d849e87b71d442ca42983bd6ea9d17, type: 3}
   _prefab: {fileID: 4833305510477442176, guid: 5c96bf0c127034257ac588bb8def8cf7, type: 3}
+  _soundMaterial: 2

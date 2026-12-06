@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Halberd
   _icon: {fileID: 21300000, guid: 4ea8d7b93b9e849059b79395a103bc3f, type: 3}
   _prefab: {fileID: 1994461005598657913, guid: e4d53efb52714428da8b4fc8a20afe2a, type: 3}
+  _soundMaterial: 0

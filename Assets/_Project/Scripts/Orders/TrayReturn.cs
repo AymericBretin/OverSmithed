@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using OverSmithed.Counters;
 using OverSmithed.Crafting;
 using OverSmithed.Effects;
@@ -43,10 +44,14 @@ namespace OverSmithed.Orders
             return item != null && item.TryGetComponent<Tray>(out var tray) && tray.IsWorn;
         }
 
+        // The returning tray has its own sound (PlayArrival).
+        protected override bool PlaysPlaceSound => false;
+
         /// <summary>Every machine: a worn tray just came back (called by the delivery point's RPC).</summary>
         public void PlayArrival()
         {
             _flapTimer = 0f;
+            AudioManager.PlayAt(Sfx.TrayReturn, ArrivalPosition, 0.8f, 1f, 0.15f);
             if (TryGetComponent<SquashBounce>(out var bounce))
             {
                 bounce.Play(0.25f);

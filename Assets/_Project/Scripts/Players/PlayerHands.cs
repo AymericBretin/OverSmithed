@@ -267,7 +267,12 @@ namespace OverSmithed.Players
                 // A tray is never destroyed: the bin only empties what lies on it.
                 if (held.TryGetComponent<Tray>(out var heldTray))
                 {
-                    return heldTray.ClearContents();
+                    if (!heldTray.ClearContents())
+                    {
+                        return false;
+                    }
+                    trashBin.NotifyDiscarded();
+                    return true;
                 }
                 // A special item (with a home counter, like the water bucket) is never destroyed: like after a
                 // fall, it goes back on its counter with a poof.

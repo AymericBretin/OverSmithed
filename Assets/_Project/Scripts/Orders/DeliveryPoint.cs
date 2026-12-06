@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using OverSmithed.Core;
 using OverSmithed.Counters;
 using OverSmithed.Crafting;
 using OverSmithed.Effects;
@@ -168,6 +169,7 @@ namespace OverSmithed.Orders
                 Instantiate(_coinBurst, point, Quaternion.identity);
             }
             _bellTimer = 0f;
+            AudioManager.PlayAt(Sfx.OrderDelivered, _effectPoint != null ? _effectPoint.position : transform.position);
             // The sold item, drawn locally on the counter, slides away to the back (the real tray is already gone).
             if (_trays != null && _trays.Items != null && _trays.Items.TryGet(itemId, out var definition)
                 && definition.Prefab != null && _salePoint != null)

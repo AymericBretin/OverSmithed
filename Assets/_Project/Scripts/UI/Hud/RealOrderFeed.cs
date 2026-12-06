@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using OverSmithed.Core;
 using OverSmithed.Crafting;
 using OverSmithed.Levels;
 using OverSmithed.Orders;
@@ -59,6 +60,7 @@ namespace OverSmithed.UI
                     {
                         pair.Value.Card.Patience = 0f;
                         _hud.Remove(pair.Value.Card, delivered: false);
+                        AudioManager.Play(Sfx.OrderLost);
                     }
                     else
                     {
@@ -85,6 +87,8 @@ namespace OverSmithed.UI
                     if (item == null) continue;
                     entry = (order, _hud.Add(OrderCardData.FromRecipe(item, _recipeDatabase)));
                     _cards.Add(order.Id, entry);
+                    // The shop bell: a customer came in (several at once ring once, see the sound's min interval).
+                    AudioManager.Play(Sfx.OrderNew);
                 }
                 entry.Card.Patience = manager.GetPatienceNormalized(order);
             }

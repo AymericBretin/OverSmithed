@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Stick
   _icon: {fileID: 21300000, guid: 0a394a95b91ab4c69b83c5b484e909c5, type: 3}
   _prefab: {fileID: 1508853739416631988, guid: 2318326056894470a8b555361b29426b, type: 3}
+  _soundMaterial: 1

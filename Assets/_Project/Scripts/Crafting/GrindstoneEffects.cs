@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using OverSmithed.Core;
 using UnityEngine;
 
 namespace OverSmithed.Crafting
@@ -38,6 +39,7 @@ namespace OverSmithed.Crafting
         private readonly Dictionary<Transform, Vector3> _rustRest = new();
         private Transform _rustOwner;
         private readonly List<Transform> _scratch = new();
+        private readonly LoopedSound _grindSound = new(Sfx.GrindstoneLoop);
 
         public override HandTool Tool => HandTool.Polish;
 
@@ -63,6 +65,7 @@ namespace OverSmithed.Crafting
                 _station.WorkCompleted -= HandleWorkCompleted;
             }
             RestoreRust();
+            _grindSound.Stop();
         }
 
         protected override void OnContact()
@@ -98,6 +101,8 @@ namespace OverSmithed.Crafting
             base.Update();
             var working = _station.IsSpawned && _station.IsWorking;
             _spin = Mathf.MoveTowards(_spin, working ? 1f : 0f, Time.deltaTime / _spinUpTime);
+            // The grinding follows the wheel: it spins up and down with it.
+            _grindSound.Update(_spin > 0.01f, transform, _spin, 0.8f + 0.2f * _spin, 0.05f, 0.05f);
             if (_wheel != null && _spin > 0f)
             {
                 _wheel.Rotate(Vector3.right, _wheelSpeed * _spin * Time.deltaTime, Space.Self);

@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Bow
   _icon: {fileID: 21300000, guid: 0bd0d4739039f4e81aea7d50bdc7f2c8, type: 3}
   _prefab: {fileID: 8208141449104060457, guid: 6bb320242d3ff42ada47be5517ad6d7f, type: 3}
+  _soundMaterial: 1

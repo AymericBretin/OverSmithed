@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Leather Mask
   _icon: {fileID: 21300000, guid: b46bf0ca16a0046b1b5c90af1d39908e, type: 3}
   _prefab: {fileID: 7637707665092431382, guid: 53350598b812b45f5b4b079deb4647b0, type: 3}
+  _soundMaterial: 2

@@ -43,6 +43,9 @@ namespace OverSmithed.Counters
 
         protected override bool AcceptsOntoItem => false;
 
+        // Items roll from belt to belt: no "put down" sound on each cell.
+        protected override bool PlaysPlaceSound => false;
+
         protected override bool Accepts(NetworkItem item)
         {
             return item != _droppedItem || Time.time - _droppedTime > 0.6f;

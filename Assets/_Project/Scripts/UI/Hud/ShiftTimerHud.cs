@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using OverSmithed.Levels;
 using TMPro;
 using UnityEngine;
@@ -73,6 +74,8 @@ namespace OverSmithed.UI
                 if (state == ShiftState.Playing && whole > 0 && whole <= _pulseFrom)
                 {
                     _pulseLeft = _pulseDuration;
+                    // The last seconds tick, a bit higher each second.
+                    AudioManager.Play(Sfx.ShiftTick, 1f, 1f + 0.03f * (_pulseFrom - whole));
                 }
             }
 

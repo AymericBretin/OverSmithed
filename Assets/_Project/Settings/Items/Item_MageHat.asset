@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Mage Hat
   _icon: {fileID: 21300000, guid: 7299444f6258144c0a02a95766306606, type: 3}
   _prefab: {fileID: 5569050540722453379, guid: 51968b323f5fd4da5b41fb531878cdab, type: 3}
+  _soundMaterial: 2

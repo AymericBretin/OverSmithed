@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Gold Ingot
   _icon: {fileID: 21300000, guid: 3d14b3665d6ce4a1c9346473b0b1d046, type: 3}
   _prefab: {fileID: 4388271682030737180, guid: eaa0289d555724c6b834c5e964246ce9, type: 3}
+  _soundMaterial: 0

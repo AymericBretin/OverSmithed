@@ -60,3 +60,5 @@ MonoBehaviour:
     MaxOpen: {x: 3, y: 4}
     Patience: {x: 70, y: 50}
   _starCoins: 2800000064000000a0000000i
+  _music: {fileID: 0}
+  _ambience: {fileID: 8300000, guid: 3780377e47bfe420d85620cdcc9e3107, type: 3}

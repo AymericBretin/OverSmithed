@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using OverSmithed.Core;
 using OverSmithed.Crafting;
 using OverSmithed.Effects;
 using OverSmithed.Interaction;
 using OverSmithed.Items;
+using OverSmithed.Levels;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -117,6 +119,12 @@ namespace OverSmithed.Counters
         /// False when nothing may go ONTO the item lying here (a station: no parts or trays piled on its item).
         /// </summary>
         protected virtual bool AcceptsOntoItem => true;
+
+        /// <summary>
+        /// Every machine: an item arriving here makes its "put down" sound (FLOW-11). Off where items arrive by
+        /// themselves (belts, the tray return hatch has its own sound).
+        /// </summary>
+        protected virtual bool PlaysPlaceSound => true;
 
         /// <summary>Which items this counter takes. A plain counter takes any item.</summary>
         protected virtual bool Accepts(NetworkItem item)
@@ -254,7 +262,19 @@ namespace OverSmithed.Counters
             {
                 _bounce.Play(item != null ? _landBounceDelay : 0f);
             }
+            if (item != null && PlaysPlaceSound && item.Definition != null && IsShiftPlaying())
+            {
+                // With the bounce: when the item lands.
+                AudioManager.PlayAt(item.Definition.ImpactSound, ItemPoint.position, 0.8f, 1f, _landBounceDelay);
+            }
             ItemChanged?.Invoke(this);
+        }
+
+        // Starting items (placed while the level loads) make no sound. A scene without a shift: after 2 seconds.
+        private static bool IsShiftPlaying()
+        {
+            var shift = ShiftTimer.Current;
+            return shift != null ? shift.State == ShiftState.Playing : Time.timeSinceLevelLoad > 2f;
         }
 
         private void HandleLoadEventCompleted(string sceneName, LoadSceneMode mode,
