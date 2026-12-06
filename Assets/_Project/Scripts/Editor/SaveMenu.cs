@@ -13,5 +13,12 @@ namespace OverSmithed.Editor
             GameProgress.ResetAll();
             Debug.Log("[Save] Back to a new save: the story intro plays again before level 1.");
         }
+
+        [MenuItem("OverSmithed/Reset Best Stars and Coins", priority = 201)]
+        private static void ResetRecords()
+        {
+            GameProgress.ResetRecords();
+            Debug.Log("[Save] Best stars and coins of every level forgotten.");
+        }
     }
 }

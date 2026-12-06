@@ -25,6 +25,10 @@ namespace OverSmithed.Tests
         private ShiftTimer _shift;
         private OrderManager _orders;
         private ushort _port;
+        private (string key, int? value)[] _savedPrefs;
+
+        // Ending a shift saves the level's best (FLOW-7): the editor's real save is put back after each test.
+        private static readonly string[] SaveKeys = { "progress.level1.bestStars", "progress.level1.bestCoins" };
 
         private static LevelDefinition Level => AssetDatabase.LoadAssetAtPath<LevelDefinition>(LevelPath);
 
@@ -63,6 +67,8 @@ namespace OverSmithed.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
+            _savedPrefs = Array.ConvertAll(SaveKeys, key => (key, PlayerPrefs.HasKey(key) ? PlayerPrefs.GetInt(key) : (int?)null));
+
             // A network prefab holding the shift and the team coins, like the Game scene's objects.
             _template = new GameObject("Shift test prefab");
             var networkObject = _template.AddComponent<NetworkObject>();
@@ -180,6 +186,12 @@ namespace OverSmithed.Tests
             foreach (var manager in new[] { _lateClient, _client, _host })
                 if (manager != null) Object.Destroy(manager.gameObject);
             if (_template != null) Object.Destroy(_template);
+            foreach (var (key, value) in _savedPrefs ?? Array.Empty<(string, int?)>())
+            {
+                if (value.HasValue) PlayerPrefs.SetInt(key, value.Value);
+                else PlayerPrefs.DeleteKey(key);
+            }
+            PlayerPrefs.Save();
             yield return null;
         }
     }

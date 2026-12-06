@@ -29,7 +29,8 @@ namespace OverSmithed.Levels
     /// It points to the <see cref="LevelDefinition"/> of its scene (<see cref="Level"/>): the shift time comes from it,
     /// and the orders and stars read their settings there too. Same scene on every machine = same asset: nothing to sync.
     /// When time is up, the host turns the team's coins into 0 to 3 stars with the level's limits and sends the same
-    /// <see cref="Result"/> to every machine (CR-17).
+    /// <see cref="Result"/> to every machine (CR-17), and saves the level's best stars and coins on its machine
+    /// (<see cref="Core.GameProgress"/>, FLOW-7).
     /// </summary>
     public class ShiftTimer : NetworkBehaviour
     {
@@ -222,6 +223,23 @@ namespace OverSmithed.Levels
             // Ended: the coins are final (deliveries are refused once the shift is not playing). A new shift clears them.
             _result.Value = state == ShiftState.Ended ? MakeResult() : default;
             _state.Value = state;
+            if (state == ShiftState.Ended)
+            {
+                SaveBest(_result.Value);
+            }
+        }
+
+        // Host: the save is on the host's machine (FLOW-7). Keeps the best stars and the best coins of the level.
+        private void SaveBest(ShiftResult result)
+        {
+            if (_level == null)
+            {
+                return;
+            }
+            Core.GameProgress.TryGetBest(_level.Number, out var bestStars, out var bestCoins);
+            Core.GameProgress.RecordResult(_level.Number, result.Stars, result.Coins);
+            Debug.Log($"[Save] Level {_level.Number}: {result.Stars} star(s), {result.Coins} coins " +
+                      $"(best before: {bestStars} star(s), {bestCoins} coins).");
         }
 
         // Host: the team's coins and the stars this level gives for them (CR-17).
@@ -305,6 +323,13 @@ namespace OverSmithed.Levels
         private void EndFromMenu()
         {
             EndShift();
+        }
+
+        [ContextMenu("Reset Saved Best Stars and Coins")]
+        private void ResetRecordsFromMenu()
+        {
+            Core.GameProgress.ResetRecords();
+            Debug.Log("[Save] Best stars and coins of every level forgotten.");
         }
     }
 }

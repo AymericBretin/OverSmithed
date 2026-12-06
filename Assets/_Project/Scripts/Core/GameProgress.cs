@@ -5,8 +5,8 @@ namespace OverSmithed.Core
     /// <summary>
     /// The save of this machine (what the players have done so far), kept in PlayerPrefs. Online games use the HOST's
     /// save: only the host reads and writes it (the world map sends the host's records to the clients). It knows if
-    /// the story intro was seen and the best stars + coins of each level (by level number). FLOW-7 (#62) calls
-    /// <see cref="RecordResult"/> after each shift. "New save" = nothing saved yet (or <see cref="ResetAll"/>).
+    /// the story intro was seen and the best stars + coins of each level (by level number). The host's ShiftTimer
+    /// calls <see cref="RecordResult"/> when a shift ends (FLOW-7). "New save" = nothing saved yet (or <see cref="ResetAll"/>).
     /// </summary>
     public static class GameProgress
     {
@@ -54,6 +54,12 @@ namespace OverSmithed.Core
         public static void ResetAll()
         {
             PlayerPrefs.DeleteKey(IntroSeenKey);
+            ResetRecords();
+        }
+
+        /// <summary>Forgets the best stars and coins of every level (for testing). The intro stays seen.</summary>
+        public static void ResetRecords()
+        {
             for (var level = 1; level <= MaxLevelNumber; level++)
             {
                 PlayerPrefs.DeleteKey(StarsKey(level));
