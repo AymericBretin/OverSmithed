@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Banner
   _icon: {fileID: 21300000, guid: 084d28cfc9a9c47fa85fbb8f4df85e29, type: 3}
   _prefab: {fileID: 2479446971635793304, guid: c56ba704f6b7b45e798034b9f9ef3518, type: 3}
+  _soundMaterial: 2

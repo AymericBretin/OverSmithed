@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Magic Staff
   _icon: {fileID: 21300000, guid: a58ad15cbd4a14216b3c1d76fa51a5dd, type: 3}
   _prefab: {fileID: 8877928226160218433, guid: 998816323f0c140c1b9178794edfd8a0, type: 3}
+  _soundMaterial: 1

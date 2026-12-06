@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Assassin Hood
   _icon: {fileID: 21300000, guid: 734428c75eaff416b8a9896d561a4c39, type: 3}
   _prefab: {fileID: 1499863591723787900, guid: 26148e4ff78f6409f8192f1ec7018934, type: 3}
+  _soundMaterial: 2

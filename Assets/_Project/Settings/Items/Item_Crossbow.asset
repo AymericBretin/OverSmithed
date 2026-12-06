@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Crossbow
   _icon: {fileID: 21300000, guid: 2e6779bb031c746d9be05e83f3f99e76, type: 3}
   _prefab: {fileID: 4920266850718946240, guid: e6166238c504c436ebd32529f6de7e4d, type: 3}
+  _soundMaterial: 1

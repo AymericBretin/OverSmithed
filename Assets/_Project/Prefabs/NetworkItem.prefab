@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 6337504189052662298}
   - component: {fileID: 4026866972219397333}
   - component: {fileID: 1416377618350089066}
+  - component: {fileID: 3469442436799136515}
   m_Layer: 7
   m_Name: NetworkItem
   m_TagString: Untagged
@@ -133,6 +134,8 @@ MonoBehaviour:
   _body: {fileID: 4318505122420209314}
   _collider: {fileID: 4026866972219397333}
   _poofPrefab: {fileID: 8220202884937276124, guid: fb8f2232aa052472cb95cc8aa9be4fd4, type: 3}
+  _pushOffSpeed: 2.4
+  _pushOffLift: 1.4
 --- !u!114 &8497730101452954563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243,6 +246,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Items.ItemThrowTrail
   _trail: {fileID: 4769950456731940910}
+--- !u!114 &3469442436799136515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1931711749682888356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b12e8654c16db45349eeba22c3798148, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Items.ItemSounds
+  _minFallSpeed: 1.8
+  _minFallHeight: 0.2
+  _loudSpeed: 7
 --- !u!1 &7916218912935841251
 GameObject:
   m_ObjectHideFlags: 0

@@ -110,6 +110,8 @@ namespace OverSmithed.UI
         private bool _messagesRegistered;
 
         private Phase _phase = Phase.Hidden;
+        // The shutter's beam hit the floor in this drop (its thud played).
+        private bool _landed;
         private float _phaseTime;
         private float _cover;          // 0 = lifted out above the screen, 1 = covering
         private float _fromCover;
@@ -389,6 +391,11 @@ namespace OverSmithed.UI
         {
             _phase = phase;
             _phaseTime = 0f;
+            _landed = false;
+            if (phase == Phase.Leaving)
+            {
+                AudioManager.Play(Sfx.UiShutterLift);
+            }
             _fromCover = _cover;
             if (phase == Phase.Entering && _fromCover <= 0f)
             {
@@ -438,6 +445,11 @@ namespace OverSmithed.UI
                     _cover = Mathf.Lerp(_fromCover, 1f, eased);
                     if (t >= 1f)
                     {
+                        if (!_landed)
+                        {
+                            _landed = true;
+                            AudioManager.Play(Sfx.UiShutter);
+                        }
                         var u = (_phaseTime - dropTime) / _bounceTime;
                         bounce = u < 1f ? Mathf.Sin(u * Mathf.PI) * _bounceHeight * (1f - u) : 0f;
                         if (u >= 1f)
@@ -630,6 +642,8 @@ namespace OverSmithed.UI
         private void Strike()
         {
             _strikes++;
+            // The little forge in the middle: a soft hammer blow.
+            AudioManager.Play(Sfx.AnvilStrike, 0.3f, 1.15f);
             _hitFlash = 1f;
             for (var i = 0; i < _sparks.Length; i++)
             {

@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using UnityEngine;
 
 namespace OverSmithed.Crafting
@@ -26,6 +27,8 @@ namespace OverSmithed.Crafting
         protected override float HoldBlowTime => Mathf.Max(0.05f, _hitInterval);
 
         protected override float ContactPhase => _hitPhase;
+
+        protected override Sfx ContactSound => Sfx.AnvilStrike;
 
         protected override void OnEnable()
         {

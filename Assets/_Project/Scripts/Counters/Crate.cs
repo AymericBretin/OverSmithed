@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using OverSmithed.Effects;
 using OverSmithed.Interaction;
 using OverSmithed.Items;
@@ -72,6 +73,7 @@ namespace OverSmithed.Counters
             {
                 _bounce.Play();
             }
+            AudioManager.PlayAt(Sfx.CrateTake, TakePoint.position);
             // A client may create the item directly in the player's hands: this makes it fly out of the crate
             // there too. If the item is already gone, there is nothing to show.
             if (item.TryGet(out var networkObject) && networkObject.TryGetComponent<ItemVisualMotion>(out var motion))

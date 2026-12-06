@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Gold Ore
   _icon: {fileID: 21300000, guid: eabfa9fed9b544f4a90a8ce2768790c2, type: 3}
   _prefab: {fileID: 2383749036668879882, guid: 4be9f6afa16d6458aaa4a0c2eb79cb2b, type: 3}
+  _soundMaterial: 3

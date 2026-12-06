@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using OverSmithed.Core;
 using OverSmithed.Counters;
 using OverSmithed.Items;
 using UnityEngine;
@@ -45,6 +46,8 @@ namespace OverSmithed.Crafting
         protected override float HoldBlowTime => Mathf.Max(0.05f, _strokeTime);
 
         protected override float ContactPhase => _cutPhase;
+
+        protected override Sfx ContactSound => Tool == HandTool.Sew ? Sfx.SewSnip : Sfx.SawStroke;
 
         protected override void OnEnable()
         {

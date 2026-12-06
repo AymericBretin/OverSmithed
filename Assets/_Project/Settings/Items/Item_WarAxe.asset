@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: War Axe
   _icon: {fileID: 21300000, guid: eeb0b581ff0f9470c9941368ccc8ac53, type: 3}
   _prefab: {fileID: 7734828639884412845, guid: 16faa67c8886f44b3989fa89057df89e, type: 3}
+  _soundMaterial: 0

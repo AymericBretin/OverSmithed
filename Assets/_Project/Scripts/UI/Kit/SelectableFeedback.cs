@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -12,12 +13,24 @@ namespace OverSmithed.UI
     /// before (else Space / Enter / A would press a button the mouse only passed over).
     /// Mouse-only buttons (<see cref="_selectOnHover"/> off, e.g. the lobby where A / Space / Enter join or start)
     /// are never selected at all: they only grow under the pointer.
+    /// Sounds (FLOW-11): a click when it is pressed (a "back" sound for Back / Close buttons, see
+    /// <see cref="_pressSound"/>). No sound on hover / selection or on slider moves (Aymeric's choice).
     /// </summary>
     [RequireComponent(typeof(Selectable), typeof(CanvasGroup))]
     [DisallowMultipleComponent]
     public class SelectableFeedback : MonoBehaviour, IPointerEnterHandler, IPointerDownHandler, IPointerUpHandler,
-        IPointerExitHandler
+        IPointerExitHandler, IPointerClickHandler, ISubmitHandler
     {
+        /// <summary>The sound of a press.</summary>
+        public enum PressSound
+        {
+            /// <summary>Back for an object named Back / Close / Cancel, else Click.</summary>
+            Auto = 0,
+            Click = 1,
+            Back = 2,
+            None = 3,
+        }
+
         [Tooltip("Shown while this element is selected (keyboard, gamepad or mouse hover).")]
         [SerializeField] private GameObject _focusFrame;
         [Tooltip("What grows and squashes. Empty: this object.")]
@@ -30,6 +43,8 @@ namespace OverSmithed.UI
         [Tooltip("On: hovering selects this element (menus usable with mouse, keys and gamepad). Off: a mouse-only " +
                  "button, never selected, so the submit keys (A / Space / Enter) can never press it.")]
         [SerializeField] private bool _selectOnHover = true;
+        [Tooltip("Sound when pressed. Auto: the back sound for Back / Close / Cancel buttons, else a click.")]
+        [SerializeField] private PressSound _pressSound = PressSound.Auto;
 
         // The element the mouse selected by hovering it, and what was selected before (given back on exit).
         private static SelectableFeedback _hoverOwner;
@@ -39,6 +54,8 @@ namespace OverSmithed.UI
         private CanvasGroup _canvasGroup;
         private bool _pressed;
         private bool _hovered;
+        private bool _wasInteractable;
+        private Sfx _pressSfx;
 
         /// <summary>True when <paramref name="target"/> is selected only because the mouse is over it.</summary>
         public static bool IsHoverSelection(GameObject target)
@@ -61,6 +78,55 @@ namespace OverSmithed.UI
             if (_scaleTarget == null)
             {
                 _scaleTarget = (RectTransform)transform;
+            }
+            _pressSfx = ResolvePressSound();
+        }
+
+        private void OnEnable()
+        {
+            _wasInteractable = _selectable != null && _selectable.IsInteractable();
+        }
+
+        private Sfx ResolvePressSound()
+        {
+            switch (_pressSound)
+            {
+                case PressSound.Click:
+                    return Sfx.UiClick;
+                case PressSound.Back:
+                    return Sfx.UiBack;
+                case PressSound.None:
+                    return Sfx.None;
+            }
+            // Sliders are silent (Aymeric: no sound on hover / slider moves).
+            if (_selectable is Slider)
+            {
+                return Sfx.None;
+            }
+            var objectName = gameObject.name;
+            return objectName.Contains("Back") || objectName.Contains("Close") || objectName.Contains("Cancel")
+                ? Sfx.UiBack : Sfx.UiClick;
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Left)
+            {
+                PlayPress();
+            }
+        }
+
+        public void OnSubmit(BaseEventData eventData)
+        {
+            PlayPress();
+        }
+
+        // Interactable as last seen: the button's own click may have turned it off already (a screen closing).
+        private void PlayPress()
+        {
+            if (_pressSfx != Sfx.None && (_wasInteractable || _selectable.IsInteractable()))
+            {
+                AudioManager.Play(_pressSfx);
             }
         }
 
@@ -94,6 +160,7 @@ namespace OverSmithed.UI
             {
                 _focusFrame.SetActive(selected);
             }
+            _wasInteractable = interactable;
             if (_canvasGroup != null)
             {
                 _canvasGroup.alpha = interactable ? 1f : _disabledAlpha;

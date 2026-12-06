@@ -67,6 +67,8 @@ namespace OverSmithed.UI
         private float _endedFor = -1f; // real seconds since the shift ended (-1: not ended)
         private float _openFor;        // real seconds since the screen opened
         private int _shownStars;
+        private int _shownCoins;
+        private bool _shutterLanded;
         private bool _open;
         private bool _leaving;
 
@@ -119,6 +121,9 @@ namespace OverSmithed.UI
             _leaving = false;
             _openFor = 0f;
             _shownStars = 0;
+            _shutterLanded = false;
+            _shownCoins = 0;
+            AudioManager.Play(Sfx.UiOpen);
             _result = shift.Result;
 
             var level = shift.Level;
@@ -174,6 +179,11 @@ namespace OverSmithed.UI
                 var u = (_openFor - _dropTime) / _bounceTime;
                 bounce = u < 1f ? Mathf.Sin(u * Mathf.PI) * _bounceHeight * (1f - u) : 0f;
             }
+            if (t >= 1f && !_shutterLanded)
+            {
+                _shutterLanded = true;
+                AudioManager.Play(Sfx.UiShutter);
+            }
             var height = ((RectTransform)transform).rect.height + _beamHeight;
             _curtain.anchoredPosition = new Vector2(0f, (1f - cover) * height - bounce);
         }
@@ -199,12 +209,24 @@ namespace OverSmithed.UI
         {
             var countT = Mathf.Clamp01((_openFor - _coinsStart) / _coinsCountTime);
             var eased = 1f - (1f - countT) * (1f - countT);
-            _coinsText.text = Mathf.RoundToInt(Mathf.Lerp(0f, _result.Coins, eased)).ToString();
+            var coins = Mathf.RoundToInt(Mathf.Lerp(0f, _result.Coins, eased));
+            _coinsText.text = coins.ToString();
+            if (coins != _shownCoins)
+            {
+                // Clicks while the coins count up (the sound's min interval keeps them apart).
+                _shownCoins = coins;
+                AudioManager.Play(Sfx.ResultsCoin, 0.8f, 0.9f + 0.3f * countT);
+            }
 
             var starsStart = _coinsStart + _coinsCountTime;
             var stars = _openFor < starsStart ? 0 : Mathf.Min(_result.Stars, 1 + (int)((_openFor - starsStart) / _starInterval));
             if (stars != _shownStars)
             {
+                if (stars > _shownStars)
+                {
+                    // Each star a bit higher.
+                    AudioManager.Play(Sfx.ResultsStar, 1f, 1f + 0.12f * (stars - 1));
+                }
                 _shownStars = stars;
                 _stars.Value = stars;
             }

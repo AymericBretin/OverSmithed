@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using OverSmithed.Effects;
 using UnityEngine;
 
@@ -50,6 +51,9 @@ namespace OverSmithed.Crafting
             Apply(0f);
         }
 
+        private readonly LoopedSound _warningSound = new(Sfx.FurnaceWarningLoop);
+        private readonly LoopedSound _fireSound = new(Sfx.FireLoop);
+
         private void OnEnable()
         {
             if (_overheat != null)
@@ -66,6 +70,8 @@ namespace OverSmithed.Crafting
             }
             _fire = 0f;
             Apply(0f);
+            _warningSound.Stop(0f);
+            _fireSound.Stop(0f);
         }
 
         private void HandlePhaseChanged(StationOverheat overheat, OverheatPhase previous, OverheatPhase current)
@@ -78,10 +84,14 @@ namespace OverSmithed.Crafting
                 }
                 Emit(_flames, _igniteFlames);
                 Emit(_smoke, _igniteSmoke);
+                var position = overheat.Station.ItemPoint.position;
+                AudioManager.PlayAt(Sfx.ItemBurnt, position);
+                AudioManager.PlayAt(Sfx.FireStart, position);
             }
             else if (previous == OverheatPhase.OnFire)
             {
                 Emit(_smoke, _putOutSmoke);
+                AudioManager.PlayAt(Sfx.SteamHiss, overheat.Station.ItemPoint.position);
             }
         }
 
@@ -95,6 +105,11 @@ namespace OverSmithed.Crafting
             var onFire = _overheat.IsOnFire;
             _fire = Mathf.MoveTowards(_fire, onFire ? 1f : 0f, deltaTime / (onFire ? _fireUpTime : _fireDownTime));
             Apply(deltaTime);
+            // Warning: a sizzle that gets louder and higher until the item burns. Fire: a roar with the flames.
+            var warning = _overheat.IsSpawned && _overheat.IsWarning;
+            var progress = warning ? _overheat.WarningProgress : 0f;
+            _warningSound.Update(warning, transform, 0.5f + 0.5f * progress, 1f + 0.25f * progress, 0.4f, 0.15f);
+            _fireSound.Update(_fire > 0.01f, transform, _fire, 1f, 0.3f, 0.6f);
         }
 
         private void Apply(float deltaTime)

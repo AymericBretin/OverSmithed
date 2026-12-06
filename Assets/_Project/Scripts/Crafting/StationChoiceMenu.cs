@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using OverSmithed.Core;
+using OverSmithed.Counters;
 using OverSmithed.Items;
 using OverSmithed.Players;
 using OverSmithed.UI;
@@ -49,6 +51,8 @@ namespace OverSmithed.Crafting
         private readonly List<string> _keyNames = new();
         private float _shown;
         private float _popTimer;
+        // Local time an item last arrived on the station: its first choice is picked by the host, no tick then.
+        private float _itemArrivedAt = float.MinValue;
         private bool _wasWanted;
 
         private void Awake()
@@ -68,7 +72,13 @@ namespace OverSmithed.Crafting
             if (_station != null)
             {
                 _station.ChoiceChanged += HandleChoiceChanged;
+                _station.ItemChanged += HandleItemChanged;
             }
+        }
+
+        private void HandleItemChanged(Counter counter)
+        {
+            _itemArrivedAt = Time.time;
         }
 
         private void OnDisable()
@@ -76,12 +86,18 @@ namespace OverSmithed.Crafting
             if (_station != null)
             {
                 _station.ChoiceChanged -= HandleChoiceChanged;
+                _station.ItemChanged -= HandleItemChanged;
             }
         }
 
         private void HandleChoiceChanged(Station station)
         {
             _popTimer = _popTime;
+            // A player cycled the choice (not the host's first pick when the item was put down).
+            if (Time.time - _itemArrivedAt > 0.3f)
+            {
+                AudioManager.PlayAt(Sfx.StationChoice, station.ItemPoint.position);
+            }
         }
 
         private void LateUpdate()

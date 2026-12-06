@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using OverSmithed.Core;
 using UnityEngine;
 
 namespace OverSmithed.Crafting
@@ -87,6 +88,9 @@ namespace OverSmithed.Crafting
         /// <summary>The tool hits the item (sparks, sawdust...).</summary>
         protected abstract void OnContact();
 
+        /// <summary>The sound of each blow (FLOW-11). None: no sound per blow (the grindstone has a loop).</summary>
+        protected virtual Sfx ContactSound => Sfx.None;
+
         protected virtual void Update()
         {
             if (_station == null || !_station.IsSpawned || Time.deltaTime <= 0f)
@@ -118,6 +122,10 @@ namespace OverSmithed.Crafting
             {
                 _lastContact = contact;
                 OnContact();
+                if (ContactSound != Sfx.None)
+                {
+                    AudioManager.PlayAt(ContactSound, _station.ItemPoint.position);
+                }
             }
         }
     }

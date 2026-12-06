@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Leather Patch
   _icon: {fileID: 21300000, guid: 1d257515d07ea45a6bff60efca744680, type: 3}
   _prefab: {fileID: 466844440220545891, guid: c86855be719aa4d259bf571a3a26b337, type: 3}
+  _soundMaterial: 2

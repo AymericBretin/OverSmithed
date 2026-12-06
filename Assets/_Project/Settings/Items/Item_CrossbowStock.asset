@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Crossbow Stock
   _icon: {fileID: 21300000, guid: 4ae98bee126704723853faa10080e04d, type: 3}
   _prefab: {fileID: 3019040552066389135, guid: ae8acb2b2ea074f0f836af402dbc51f8, type: 3}
+  _soundMaterial: 1

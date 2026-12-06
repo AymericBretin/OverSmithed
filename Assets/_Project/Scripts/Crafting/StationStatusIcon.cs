@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using UnityEngine;
 
 namespace OverSmithed.Crafting
@@ -75,6 +76,8 @@ namespace OverSmithed.Crafting
         private void HandleWorkCompleted(Station station)
         {
             _doneTimer = _doneDelay + _doneTime;
+            // With the check mark pop.
+            AudioManager.PlayAt(Sfx.StationDone, station.ItemPoint.position, 1f, 1f, _doneDelay);
         }
 
         private void LateUpdate()
@@ -119,8 +122,15 @@ namespace OverSmithed.Crafting
             {
                 var progress = overheat.WarningProgress;
                 period = Mathf.Lerp(_blinkSlow, _blinkFast, Mathf.Clamp01(_blinkSpeedUp.Evaluate(progress)));
+                var before = _blink;
                 _blink += deltaTime / period;
                 on = Mathf.Repeat(_blink, 1f) < 0.6f;
+                // An alarm bell each time the icon blinks on: faster and a bit higher until the item burns.
+                if (Mathf.FloorToInt(_blink) != Mathf.FloorToInt(before) || before == 0f)
+                {
+                    AudioManager.PlayAt(Sfx.FurnaceAlarm, _station.ItemPoint.position, 0.7f + 0.3f * progress,
+                        1f + 0.15f * progress);
+                }
                 if (_alarmTime > 0f && overheat.WarningTime > 0f)
                 {
                     alarm = Mathf.InverseLerp(1f - _alarmTime / overheat.WarningTime, 1f, progress);

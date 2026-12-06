@@ -62,6 +62,10 @@ namespace OverSmithed.UI
         // Slots that were already joined last frame: only they can start holding.
         private readonly HashSet<LocalPlayerSlot> _joinedBefore = new();
         private SessionRoster _roster;
+        // Sounds: the skin of each player number last heard, and scratch sets.
+        private readonly Dictionary<byte, byte> _soundSkins = new();
+        private readonly HashSet<byte> _soundSeen = new();
+        private readonly List<byte> _soundGone = new();
         private bool _isHost;
         private LocalPlayerSlot _holdingSlot;
         private float _holdProgress;
@@ -143,12 +147,75 @@ namespace OverSmithed.UI
             if (_roster != null)
             {
                 _roster.PlayerRemoved -= AnnounceDeparture;
+                _roster.Changed -= PlayRosterSounds;
+                _roster.JoinRejected -= PlayRejectedSound;
             }
             _roster = roster;
+            _soundSkins.Clear();
             if (_roster != null)
             {
                 _roster.PlayerRemoved += AnnounceDeparture;
+                _roster.Changed += PlayRosterSounds;
+                _roster.JoinRejected += PlayRejectedSound;
+                // The players already there make no sound.
+                for (var i = 0; i < _roster.Count; i++)
+                {
+                    _soundSkins[_roster[i].PlayerNumber] = _roster[i].SkinIndex;
+                }
             }
+        }
+
+        // A player joined (little tune), left (tune going down) or changed skin (cloth swish). Every machine.
+        private void PlayRosterSounds()
+        {
+            var joined = false;
+            var skinChanged = false;
+            _soundSeen.Clear();
+            for (var i = 0; i < _roster.Count; i++)
+            {
+                var entry = _roster[i];
+                _soundSeen.Add(entry.PlayerNumber);
+                if (!_soundSkins.TryGetValue(entry.PlayerNumber, out var skin))
+                {
+                    joined = true;
+                }
+                else if (skin != entry.SkinIndex)
+                {
+                    skinChanged = true;
+                }
+                _soundSkins[entry.PlayerNumber] = entry.SkinIndex;
+            }
+            var left = false;
+            _soundGone.Clear();
+            foreach (var number in _soundSkins.Keys)
+            {
+                if (!_soundSeen.Contains(number))
+                {
+                    _soundGone.Add(number);
+                }
+            }
+            foreach (var number in _soundGone)
+            {
+                _soundSkins.Remove(number);
+                left = true;
+            }
+            if (joined)
+            {
+                AudioManager.Play(Sfx.LobbyJoin);
+            }
+            else if (left)
+            {
+                AudioManager.Play(Sfx.LobbyLeave);
+            }
+            else if (skinChanged)
+            {
+                AudioManager.Play(Sfx.LobbySkin);
+            }
+        }
+
+        private void PlayRejectedSound(byte localIndex, string reason)
+        {
+            AudioManager.Play(Sfx.UiError);
         }
 
         private void Update()

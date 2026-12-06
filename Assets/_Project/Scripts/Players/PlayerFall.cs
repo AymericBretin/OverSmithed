@@ -122,12 +122,14 @@ namespace OverSmithed.Players
         private void FellOutRpc(Vector3 position)
         {
             Poof(position);
+            AudioManager.PlayAt(Sfx.PlayerFall, position);
         }
 
         [Rpc(SendTo.ClientsAndHost)]
         private void CameBackRpc(Vector3 position)
         {
             Poof(position);
+            AudioManager.PlayAt(Sfx.PlayerRespawn, position);
             _blinkStart = Time.time;
         }
 

@@ -70,6 +70,10 @@ namespace OverSmithed.WorldMap
         {
             // Null = cancelled: show the map again.
             _fadeClock = node != null ? 0f : -1f;
+            if (node != null)
+            {
+                AudioManager.Play(Sfx.MapStart);
+            }
             if (_fade != null && node == null)
             {
                 _fade.alpha = 0f;

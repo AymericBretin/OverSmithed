@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using OverSmithed.Core;
 using OverSmithed.Interaction;
 using OverSmithed.Items;
 using OverSmithed.Levels;
@@ -48,6 +49,8 @@ namespace OverSmithed.Crafting
         private ItemDefinition _shownDefinition;
         private float _popLeft;
         private bool _popOnRebuild;
+        // Local time of the spawn: the first sync (a starting pile) makes no sound.
+        private float _spawnedAt;
         private ItemDefinition _result;
         private readonly List<ItemDefinition> _scratch = new();
 
@@ -80,6 +83,7 @@ namespace OverSmithed.Crafting
         {
             _contents.OnListChanged += HandleContentsChanged;
             _count.OnValueChanged += HandleCountChanged;
+            _spawnedAt = Time.time;
             _result = FindResult();
             _dirty = true;
         }
@@ -254,10 +258,27 @@ namespace OverSmithed.Crafting
             if (_result != null && _result != previous)
             {
                 PlayMadeEffect();
+                AudioManager.PlayAt(Sfx.TrayComplete, transform.position);
+            }
+            else if (change.Type == NetworkListEvent<int>.EventType.Add && CanPlaySounds())
+            {
+                // A part lands on the tray: the sound of what it is made of.
+                var part = _config != null && _config.Items != null ? _config.Items.Get(change.Value) : null;
+                AudioManager.PlayAt(part != null ? part.ImpactSound : Sfx.ItemPlate, transform.position, 0.8f);
             }
         }
 
-        private void HandleCountChanged(int previous, int current) => _dirty = true;
+        private void HandleCountChanged(int previous, int current)
+        {
+            _dirty = true;
+            // A tray put on the pile, or taken from it.
+            if (previous != current && CanPlaySounds())
+            {
+                AudioManager.PlayAt(Sfx.ItemPlate, transform.position, 0.8f);
+            }
+        }
+
+        private bool CanPlaySounds() => Time.time - _spawnedAt > 0.5f;
 
         private void LateUpdate()
         {

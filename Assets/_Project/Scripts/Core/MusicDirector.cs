@@ -24,6 +24,9 @@ namespace OverSmithed.Core
         [SerializeField] private AudioClip _storyIntroMusic;
         [Tooltip("Levels whose LevelDefinition has no music of its own.")]
         [SerializeField] private AudioClip _defaultLevelMusic;
+        [Tooltip("Ambience loop of the main menu and lobby (the forge fire). Empty: none. Levels take theirs from " +
+                 "their LevelDefinition (FLOW-11).")]
+        [SerializeField] private AudioClip _menuAmbience;
         [Tooltip("Seconds for the music to fade out when the loading screen starts to cover the screen.")]
         [SerializeField, Min(0f)] private float _fadeOutUnderLoading = 0.6f;
 
@@ -60,6 +63,10 @@ namespace OverSmithed.Core
             {
                 AudioManager.StopMusic(_fadeOutUnderLoading);
             }
+            if (SceneAmbience(nextScene) != AudioManager.CurrentAmbience)
+            {
+                AudioManager.StopAmbience(_fadeOutUnderLoading);
+            }
         }
 
         // A level's Shift spawns (on every machine) a moment after its scene is loaded: it tells which level this is.
@@ -72,10 +79,21 @@ namespace OverSmithed.Core
             }
             var level = shift.Level;
             AudioManager.PlayMusic(level != null && level.Music != null ? level.Music : _defaultLevelMusic);
+            AudioManager.PlayAmbience(level != null ? level.Ambience : null);
         }
 
         private void PlayFor(string sceneName)
         {
+            var ambience = SceneAmbience(sceneName);
+            if (ambience != null)
+            {
+                AudioManager.PlayAmbience(ambience);
+            }
+            else if (sceneName != SceneNames.Bootstrap && SceneMusic(sceneName) != null)
+            {
+                // A menu scene without ambience (world map): silence the last one. Levels set theirs with their Shift.
+                AudioManager.StopAmbience();
+            }
             var music = SceneMusic(sceneName);
             if (music != null)
             {
@@ -94,6 +112,12 @@ namespace OverSmithed.Core
             {
                 HandleShiftChanged(shift);
             }
+        }
+
+        // The ambience of a menu scene (levels: from their LevelDefinition, see HandleShiftChanged).
+        private AudioClip SceneAmbience(string sceneName)
+        {
+            return sceneName == SceneNames.Menu || sceneName == SceneNames.Lobby ? _menuAmbience : null;
         }
 
         // The track of a menu scene; null for Bootstrap and the levels (their track comes from their Shift).

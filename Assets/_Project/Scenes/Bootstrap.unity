@@ -240,6 +240,7 @@ GameObject:
   - component: {fileID: 1949673697}
   - component: {fileID: 1949673696}
   - component: {fileID: 1949673698}
+  - component: {fileID: 1949673699}
   m_Layer: 0
   m_Name: App
   m_TagString: Untagged
@@ -374,6 +375,21 @@ MonoBehaviour:
   _worldMapMusic: {fileID: 8300000, guid: 5a6310abb462a0647b6458c5799e6a98, type: 3}
   _storyIntroMusic: {fileID: 0}
   _defaultLevelMusic: {fileID: 8300000, guid: 9ced8b6024d6f5d4699ebb377c2afed1, type: 3}
+  _menuAmbience: {fileID: 8300000, guid: c6234a85828884987a37e36b308a1e9c, type: 3}
+  _fadeOutUnderLoading: 0.6
+--- !u!114 &1949673699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1949673691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8efddee3846be4f9bb4c81c980a43c26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Core.SoundLibraryLoader
+  _library: {fileID: 11400000, guid: b85c162433e91453baa1f6472ab0e9fd, type: 2}
 --- !u!1001 &8851893290974101304
 PrefabInstance:
   m_ObjectHideFlags: 0

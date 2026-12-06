@@ -16,3 +16,4 @@ MonoBehaviour:
   _displayName: Boots
   _icon: {fileID: 21300000, guid: 073aad120d0a24f92aedeb4882aa8ac7, type: 3}
   _prefab: {fileID: 6113534489807902539, guid: 4728f8d551dea47b780d125479cb2d55, type: 3}
+  _soundMaterial: 2

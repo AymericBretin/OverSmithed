@@ -1,0 +1,96 @@
+# Sound effect sources (FLOW-11)
+
+Kenney packs: https://kenney.nl/assets (Interface Sounds, UI Audio, Impact Sounds, RPG Audio, Casino Audio, Music Jingles), license CC0 1.0.
+Synthesized sounds: made for OverSmithed with a script (filtered noise, sines), free to use.
+
+- `Ambience/Amb_Castle.ogg`: synthesized for OverSmithed (FLOW-11 v3, ours)
+- `Ambience/Amb_Forest.ogg`: synthesized for OverSmithed (FLOW-11 v3, ours)
+- `Ambience/Amb_Islands.ogg`: synthesized for OverSmithed (FLOW-11 v3, ours)
+- `Ambience/Amb_Village.ogg`: synthesized for OverSmithed (FLOW-11 v3, ours)
+- `Counters/Crate_Take_01.ogg`: Kenney Impact Sounds (CC0): impactPlank_medium_000.ogg
+- `Counters/Crate_Take_02.ogg`: Kenney Impact Sounds (CC0): impactPlank_medium_001.ogg
+- `Counters/Crate_Take_03.ogg`: Kenney Impact Sounds (CC0): impactPlank_medium_002.ogg
+- `Counters/Trash_01.ogg`: Kenney Impact Sounds (CC0): impactTin_medium_000.ogg
+- `Counters/Trash_02.ogg`: Kenney Impact Sounds (CC0): impactTin_medium_001.ogg
+- `Counters/Trash_03.ogg`: Kenney Impact Sounds (CC0): impactTin_medium_002.ogg
+- `Counters/TrayReturn_01.ogg`: Kenney Impact Sounds (CC0): impactPlate_heavy_000.ogg
+- `Counters/TrayReturn_02.ogg`: Kenney Impact Sounds (CC0): impactPlate_heavy_001.ogg
+- `Counters/TrayReturn_03.ogg`: Kenney Impact Sounds (CC0): impactPlate_heavy_002.ogg
+- `Counters/Tray_Complete_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Items/Item_Glass_01.ogg`: Kenney Impact Sounds (CC0): impactGlass_light_000.ogg
+- `Items/Item_Glass_02.ogg`: Kenney Impact Sounds (CC0): impactGlass_light_001.ogg
+- `Items/Item_Glass_03.ogg`: Kenney Impact Sounds (CC0): impactGlass_light_002.ogg
+- `Items/Item_Metal_01.ogg`: Kenney Impact Sounds (CC0): impactMetal_light_000.ogg
+- `Items/Item_Metal_02.ogg`: Kenney Impact Sounds (CC0): impactMetal_light_001.ogg
+- `Items/Item_Metal_03.ogg`: Kenney Impact Sounds (CC0): impactMetal_light_002.ogg
+- `Items/Item_Plate_01.ogg`: Kenney Impact Sounds (CC0): impactPlate_light_000.ogg
+- `Items/Item_Plate_02.ogg`: Kenney Impact Sounds (CC0): impactPlate_light_001.ogg
+- `Items/Item_Plate_03.ogg`: Kenney Impact Sounds (CC0): impactPlate_light_002.ogg
+- `Items/Item_Soft_01.ogg`: Kenney Impact Sounds (CC0): impactSoft_medium_000.ogg
+- `Items/Item_Soft_02.ogg`: Kenney Impact Sounds (CC0): impactSoft_medium_001.ogg
+- `Items/Item_Soft_03.ogg`: Kenney Impact Sounds (CC0): impactSoft_medium_002.ogg
+- `Items/Item_Stone_01.ogg`: Kenney Impact Sounds (CC0): impactGeneric_light_000.ogg
+- `Items/Item_Stone_02.ogg`: Kenney Impact Sounds (CC0): impactGeneric_light_001.ogg
+- `Items/Item_Stone_03.ogg`: Kenney Impact Sounds (CC0): impactGeneric_light_002.ogg
+- `Items/Item_Wood_01.ogg`: Kenney Impact Sounds (CC0): impactWood_light_000.ogg
+- `Items/Item_Wood_02.ogg`: Kenney Impact Sounds (CC0): impactWood_light_001.ogg
+- `Items/Item_Wood_03.ogg`: Kenney Impact Sounds (CC0): impactWood_light_002.ogg
+- `Lobby/Lobby_Join_01.ogg`: synthesized for OverSmithed (FLOW-11 v2, ours)
+- `Lobby/Lobby_Leave_01.ogg`: synthesized for OverSmithed (FLOW-11 v2, ours)
+- `Lobby/Lobby_Skin_01.ogg`: Kenney RPG Audio (CC0): cloth1.ogg
+- `Lobby/Lobby_Skin_02.ogg`: Kenney RPG Audio (CC0): cloth2.ogg
+- `Lobby/Lobby_Skin_03.ogg`: Kenney RPG Audio (CC0): cloth3.ogg
+- `Map/Map_Start_01.ogg`: Kenney Music Jingles (CC0): jingles_PIZZI02.ogg
+- `Orders/Order_Delivered_01.ogg`: Kenney RPG Audio (CC0): handleCoins.ogg
+- `Orders/Order_Delivered_02.ogg`: Kenney RPG Audio (CC0): handleCoins2.ogg
+- `Orders/Order_Lost_01.ogg`: Kenney Music Jingles (CC0): jingles_PIZZI09.ogg
+- `Orders/Order_New_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Orders/Results_Coin_01.ogg`: Kenney Casino Audio (CC0): chips-stack-1.ogg
+- `Orders/Results_Coin_02.ogg`: Kenney Casino Audio (CC0): chips-stack-2.ogg
+- `Orders/Results_Coin_03.ogg`: Kenney Casino Audio (CC0): chips-stack-5.ogg
+- `Orders/Results_Star_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Orders/Shift_Count_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Orders/Shift_End_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Orders/Shift_Go_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Orders/Shift_Tick_01.ogg`: Kenney Interface Sounds (CC0): tick_004.ogg
+- `Players/Player_Dash_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Players/Player_Dash_02.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Players/Player_Fall_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Players/Player_Pickup_01.ogg`: Kenney RPG Audio (CC0): handleSmallLeather.ogg
+- `Players/Player_Pickup_02.ogg`: Kenney RPG Audio (CC0): handleSmallLeather2.ogg
+- `Players/Player_Respawn_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Players/Player_Throw_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Players/Player_Throw_02.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Players/Player_Throw_03.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Anvil_Strike_01.ogg`: Kenney Impact Sounds (CC0) impactMetal_heavy + synthesized ring (ours)
+- `Stations/Anvil_Strike_02.ogg`: Kenney Impact Sounds (CC0) impactMetal_heavy + synthesized ring (ours)
+- `Stations/Anvil_Strike_03.ogg`: Kenney Impact Sounds (CC0) impactMetal_heavy + synthesized ring (ours)
+- `Stations/Anvil_Strike_04.ogg`: Kenney Impact Sounds (CC0) impactMetal_heavy + synthesized ring (ours)
+- `Stations/Fire_Loop.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Fire_Start_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Furnace_Alarm_01.ogg`: synthesized for OverSmithed (FLOW-11 v2, ours)
+- `Stations/Furnace_Loop.ogg`: synthesized for OverSmithed (FLOW-11 v3, ours)
+- `Stations/Furnace_Warning_Loop.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Grindstone_Loop.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Item_Burnt_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Saw_Stroke_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Saw_Stroke_02.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Saw_Stroke_03.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Sew_Snip_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Sew_Snip_02.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Sew_Snip_03.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Station_Done_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `Stations/Steam_Hiss_01.ogg`: synthesized for OverSmithed (FLOW-11, noise / sine synthesis, ours)
+- `UI/UI_Back_01.ogg`: synthesized for OverSmithed (FLOW-11 v2, ours)
+- `UI/UI_Click_01.ogg`: Kenney Interface Sounds (CC0): select_005.ogg
+- `UI/UI_Click_02.ogg`: Kenney Interface Sounds (CC0): select_004.ogg
+- `UI/UI_Error_01.ogg`: Kenney Interface Sounds (CC0): error_005.ogg
+- `UI/UI_Error_02.ogg`: Kenney Interface Sounds (CC0): error_006.ogg
+- `UI/UI_Move_01.ogg`: synthesized for OverSmithed (FLOW-11 v2, ours)
+- `UI/UI_Move_02.ogg`: synthesized for OverSmithed (FLOW-11 v2, ours)
+- `UI/UI_Open_01.ogg`: Kenney RPG Audio (CC0): bookFlip1.ogg
+- `UI/UI_Open_02.ogg`: Kenney RPG Audio (CC0): bookFlip3.ogg
+- `UI/UI_ShutterLift_01.ogg`: Kenney RPG Audio (CC0): creak3.ogg
+- `UI/UI_Shutter_01.ogg`: Kenney Impact Sounds (CC0): impactWood_heavy_000.ogg
+- `UI/UI_Shutter_02.ogg`: Kenney Impact Sounds (CC0): impactWood_heavy_001.ogg
+- `UI/UI_Shutter_03.ogg`: Kenney Impact Sounds (CC0): impactWood_heavy_002.ogg

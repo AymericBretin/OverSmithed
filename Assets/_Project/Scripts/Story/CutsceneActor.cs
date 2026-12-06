@@ -1,3 +1,4 @@
+using OverSmithed.Core;
 using OverSmithed.Networking;
 using OverSmithed.Players;
 using Unity.Netcode;
@@ -212,6 +213,7 @@ namespace OverSmithed.Story
                 _hitSparks.Emit(_sparkCount);
             }
             _flash = 1f;
+            AudioManager.PlayAt(Sfx.AnvilStrike, _hitSparks != null ? _hitSparks.transform.position : transform.position, 0.7f);
         }
 
         private void Update()
