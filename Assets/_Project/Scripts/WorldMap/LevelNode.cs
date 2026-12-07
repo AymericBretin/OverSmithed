@@ -11,6 +11,9 @@ namespace OverSmithed.WorldMap
     /// built yet). Scene data only, the same on every machine: nothing goes on the network. <see cref="All"/> lists the spots of the loaded map.
     /// Looks (every machine, local): the number floats; the circle under the walker lights up, breathes and its
     /// number grows; a level not built yet is dimmed; when its level starts, a burst of 3D particles.
+    /// Lock (FLOW-8, from the host's records, <see cref="LevelRecords"/>): a locked level (the one before has no star
+    /// yet) is grayed and shows a lock instead of its number, and can't be entered; a level with at least 1 star shows
+    /// a small flag on its circle.
     /// </summary>
     public class LevelNode : MonoBehaviour
     {
@@ -48,6 +51,16 @@ namespace OverSmithed.WorldMap
         [Tooltip("3D particle burst created on the circle when its level starts (world map effect prefab).")]
         [SerializeField] private ParticleSystem _launchBurst;
 
+        [Header("Lock and done (FLOW-8)")]
+        [Tooltip("Shown instead of the number while the level is locked.")]
+        [SerializeField] private GameObject _lockIcon;
+        [Tooltip("Small flag planted on the circle once the level has at least 1 star.")]
+        [SerializeField] private GameObject _doneFlag;
+        [Tooltip("How much a locked circle is grayed and darkened (0 = normal color, 1 = dark gray).")]
+        [SerializeField, Range(0f, 1f)] private float _lockedDim = 0.85f;
+        [Tooltip("Seconds of the pop when the flag appears.")]
+        [SerializeField, Min(0.01f)] private float _flagPopTime = 0.45f;
+
         private MaterialPropertyBlock _block;
         private bool _restSaved;
         private Vector3 _labelRestPosition;
@@ -59,6 +72,10 @@ namespace OverSmithed.WorldMap
         private float _shownGlow = -1f;
         private float _squashTime = -1f;
         private bool _wasActive;
+        private bool _locked;
+        private bool _done;
+        private Vector3 _flagRestScale;
+        private float _flagPop = -1f;
 
         /// <summary>Every level spot of the loaded map.</summary>
         public static IReadOnlyList<LevelNode> All => AllNodes;
@@ -69,6 +86,15 @@ namespace OverSmithed.WorldMap
         public string SceneName => _level != null ? _level.SceneName : null;
         public bool HasLevel => _level != null && _level.IsBuilt;
         public float Radius => _radius;
+
+        /// <summary>
+        /// Every machine: the level can't be entered yet (the level before it has no star). False on a map without
+        /// <see cref="LevelRecords"/> (no lock there).
+        /// </summary>
+        public bool IsLocked => LevelRecords.Current != null && !LevelRecords.Current.IsUnlocked(LevelNumber);
+
+        /// <summary>Every machine: the level has at least 1 star (its flag is up).</summary>
+        public bool IsDone => LevelRecords.Current != null && LevelRecords.Current.IsDone(LevelNumber);
 
         // Domain reload is off: the static list must be emptied by hand when Play Mode starts.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -121,6 +147,7 @@ namespace OverSmithed.WorldMap
         {
             SaveRestPose();
             ApplyLook();
+            RefreshLock(false);
         }
 
         private void OnEnable()
@@ -130,12 +157,50 @@ namespace OverSmithed.WorldMap
                 AllNodes.Add(this);
             }
             MapWalker.LevelLaunching += HandleLevelLaunching;
+            LevelRecords.Changed += HandleRecordsChanged;
+            RefreshLock(false);
         }
 
         private void OnDisable()
         {
             AllNodes.Remove(this);
             MapWalker.LevelLaunching -= HandleLevelLaunching;
+            LevelRecords.Changed -= HandleRecordsChanged;
+        }
+
+        private void HandleRecordsChanged()
+        {
+            RefreshLock(true);
+        }
+
+        // Lock icon instead of the number, gray circle, flag. Animated: the flag pops when it appears on an open map.
+        private void RefreshLock(bool animate)
+        {
+            var locked = IsLocked;
+            var done = IsDone;
+            if (_doneFlag != null && done && !_done && animate)
+            {
+                _flagPop = 0f;
+            }
+            var changed = locked != _locked || done != _done;
+            _locked = locked;
+            _done = done;
+            if (_doneFlag != null)
+            {
+                _doneFlag.SetActive(done);
+            }
+            if (_lockIcon != null)
+            {
+                _lockIcon.SetActive(locked);
+            }
+            if (_label != null)
+            {
+                _label.enabled = !locked;
+            }
+            if (changed)
+            {
+                ApplyColor(_active);
+            }
         }
 
         // ---------- Looks (every machine, local) ----------
@@ -184,6 +249,17 @@ namespace OverSmithed.WorldMap
                 _platform.transform.localScale = new Vector3(_platformRestScale.x * (1f + squash * 0.5f),
                     _platformRestScale.y * (1f - squash), _platformRestScale.z * (1f + squash * 0.5f));
             }
+            if (_flagPop >= 0f && _doneFlag != null)
+            {
+                // Grows from nothing with a small overshoot.
+                _flagPop += deltaTime;
+                var t = Mathf.Clamp01(_flagPop / _flagPopTime) - 1f;
+                _doneFlag.transform.localScale = _flagRestScale * (1f + 2.70158f * t * t * t + 1.70158f * t * t);
+                if (t >= 0f)
+                {
+                    _flagPop = -1f;
+                }
+            }
             // The color only changes while lighting up / going back (no property block write every frame).
             if (!Mathf.Approximately(_shownGlow, _active))
             {
@@ -224,6 +300,10 @@ namespace OverSmithed.WorldMap
             {
                 _platformRestScale = _platform.transform.localScale;
             }
+            if (_doneFlag != null)
+            {
+                _flagRestScale = _doneFlag.transform.localScale;
+            }
         }
 
         private void ApplyLook()
@@ -247,6 +327,11 @@ namespace OverSmithed.WorldMap
             {
                 var gray = color.grayscale * 0.85f;
                 color = Color.Lerp(color, new Color(gray, gray, gray, color.a), _unbuiltDim);
+            }
+            if (_locked)
+            {
+                var gray = color.grayscale * 0.55f;
+                color = Color.Lerp(color, new Color(gray, gray, gray, color.a), _lockedDim);
             }
             color = Color.Lerp(color, Color.white, glow * _activeGlow);
             _block ??= new MaterialPropertyBlock();
