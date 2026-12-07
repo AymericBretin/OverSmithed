@@ -15862,6 +15862,30 @@ PrefabInstance:
       propertyPath: _station
       value: 
       objectReference: {fileID: 1053090914780974302}
+    - target: {fileID: 5836039778658349678, guid: a2603e402faec40d89205da64f6000d6, type: 3}
+      propertyPath: _gaugeGap
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5836039778658349678, guid: a2603e402faec40d89205da64f6000d6, type: 3}
+      propertyPath: _gaugeRim
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5836039778658349678, guid: a2603e402faec40d89205da64f6000d6, type: 3}
+      propertyPath: _roundGauge
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5836039778658349678, guid: a2603e402faec40d89205da64f6000d6, type: 3}
+      propertyPath: _compactSize.x
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 5836039778658349678, guid: a2603e402faec40d89205da64f6000d6, type: 3}
+      propertyPath: _compactSize.y
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 5836039778658349678, guid: a2603e402faec40d89205da64f6000d6, type: 3}
+      propertyPath: _expandWhenTargeted
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9129084827996626499, guid: a2603e402faec40d89205da64f6000d6, type: 3}
       propertyPath: m_Name
       value: StationProgressBar

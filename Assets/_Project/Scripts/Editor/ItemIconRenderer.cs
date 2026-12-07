@@ -38,6 +38,21 @@ namespace OverSmithed.Editor
         private const float OutlineWidth = 7f;
         private static readonly Color OutlineColor = new(0.11f, 0.10f, 0.13f, 1f);
 
+        // Photo poses (polish #157): items whose model, lying flat as the item rule wants, reads badly from the common
+        // angle (seen from the back, flat on the ground). Model rotation (Euler, world) before the photo, and whether
+        // the diagonal turn of long items may be used.
+        private static readonly Dictionary<string, (Vector3 Euler, bool Diagonal)> PhotoPoses = new()
+        {
+            // Turned to show their front (they faced away from the camera).
+            { "Item_AssassinHood", (new Vector3(0f, 160f, 0f), false) },
+            { "Item_Boots", (new Vector3(0f, 210f, 0f), false) },
+            { "Item_LeatherMask", (new Vector3(0f, 160f, 0f), false) },
+            // Stood up, front toward the camera (they lay flat).
+            { "Item_GoldShield", (new Vector3(90f, 180f, 0f), false) },
+            // Hanging: the bar on top, the cloth facing the camera.
+            { "Item_Banner", (new Vector3(0f, 60f, 90f), false) },
+        };
+
         // Station pictograms (what you do there). The furnace has none: KayKit has no flame, it keeps its letter
         // until its real pictogram exists.
         private static readonly (UiSprite Key, string Model)[] StationTools =
@@ -71,16 +86,52 @@ namespace OverSmithed.Editor
                     Debug.LogWarning($"[ItemIconRenderer] '{definition.name}' has no prefab: no photo.", definition);
                     continue;
                 }
-                var path = $"{PhotoFolder}/{definition.name}.png";
-                File.WriteAllBytes(path, RenderIcon(definition.Prefab).EncodeToPNG());
-                ImportAsSprite(path);
-                SetIcon(definition, AssetDatabase.LoadAssetAtPath<Sprite>(path));
+                TakePhoto(definition);
                 rendered.Add(definition.name);
             }
             RenderStationPhotos(rendered, skipped);
             AssetDatabase.SaveAssets();
             Debug.Log($"[ItemIconRenderer] Photos: {rendered.Count} ({string.Join(", ", rendered)}). " +
                       $"Real sprites kept: {skipped.Count} ({string.Join(", ", skipped)}).");
+        }
+
+        /// <summary>
+        /// Takes again the photos of these items only (by asset name, for example "Item_Boots"), with their pose. A
+        /// real sprite is never replaced. Used to fix a few photos without touching the others.
+        /// </summary>
+        public static void RenderOnly(params string[] itemNames)
+        {
+            EnsureFolder(PhotoFolder);
+            var names = new HashSet<string>(itemNames);
+            var rendered = new List<string>();
+            foreach (var guid in AssetDatabase.FindAssets("t:" + nameof(ItemDefinition)))
+            {
+                var definition = AssetDatabase.LoadAssetAtPath<ItemDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                if (definition == null || !names.Contains(definition.name) || !NeedsPhoto(definition.Icon)
+                    || definition.Prefab == null)
+                {
+                    continue;
+                }
+                TakePhoto(definition);
+                rendered.Add(definition.name);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[ItemIconRenderer] Photos retaken: {string.Join(", ", rendered)}.");
+        }
+
+        /// <summary>Editor tests: the icon of a model with a given pose, not saved anywhere.</summary>
+        public static Texture2D RenderPreview(GameObject prefab, Vector3 modelEuler, bool diagonal)
+        {
+            return RenderIcon(prefab, Quaternion.Euler(modelEuler), diagonal);
+        }
+
+        private static void TakePhoto(ItemDefinition definition)
+        {
+            var path = $"{PhotoFolder}/{definition.name}.png";
+            var pose = PhotoPoses.TryGetValue(definition.name, out var p) ? p : (Vector3.zero, true);
+            File.WriteAllBytes(path, RenderIcon(definition.Prefab, Quaternion.Euler(pose.Item1), pose.Item2).EncodeToPNG());
+            ImportAsSprite(path);
+            SetIcon(definition, AssetDatabase.LoadAssetAtPath<Sprite>(path));
         }
 
         // No icon, or an icon that is one of our photos: (re)take the photo. A real sprite is never replaced.
@@ -125,7 +176,7 @@ namespace OverSmithed.Editor
                     continue;
                 }
                 var path = $"{PhotoFolder}/{key}.png";
-                File.WriteAllBytes(path, RenderIcon(model).EncodeToPNG());
+                File.WriteAllBytes(path, RenderIcon(model, Quaternion.identity, true).EncodeToPNG());
                 ImportAsSprite(path);
                 spriteProperty.objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(path);
                 rendered.Add(key.ToString());
@@ -134,12 +185,13 @@ namespace OverSmithed.Editor
             EditorUtility.SetDirty(theme);
         }
 
-        private static Texture2D RenderIcon(GameObject prefab)
+        private static Texture2D RenderIcon(GameObject prefab, Quaternion modelRotation, bool allowDiagonal)
         {
             var scene = EditorSceneManager.NewPreviewScene();
             try
             {
                 var model = (GameObject)Object.Instantiate(prefab);
+                model.transform.rotation = modelRotation * model.transform.rotation;
                 SceneManager_Move(model, scene);
 
                 var camera = new GameObject("IconCamera").AddComponent<Camera>();
@@ -157,7 +209,7 @@ namespace OverSmithed.Editor
                 AddLight(scene, new Vector3(20f, 150f, 0f), 0.55f, new Color(0.85f, 0.9f, 1f));   // fill, cool
                 AddLight(scene, new Vector3(-30f, 20f, 0f), 0.35f, Color.white);                    // from below-front
 
-                Frame(camera, model);
+                Frame(camera, model, allowDiagonal);
                 // The mesh boxes are bigger than the real shape (a crystal seen from above): a first render
                 // finds where the model really is in the picture, then the camera frames exactly that.
                 var draft = Capture(camera, RenderSize / 2);
@@ -243,7 +295,7 @@ namespace OverSmithed.Editor
         }
 
         // Points the camera at the model and zooms so the whole model fits, with the padding around it.
-        private static void Frame(Camera camera, GameObject model)
+        private static void Frame(Camera camera, GameObject model, bool allowDiagonal)
         {
             var renderers = model.GetComponentsInChildren<Renderer>();
             if (renderers.Length == 0)
@@ -264,7 +316,7 @@ namespace OverSmithed.Editor
             // A long item: turn the camera around its view axis until the item fills the square best.
             var width = max.x - min.x;
             var height = max.y - min.y;
-            if (Mathf.Max(width, height) > LongItemRatio * Mathf.Min(width, height))
+            if (allowDiagonal && Mathf.Max(width, height) > LongItemRatio * Mathf.Min(width, height))
             {
                 var bestSize = Mathf.Max(width, height);
                 var bestRotation = rotation;

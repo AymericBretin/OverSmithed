@@ -174,7 +174,16 @@ namespace OverSmithed.Core
         {
             _instance = null;
             Library = null;
+            MusicPitch = 1f;
         }
+
+        /// <summary>
+        /// Speed of the music (1 = normal; 1.1 = 10 % faster and a bit higher). The music sources follow it smoothly.
+        /// Set by <see cref="MusicDirector"/> at the end of a shift ("hurry!").
+        /// </summary>
+        public static float MusicPitch { get; set; } = 1f;
+
+        private float _shownMusicPitch = 1f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
@@ -454,9 +463,23 @@ namespace OverSmithed.Core
         private void Update()
         {
             _music.Update(_musicVolume);
+            UpdateMusicPitch();
             _ambience.Update(_effectsVolume * AmbienceLevel);
             UpdatePause();
             UpdateLoops();
+        }
+
+        // The music speeds up / slows down smoothly (no jump), in real time.
+        private void UpdateMusicPitch()
+        {
+            var target = Mathf.Clamp(MusicPitch, 0.5f, 2f);
+            if (Mathf.Approximately(_shownMusicPitch, target))
+            {
+                return;
+            }
+            _shownMusicPitch = Mathf.MoveTowards(_shownMusicPitch, target, 0.25f * Time.unscaledDeltaTime);
+            _music.Current.Source.pitch = _shownMusicPitch;
+            _music.Previous.Source.pitch = _shownMusicPitch;
         }
 
         // A local pause (time stopped) pauses the game sounds; menu sounds keep playing.

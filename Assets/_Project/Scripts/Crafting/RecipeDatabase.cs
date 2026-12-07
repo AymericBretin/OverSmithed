@@ -19,8 +19,8 @@ namespace OverSmithed.Crafting
         // A plain loop: there are a few dozen recipes at most, and nothing to rebuild when one is edited.
 
         /// <summary>
-        /// "What does this station make with this item?" The first recipe when there are several (a station offers
-        /// them as a choice, see <see cref="FindAll"/>). Returns false if nothing.
+        /// "What does this station make with this item?" The first recipe when there are several (a tap station makes
+        /// them as steps of one work, see <see cref="FindAll"/>). Returns false if nothing.
         /// </summary>
         public bool TryFind(StationKind station, ItemDefinition input, out RecipeDefinition recipe)
         {
@@ -79,7 +79,8 @@ namespace OverSmithed.Crafting
 
         /// <summary>
         /// Every recipe of this station that works <paramref name="input"/> alone, in the database order (the anvil
-        /// turns a hot ingot into a blade, an axe head or a hammer head: the player picks one). Clears the list first.
+        /// turns a hot ingot into a hammer head, then an axe head, then a blade: steps of one work). Clears the list
+        /// first.
         /// </summary>
         public void FindAll(StationKind station, ItemDefinition input, List<RecipeDefinition> into)
         {
@@ -173,10 +174,11 @@ namespace OverSmithed.Crafting
             }
         }
 
-        // A work station offers every recipe of one item as a choice: never more than MaxChoicesPerItem.
-        private void WarnAboutTooManyChoices()
+        // A work station makes every recipe of one item as steps of one work: never more than MaxStepsPerItem, and
+        // never two steps with the same number of strikes (one would hide the other).
+        private void WarnAboutSteps()
         {
-            var counts = new Dictionary<(StationKind, ItemDefinition), int>();
+            var steps = new Dictionary<(StationKind, ItemDefinition), List<RecipeDefinition>>();
             foreach (var recipe in _recipes)
             {
                 if (!IsUsable(recipe) || recipe.Station == StationKind.Tray || recipe.Inputs.Count != 1)
@@ -184,14 +186,31 @@ namespace OverSmithed.Crafting
                     continue;
                 }
                 var key = (recipe.Station, recipe.Inputs[0]);
-                counts[key] = counts.TryGetValue(key, out var count) ? count + 1 : 1;
-            }
-            foreach (var pair in counts)
-            {
-                if (pair.Value > MaxChoicesPerItem)
+                if (!steps.TryGetValue(key, out var list))
                 {
-                    Debug.LogWarning($"[RecipeDatabase] {pair.Key.Item2.name} has {pair.Value} recipes on the " +
-                                     $"{pair.Key.Item1}: {MaxChoicesPerItem} at most (the choice menu gets too heavy).", this);
+                    steps[key] = list = new List<RecipeDefinition>();
+                }
+                list.Add(recipe);
+            }
+            foreach (var pair in steps)
+            {
+                var list = pair.Value;
+                if (list.Count > MaxStepsPerItem)
+                {
+                    Debug.LogWarning($"[RecipeDatabase] {pair.Key.Item2.name} has {list.Count} recipes on the " +
+                                     $"{pair.Key.Item1}: {MaxStepsPerItem} steps at most (the bar gets too heavy).", this);
+                }
+                for (var i = 0; i < list.Count; i++)
+                {
+                    for (var j = 0; j < i; j++)
+                    {
+                        if (list[i].Strikes == list[j].Strikes)
+                        {
+                            Debug.LogWarning($"[RecipeDatabase] '{list[i].name}' and '{list[j].name}' are steps of " +
+                                             $"{pair.Key.Item2.name} on the {pair.Key.Item1} with the same strikes " +
+                                             $"({list[i].Strikes}): give each step its own number.", list[i]);
+                        }
+                    }
                 }
             }
         }
@@ -202,15 +221,12 @@ namespace OverSmithed.Crafting
         }
 
 #if UNITY_EDITOR
-        /// <summary>
-        /// Most things a station may offer for one item (Aymeric's rule: the choice menu slows the rush down, 3 is the
-        /// most it can show).
-        /// </summary>
-        public const int MaxChoicesPerItem = 3;
+        /// <summary>Most steps a station may make from one item (Aymeric's rule: 3, the bar stays easy to read).</summary>
+        public const int MaxStepsPerItem = 3;
 
         private void OnValidate()
         {
-            WarnAboutTooManyChoices();
+            WarnAboutSteps();
             for (var i = 0; i < _recipes.Count; i++)
             {
                 var recipe = _recipes[i];
@@ -236,8 +252,8 @@ namespace OverSmithed.Crafting
                     {
                         Debug.LogWarning($"[RecipeDatabase] '{recipe.name}' is in the list twice.", recipe);
                     }
-                    // Same items on a work station = a choice for the players (hot ingot on the anvil: blade, axe
-                    // head, hammer head). On a forge tray the parts must say which item they make: only one.
+                    // Same items on a work station = steps of one work (hot ingot on the anvil: hammer head, axe
+                    // head, blade). On a forge tray the parts must say which item they make: only one.
                     else if (other.Station == recipe.Station && recipe.Station == StationKind.Tray
                              && other.HasInputs(recipe.Inputs))
                     {

@@ -100,6 +100,37 @@ namespace OverSmithed.Orders
             return true;
         }
 
+        /// <summary>
+        /// Host: a tray (or a pile of <paramref name="count"/> trays) fell off the map. It is never lost: like a
+        /// delivered tray, it comes back WORN on the return counter after the return delay (what it held is lost).
+        /// False if this delivery point cannot bring trays back.
+        /// </summary>
+        public bool ScheduleLostTrayReturn(int count)
+        {
+            if (!IsServer || !IsSpawned || _returnCounter == null || _trays == null || _trays.WornTray == null)
+            {
+                return false;
+            }
+            for (var i = 0; i < Mathf.Max(1, count); i++)
+            {
+                _pendingReturns.Add(_returnDelay);
+            }
+            return true;
+        }
+
+        /// <summary>Host: the delivery point that brings trays back in the current level, or null.</summary>
+        public static DeliveryPoint FindForTrays()
+        {
+            foreach (var point in FindObjectsByType<DeliveryPoint>())
+            {
+                if (point.IsSpawned && point._returnCounter != null && point._trays != null)
+                {
+                    return point;
+                }
+            }
+            return null;
+        }
+
         private void Update()
         {
             if (!IsServer || !IsSpawned || _pendingReturns.Count == 0)

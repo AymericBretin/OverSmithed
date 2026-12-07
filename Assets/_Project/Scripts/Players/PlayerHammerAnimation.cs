@@ -193,7 +193,11 @@ namespace OverSmithed.Players
         {
             if (_animator != null && _layer >= 0)
             {
-                _animator.SetLayerWeight(_layer, 0f);
+                // An animator already disabled (player despawning, scene unloading) logs a warning on SetLayerWeight.
+                if (_animator.isActiveAndEnabled && _animator.runtimeAnimatorController != null)
+                {
+                    _animator.SetLayerWeight(_layer, 0f);
+                }
                 if (IsWorking)
                 {
                     _animator.transform.localRotation = _restRotation;

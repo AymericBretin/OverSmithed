@@ -4,8 +4,8 @@ using UnityEngine;
 namespace OverSmithed.Items
 {
     /// <summary>
-    /// The sound of a free item that lands (dropped, thrown, fallen off a belt), by what it is made of
-    /// (<see cref="ItemDefinition.SoundMaterial"/>), louder when it falls faster. Every machine watches the item's
+    /// The sound (and a small dust puff) of a free item that lands (dropped, thrown, fallen off a belt), by what it is
+    /// made of (<see cref="ItemDefinition.SoundMaterial"/>), louder when it falls faster. Every machine watches the item's
     /// synced position, so everyone hears it without network data. Also remembers when the item appeared (an item
     /// taken right after it appeared came out of a crate).
     /// </summary>
@@ -18,6 +18,9 @@ namespace OverSmithed.Items
         [SerializeField, Min(0f)] private float _minFallHeight = 0.2f;
         [Tooltip("Speed (m/s) of the loudest landing.")]
         [SerializeField, Min(0.1f)] private float _loudSpeed = 7f;
+        [Tooltip("Optional small dust puff (3D particles, destroys itself) played where the item lands, bigger when " +
+                 "it falls faster.")]
+        [SerializeField] private ParticleSystem _landPuff;
 
         private NetworkItem _item;
         private bool _hasLast;
@@ -83,6 +86,11 @@ namespace OverSmithed.Items
                     var strength = Mathf.InverseLerp(_minFallSpeed, _loudSpeed, _fallSpeed);
                     AudioManager.PlayAt(definition.ImpactSound, transform.position, Mathf.Lerp(0.5f, 1f, strength),
                         Mathf.Lerp(1.05f, 0.9f, strength));
+                    if (_landPuff != null)
+                    {
+                        var puff = Instantiate(_landPuff, transform.position + Vector3.up * 0.05f, Quaternion.identity);
+                        puff.transform.localScale *= Mathf.Lerp(0.6f, 1.1f, strength);
+                    }
                 }
             }
             _lastY = y;

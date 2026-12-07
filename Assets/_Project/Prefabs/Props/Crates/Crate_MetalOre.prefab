@@ -176,6 +176,18 @@ PrefabInstance:
       propertyPath: _material
       value: 
       objectReference: {fileID: 11400000, guid: dcdfc6d65e7614a49b0e2bd88715e0f9, type: 2}
+    - target: {fileID: 2115313593088762562, guid: 96095268a34a34f1ebd5e25ef20f9ace, type: 3}
+      propertyPath: _chipColor.b
+      value: 0.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 2115313593088762562, guid: 96095268a34a34f1ebd5e25ef20f9ace, type: 3}
+      propertyPath: _chipColor.g
+      value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 2115313593088762562, guid: 96095268a34a34f1ebd5e25ef20f9ace, type: 3}
+      propertyPath: _chipColor.r
+      value: 0.52
+      objectReference: {fileID: 0}
     - target: {fileID: 6597100876739527292, guid: 96095268a34a34f1ebd5e25ef20f9ace, type: 3}
       propertyPath: m_Name
       value: Crate_MetalOre

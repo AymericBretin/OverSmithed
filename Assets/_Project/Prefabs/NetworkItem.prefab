@@ -261,6 +261,7 @@ MonoBehaviour:
   _minFallSpeed: 1.8
   _minFallHeight: 0.2
   _loudSpeed: 7
+  _landPuff: {fileID: 6300603029949776334, guid: 2d4585402216c47fd80c966f88968e8c, type: 3}
 --- !u!1 &7916218912935841251
 GameObject:
   m_ObjectHideFlags: 0

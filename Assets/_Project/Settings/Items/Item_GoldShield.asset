@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Items.ItemDefinition
   _id: 36
   _displayName: Gold Shield
-  _icon: {fileID: 21300000, guid: a5f98780c623349098aad566f55e8c0b, type: 3}
+  _icon: {fileID: 21300000, guid: 50e5c0c434a474cbcbbb3b12be69420f, type: 3}
   _prefab: {fileID: 2266628323953661612, guid: 1118d645d12c744089c4c36c04a63fd4, type: 3}
   _soundMaterial: 0

@@ -21,7 +21,9 @@ namespace OverSmithed.Crafting
                  "Not used on stations worked by tapping Use (anvil, workbench): see Strikes.")]
         [Min(0f)]
         [SerializeField] private float _workTime = 3f;
-        [Tooltip("Presses of Use needed on a station worked by tapping (anvil, workbench).")]
+        [Tooltip("Presses of Use needed on a station worked by tapping (anvil, workbench), counted from the item put " +
+                 "down. When one item has several recipes on a station they are steps of one work, fewest strikes " +
+                 "first (hot ingot: hammer head 5, axe head 10, blade 15): give each step its own number.")]
         [Min(1)]
         [SerializeField] private int _strikes = 10;
 

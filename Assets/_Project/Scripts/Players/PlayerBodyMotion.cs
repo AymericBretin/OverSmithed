@@ -47,6 +47,15 @@ namespace OverSmithed.Players
         [Tooltip("Damping of the squash: lower = more wobble.")]
         [SerializeField] private float _springDamping = 11f;
 
+        [Header("Running dust")]
+        [Tooltip("Small 3D dust puffs at the feet (world space, no emission of its own). Empty = none.")]
+        [SerializeField] private ParticleSystem _dust;
+        [Tooltip("Puffs at each running step, above this part of the top speed.")]
+        [SerializeField, Min(0)] private int _dustPerStep = 2;
+        [SerializeField, Range(0f, 1f)] private float _dustFromSpeed = 0.7f;
+        [Tooltip("Puffs when stopping hard.")]
+        [SerializeField, Min(0)] private int _dustOnStop = 5;
+
         private PlayerMovement _movement;
         private Vector3 _restPosition;
         private Quaternion _restRotation;
@@ -120,6 +129,8 @@ namespace OverSmithed.Players
 
             var position = transform.position;
             var moved = position - _lastPosition;
+            // On the floor (not falling off the map, not respawning): only then the feet raise dust.
+            var grounded = Mathf.Abs(moved.y / deltaTime) < 0.5f;
             moved.y = 0f;
             _lastPosition = position;
             var measured = moved / deltaTime;
@@ -149,8 +160,15 @@ namespace OverSmithed.Players
             var targetBank = Mathf.Clamp(-turnRate / 100f * _bankPerTurn * speed01, -_maxBank, _maxBank);
             _bank = Mathf.SmoothDamp(_bank, targetBank, ref _bankChange, _leanSmoothing);
 
-            // Running hop: one small hop per step, as high as the speed allows.
+            // Running hop: one small hop per step, as high as the speed allows. A puff of dust at each step when fast
+            // (not while dashing: the dash leaves its own trail).
+            var previousStep = Mathf.FloorToInt(_stepPhase / Mathf.PI);
             _stepPhase += moved.magnitude / Mathf.Max(0.1f, _stepLength) * Mathf.PI;
+            if (grounded && !_wasDashing && speed01 >= _dustFromSpeed && speed01 <= 1.2f
+                && Mathf.FloorToInt(_stepPhase / Mathf.PI) != previousStep)
+            {
+                EmitDust(_dustPerStep);
+            }
             var hop = Mathf.Abs(Mathf.Sin(_stepPhase)) * _hopHeight * Mathf.Min(speed01, 1f);
             if (speed01 < 0.05f)
             {
@@ -167,6 +185,10 @@ namespace OverSmithed.Players
             if (!moving && _wasMoving && Vector3.Dot(_slowVelocity, forward) > maxSpeed * 0.5f)
             {
                 _squashSpeed += _stopSquash * 25f;
+                if (grounded)
+                {
+                    EmitDust(_dustOnStop);
+                }
             }
             if (!dashing && _wasDashing)
             {
@@ -184,6 +206,20 @@ namespace OverSmithed.Players
             _visual.localScale = Vector3.Scale(_restScale, scale);
             _visual.SetLocalPositionAndRotation(_restPosition + Vector3.up * hop,
                 _restRotation * Quaternion.Euler(_lean, 0f, _bank));
+        }
+
+        private void EmitDust(int count)
+        {
+            if (_dust == null || count <= 0)
+            {
+                return;
+            }
+            var emit = new ParticleSystem.EmitParams
+            {
+                position = transform.position + Vector3.up * 0.05f,
+                applyShapeToPosition = true
+            };
+            _dust.Emit(emit, count);
         }
     }
 }

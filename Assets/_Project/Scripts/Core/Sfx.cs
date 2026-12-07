@@ -44,6 +44,7 @@ namespace OverSmithed.Core
         Trash = 81,
         TrayReturn = 82,
         TrayComplete = 83,
+        CrateRefused = 84,
 
         // Stations
         AnvilStrike = 100,
@@ -57,7 +58,7 @@ namespace OverSmithed.Core
         ItemBurnt = 108,
         SteamHiss = 109,
         StationDone = 110,
-        StationChoice = 111,
+        StationStep = 111,
         FurnaceAlarm = 112,
 
         // Orders and the shift
@@ -70,5 +71,6 @@ namespace OverSmithed.Core
         ShiftEnd = 136,
         ResultsStar = 137,
         ResultsCoin = 138,
+        ResultsThreeStars = 139,
     }
 }

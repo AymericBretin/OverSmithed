@@ -14,10 +14,8 @@ namespace OverSmithed.Players
     /// host keeps the list of workers on each station and checks the rules itself every frame (in reach, empty hands,
     /// able to act): the station works while one of them is valid and pauses otherwise.
     /// TAP stations (anvil, workbench): each press of Use in front of one sends one strike to the host, which checks
-    /// the same rules before counting it (<see cref="Station.TryStrike"/>).
-    /// CHOICE: Throw with empty hands in front of a station that offers several things to make (hot ingot on the
-    /// anvil) asks the host for the next choice (<see cref="Station.CycleChoice"/>). Throw does nothing else with
-    /// empty hands, so it never throws by mistake.
+    /// the same rules before counting it (<see cref="Station.TryStrike"/>). A station that makes several things from
+    /// one item (hot ingot on the anvil) shows them as steps on its bar: no choice to make here.
     /// </summary>
     [RequireComponent(typeof(NetworkPlayer), typeof(PlayerHands), typeof(PlayerInteractor))]
     public class PlayerWork : NetworkBehaviour
@@ -35,7 +33,6 @@ namespace OverSmithed.Players
         private PlayerInteractor _interactor;
         private LocalPlayerSlot _slot;
         private InputAction _useAction;
-        private InputAction _throwAction;
 
         // Owner: the station last sent to the host (null = not working).
         private Station _sentStation;
@@ -93,11 +90,6 @@ namespace OverSmithed.Players
             {
                 StrikeRpc(new NetworkObjectReference(tapped.NetworkObject));
             }
-            var choosing = ChoosingStation();
-            if (choosing != null)
-            {
-                ChoiceRpc(new NetworkObjectReference(choosing.NetworkObject));
-            }
             var wanted = WantedStation();
             if (wanted == _sentStation)
             {
@@ -129,20 +121,6 @@ namespace OverSmithed.Players
             }
             var station = TargetStation();
             return station != null && station.UsesTaps ? station : null;
-        }
-
-        // Owner: the station in front of the player when Throw was just pressed with empty hands and the station offers
-        // a choice, else null.
-        private Station ChoosingStation()
-        {
-            if (!_player.CanAct || !_player.IsInputConnected || _hands.IsHolding
-                || !TryGetActions() || _throwAction == null || !_throwAction.WasPressedThisFrame())
-            {
-                return null;
-            }
-            var target = _interactor.Current;
-            return target != null && target.TryGetComponent<Station>(out var station) && station.CanChoose
-                ? station : null;
         }
 
         private Station TargetStation()
@@ -211,23 +189,6 @@ namespace OverSmithed.Players
             }
         }
 
-        // Sent by the owner machine on Throw at a station with choices, run on the host (which checks the rules).
-        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
-        private void ChoiceRpc(NetworkObjectReference target)
-        {
-            if (target.TryGet(out var networkObject, NetworkManager)
-                && networkObject.TryGetComponent<Station>(out var station))
-            {
-                station.CycleChoice(this);
-            }
-        }
-
-        /// <summary>Host only (tests): the next choice on this station, as if Throw were pressed.</summary>
-        public bool HostCycleChoice(Station station)
-        {
-            return IsServer && station != null && station.CycleChoice(this);
-        }
-
         /// <summary>Host only (tests): one strike on this tap station, as if Use were pressed.</summary>
         public bool HostStrike(Station station)
         {
@@ -268,20 +229,13 @@ namespace OverSmithed.Players
 
         private bool TryGetUseAction(out InputAction use)
         {
-            TryGetActions();
-            use = _useAction;
-            return use != null;
-        }
-
-        private bool TryGetActions()
-        {
             if (_slot != _player.LocalSlot)
             {
                 _slot = _player.LocalSlot;
                 _useAction = _slot != null ? _slot.Input.actions.FindAction("Use") : null;
-                _throwAction = _slot != null ? _slot.Input.actions.FindAction("Throw") : null;
             }
-            return _useAction != null;
+            use = _useAction;
+            return use != null;
         }
     }
 }

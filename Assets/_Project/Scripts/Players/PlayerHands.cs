@@ -179,12 +179,8 @@ namespace OverSmithed.Players
         /// </summary>
         public bool TryThrow(Vector3 playerVelocity = default)
         {
-            // A forge tray is never thrown (its parts would fly everywhere): put it down or drop it.
-            var held = HeldItem;
-            if (held != null && held.TryGetComponent<Tray>(out _))
-            {
-                return false;
-            }
+            // Any item can be thrown, forge trays too (Aymeric, polish #157): the parts lying on a tray are part of the
+            // tray's own network item, so they fly with it and stay on it.
             var velocity = transform.forward * _throwForwardSpeed + Vector3.up * _throwUpSpeed
                            + playerVelocity * _throwMomentum;
             if (!ReleaseInFront(velocity, Mathf.Max(_holdOffset.y, _throwHeight), thrown: true))
@@ -247,7 +243,8 @@ namespace OverSmithed.Players
         /// <summary>
         /// Host only: what Interact does with <paramref name="target"/>. Empty hands: take the item on a counter,
         /// a new item from a crate, or a free item. Full hands: put the item on an empty counter or discard it in
-        /// a trash bin.
+        /// a trash bin. A forge tray in the hands also picks up a part onto it: from a counter, from the floor, or
+        /// straight from a crate.
         /// Returns false if nothing happened.
         /// </summary>
         public bool TryInteract(NetworkObject target)
@@ -350,12 +347,13 @@ namespace OverSmithed.Players
                 return counter.TryPlace(held);
             }
 
-            // A crate gives a new item to empty hands. Nothing can be put on a crate.
+            // A crate gives a new item to empty hands, or puts its material straight onto the forge tray in the hands
+            // (when the tray takes that part). Nothing can be put on a crate.
             if (target.TryGetComponent<Crate>(out var crate))
             {
                 if (held != null)
                 {
-                    return false;
+                    return held.TryGetComponent<Tray>(out var trayForCrate) && crate.TryGiveOnto(trayForCrate);
                 }
                 // Created in the crate, then held: every machine sees it fly from the crate to the hands.
                 var newItem = crate.CreateItem();
@@ -373,11 +371,21 @@ namespace OverSmithed.Players
 
             // A free item (on the floor). An item on a counter or in someone's hands is not free:
             // the host's own Interactable knows it (attached to a counter, or disabled while carried).
-            if (held == null && target.TryGetComponent<NetworkItem>(out var freeItem)
+            if (target.TryGetComponent<NetworkItem>(out var freeItem)
                 && freeItem.TryGetComponent<Interactable>(out var interactable)
                 && interactable.isActiveAndEnabled && interactable.CanBeTargeted)
             {
-                return Hold(freeItem);
+                if (held == null)
+                {
+                    return Hold(freeItem);
+                }
+                // Holding a forge tray: the part on the floor goes onto the tray, like a part on a counter.
+                if (freeItem != held && !freeItem.TryGetComponent<Tray>(out _)
+                    && held.TryGetComponent<Tray>(out var trayForFloor) && trayForFloor.CanAbsorb(freeItem))
+                {
+                    freeItem.StopPhysics();
+                    return trayForFloor.Absorb(freeItem);
+                }
             }
             return false;
         }
