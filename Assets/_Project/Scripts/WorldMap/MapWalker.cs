@@ -170,7 +170,7 @@ namespace OverSmithed.WorldMap
 
         /// <summary>
         /// Host only: starts the level of the spot the walker stands on, for everyone. False (nothing happens) away
-        /// from a spot, on a level that is not built yet, or when a level is already starting.
+        /// from a spot, on a level that is not built yet or still locked (FLOW-8), or when a level is already starting.
         /// </summary>
         public bool TryEnterLevel()
         {
@@ -179,7 +179,7 @@ namespace OverSmithed.WorldMap
                 return false;
             }
             var node = LevelNode.FindAt(transform.position);
-            if (node == null || !node.HasLevel)
+            if (node == null || !node.HasLevel || node.IsLocked)
             {
                 return false;
             }

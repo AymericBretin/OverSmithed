@@ -9,6 +9,7 @@ namespace OverSmithed.WorldMap
     /// The best stars and coins of every level on the map, for the level popup (UI-12). The save belongs to the HOST
     /// (<see cref="GameProgress"/>, its PlayerPrefs): when the map opens, the host copies its records into a
     /// NetworkList, and every machine reads that copy. A client never reads its own save.
+    /// It also says which levels are open (<see cref="IsUnlocked"/>) and done (<see cref="IsDone"/>), FLOW-8.
     /// In-scene NetworkObject of the WorldMap scene.
     /// </summary>
     public class LevelRecords : NetworkBehaviour
@@ -39,6 +40,9 @@ namespace OverSmithed.WorldMap
             public override int GetHashCode() => HashCode.Combine(LevelNumber, Played, Stars, Coins);
         }
 
+        /// <summary>Stars a level needs to count as done and to open the next level (FLOW-8).</summary>
+        public const int StarsToUnlockNext = 1;
+
         private NetworkList<Record> _records;
 
         public static LevelRecords Current { get; private set; }
@@ -63,11 +67,13 @@ namespace OverSmithed.WorldMap
         public override void OnNetworkSpawn()
         {
             Current = this;
-            _records.OnListChanged += HandleListChanged;
+            // Host: fill the list before listening, so "Changed" is raised once with every record (not once per
+            // record: a half-filled list made the flags of levels already won pop again).
             if (IsServer)
             {
                 HostRefresh();
             }
+            _records.OnListChanged += HandleListChanged;
             Changed?.Invoke();
         }
 
@@ -101,6 +107,21 @@ namespace OverSmithed.WorldMap
             stars = 0;
             coins = 0;
             return false;
+        }
+
+        /// <summary>
+        /// Every machine: true when the level can be played (FLOW-8). Level 1 always; any other level once the level
+        /// before it has at least <see cref="StarsToUnlockNext"/> star.
+        /// </summary>
+        public bool IsUnlocked(int levelNumber)
+        {
+            return levelNumber <= 1 || IsDone(levelNumber - 1);
+        }
+
+        /// <summary>Every machine: true when the level has at least <see cref="StarsToUnlockNext"/> star (it shows a flag).</summary>
+        public bool IsDone(int levelNumber)
+        {
+            return TryGet(levelNumber, out var stars, out _) && stars >= StarsToUnlockNext;
         }
 
         /// <summary>Host: copies the host's save for every level circle of the map.</summary>

@@ -10,8 +10,8 @@ namespace OverSmithed.WorldMap
 {
     /// <summary>
     /// World map UI and level start (FLOW-5). On the host, a joined player of this machine presses Interact while the
-    /// walker stands on a built level: <see cref="MapWalker.TryEnterLevel"/> starts it for everyone. Away from a spot,
-    /// on a level not built yet, or on a client, Interact does nothing. Away from a spot, the hint at the bottom says
+    /// walker stands on a built, unlocked level: <see cref="MapWalker.TryEnterLevel"/> starts it for everyone. Away from
+    /// a spot, on a level not built yet or locked (FLOW-8), or on a client, Interact does nothing. Away from a spot, the hint at the bottom says
     /// to walk to a level; on a spot, the level popup (UI-12, <see cref="LevelPopup"/>) shows the level and what
     /// Interact does here (with this machine's real key names). When a level starts, the screen fades to black on
     /// every machine. Leaving the map = the pause menu (Escape / Start), not this screen.
@@ -118,7 +118,7 @@ namespace OverSmithed.WorldMap
             {
                 return;
             }
-            walker.TryEnterLevel(); // does nothing away from a spot or on a level not built yet
+            walker.TryEnterLevel(); // does nothing away from a spot or on a level not built yet or locked
         }
 
         private void UpdateFade()
@@ -140,6 +140,10 @@ namespace OverSmithed.WorldMap
             if (!node.HasLevel)
             {
                 return "Coming soon";
+            }
+            if (node.IsLocked)
+            {
+                return $"Locked: win {LevelRecords.StarsToUnlockNext} star on level {node.LevelNumber - 1}";
             }
             return _isHost
                 ? $"Press <color={KeyColor}>{InteractKeys()}</color> to play"
