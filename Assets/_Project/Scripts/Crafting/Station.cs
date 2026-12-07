@@ -4,7 +4,6 @@ using OverSmithed.Counters;
 using OverSmithed.Players;
 using OverSmithed.Items;
 using OverSmithed.Levels;
-using OverSmithed.Orders;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -22,11 +21,13 @@ namespace OverSmithed.Crafting
     /// Network: only a small <see cref="WorkState"/> travels, written when the work starts, pauses or ends (and on each
     /// strike); every machine computes the current progress from it with the shared network clock, so the bar is
     /// smooth everywhere.
-    /// CHOICE: when the item has several recipes here (a hot ingot on the anvil: blade, axe head or hammer head), the
-    /// players pick one before working (<see cref="Choices"/>, <see cref="ChosenOutput"/>, a small menu shows them).
-    /// Only the parts useful for the level's menu are offered; the host picks first the one the oldest order needs;
-    /// a player cycles it with Throw (<see cref="CycleChoice"/>); the first strike (or the start of the work) locks it.
-    /// Network: one NetworkVariable with the id of the chosen item.
+    /// STEPS (tap stations, no menu): when the item has several recipes here (a hot ingot on the anvil: hammer head,
+    /// axe head, blade), they are steps of one work, in the order of their strikes (<see cref="RecipeDefinition.Strikes"/>
+    /// = strikes from the item put down to that part). The more the players strike, the further the part goes: at each
+    /// step the item changes in place (<see cref="StepReached"/>), the last one ends the work (<see cref="WorkCompleted"/>).
+    /// Take it off when it is the part you want. Only the parts useful for the level's menu are steps
+    /// (<see cref="Steps"/>); the progress bar shows them. Network: one NetworkVariable with the id of the item that was
+    /// put down (the steps come from it, the same on every machine), the strikes travel in the work state as before.
     /// </summary>
     public class Station : Counter
     {
@@ -85,11 +86,17 @@ namespace OverSmithed.Crafting
         [SerializeField, Min(0f)] private float _minStrikeInterval = 0.08f;
 
         private readonly NetworkVariable<WorkState> _work = new();
-        // The item the players chose to make from the item on the station (its id; 0 = none). Host writes.
-        private readonly NetworkVariable<int> _choice = new();
+        // The item put on the station, that the steps start from (its id; 0 = nothing to make). Host writes.
+        private readonly NetworkVariable<int> _source = new();
         // Every machine: scratch lists for the recipes of the item on the station.
         private readonly List<RecipeDefinition> _found = new();
-        private readonly List<RecipeDefinition> _choices = new();
+        private readonly List<RecipeDefinition> _steps = new();
+        // Every machine: what _steps was built from (read many times a frame by the bar and the effects).
+        private int _stepsFrame = -1;
+        private int _stepsSource;
+        private NetworkItem _stepsItem;
+        private ItemDefinition _stepsDefinition;
+        private LevelDefinition _stepsLevel;
         // Host: players holding Use on this station (hand work only).
         private readonly HashSet<PlayerWork> _workers = new();
         private readonly List<PlayerWork> _gone = new();
@@ -112,8 +119,11 @@ namespace OverSmithed.Crafting
         /// <summary>Every machine, tap stations: new strike(s) were made (the count, 1 or more if they came together).</summary>
         public event Action<Station, int> Struck;
 
-        /// <summary>Every machine: the chosen recipe changed (the choice menu pops).</summary>
-        public event Action<Station> ChoiceChanged;
+        /// <summary>
+        /// Every machine, tap stations with several steps: the item reached a step before the last one (its index in
+        /// <see cref="Steps"/>; it became that step's part). The last step is <see cref="WorkCompleted"/>.
+        /// </summary>
+        public event Action<Station, int> StepReached;
 
         public StationKind Kind => _kind;
 
@@ -132,68 +142,130 @@ namespace OverSmithed.Crafting
         /// <summary>A station on fire keeps its (burnt) item until the fire is put out.</summary>
         public override bool AllowsTake => !IsOnFire;
 
-        /// <summary>Every machine: the recipe for the item on the station, or null.</summary>
+        /// <summary>Every machine: the recipe being worked toward (the next step), or null when nothing is left to do.</summary>
         public RecipeDefinition CurrentRecipe
         {
             get
             {
-                var choices = Choices;
-                if (choices.Count <= 1)
+                var steps = Steps;
+                if (steps.Count <= 1 || !UsesTaps)
                 {
-                    return choices.Count == 1 ? choices[0] : null;
+                    return steps.Count > 0 ? steps[0] : null;
                 }
-                foreach (var recipe in choices)
+                var strikes = ItemStrikes;
+                foreach (var step in steps)
                 {
-                    if (recipe.Output != null && recipe.Output.Id == _choice.Value)
+                    if (step.Strikes > strikes)
                     {
-                        return recipe;
+                        return step;
                     }
                 }
-                return choices[0];
+                return steps[steps.Count - 1];
             }
         }
 
         /// <summary>
-        /// Every machine: the recipes the players can pick for the item on the station, in the database order. Only
-        /// those whose output is used by an item of the level's menu (all of them if none is, or with no level).
-        /// The list is reused: read it right away.
+        /// Every machine: what the item put on the station becomes here, step by step, fewest strikes first. Only the
+        /// parts used by an item of the level's menu (all of them if none is, or with no level). One recipe at most on
+        /// a station that is not tapped (furnace, grindstone). Empty when nothing is left to make. The list is reused:
+        /// read it right away.
         /// </summary>
-        public IReadOnlyList<RecipeDefinition> Choices
+        public IReadOnlyList<RecipeDefinition> Steps
         {
             get
             {
-                _choices.Clear();
                 var item = Item;
-                if (item == null || _recipes == null || item.Definition == null)
-                {
-                    return _choices;
-                }
-                _recipes.FindAll(_kind, item.Definition, _found);
+                var definition = item != null ? item.Definition : null;
                 var level = ShiftTimer.Current != null ? ShiftTimer.Current.Level : null;
+                if (_stepsFrame == Time.frameCount && _stepsSource == _source.Value && _stepsItem == item
+                    && _stepsDefinition == definition && _stepsLevel == level)
+                {
+                    return _steps;
+                }
+                _stepsFrame = Time.frameCount;
+                _stepsSource = _source.Value;
+                _stepsItem = item;
+                _stepsDefinition = definition;
+                _stepsLevel = level;
+                _steps.Clear();
+                var source = SourceDefinition();
+                if (source == null)
+                {
+                    return _steps;
+                }
+                _recipes.FindAll(_kind, source, _found);
                 foreach (var recipe in _found)
                 {
                     if (level == null || IsUsefulFor(level, recipe.Output))
                     {
-                        _choices.Add(recipe);
+                        _steps.Add(recipe);
                     }
                 }
-                if (_choices.Count == 0)
+                if (_steps.Count == 0)
                 {
-                    _choices.AddRange(_found);
+                    _steps.AddRange(_found);
                 }
-                return _choices;
+                if (!UsesTaps)
+                {
+                    if (_steps.Count > 1)
+                    {
+                        _steps.RemoveRange(1, _steps.Count - 1);
+                    }
+                    return _steps;
+                }
+                // Fewest strikes first (stable: the database order breaks ties).
+                for (var i = 1; i < _steps.Count; i++)
+                {
+                    var step = _steps[i];
+                    var j = i - 1;
+                    while (j >= 0 && _steps[j].Strikes > step.Strikes)
+                    {
+                        _steps[j + 1] = _steps[j];
+                        j--;
+                    }
+                    _steps[j + 1] = step;
+                }
+                return _steps;
             }
         }
 
-        /// <summary>Every machine: the item the chosen recipe makes (null if nothing to make here).</summary>
-        public ItemDefinition ChosenOutput => CurrentRecipe != null ? CurrentRecipe.Output : null;
+        /// <summary>Every machine, tap stations: strikes needed for the last step (0 when nothing to make).</summary>
+        public int TotalStrikes
+        {
+            get
+            {
+                var steps = Steps;
+                return steps.Count > 0 ? steps[steps.Count - 1].Strikes : 0;
+            }
+        }
 
-        /// <summary>
-        /// Every machine: true while the players can still change what to make: several choices, no work done on this
-        /// item yet (the first strike locks it), and the shift lets players act (not during the 3-2-1 or after the end).
-        /// </summary>
-        public bool CanChoose => IsSpawned && ShiftTimer.AllowsPlayerActions && !IsWorking && Progress <= 0f
-                                 && Choices.Count > 1;
+        /// <summary>Every machine, tap stations: strikes made on the item since it was put down.</summary>
+        public int ItemStrikes => IsServer ? _itemStrikes : Mathf.RoundToInt(_work.Value.Progress * TotalStrikes);
+
+        // The item the steps start from: the one put down (host's word), or the item itself while that word is on its
+        // way (a client sees the item before the id).
+        private ItemDefinition SourceDefinition()
+        {
+            var item = Item;
+            if (item == null || _recipes == null)
+            {
+                return null;
+            }
+            if (_source.Value != 0)
+            {
+                foreach (var recipe in _recipes.Recipes)
+                {
+                    if (recipe != null && recipe.Station == _kind && recipe.Inputs.Count == 1 && recipe.Inputs[0] != null
+                        && recipe.Inputs[0].Id == _source.Value)
+                    {
+                        return recipe.Inputs[0];
+                    }
+                }
+                return null;
+            }
+            var definition = item.Definition;
+            return definition != null && _recipes.TryFind(_kind, definition, out _) ? definition : null;
+        }
 
         private bool IsUsefulFor(LevelDefinition level, ItemDefinition output)
         {
@@ -270,62 +342,13 @@ namespace OverSmithed.Crafting
         {
             base.OnNetworkSpawn();
             _work.OnValueChanged += HandleWorkChanged;
-            _choice.OnValueChanged += HandleChoiceChanged;
         }
 
-        private void HandleChoiceChanged(int previous, int current) => ChoiceChanged?.Invoke(this);
-
-        /// <summary>
-        /// Host: <paramref name="player"/> asks for the next choice (Throw with empty hands in front of the station).
-        /// Refused when out of reach, holding something, or once the work started. Goes round the list.
-        /// </summary>
-        public bool CycleChoice(PlayerWork player)
+        // Host: the item the steps start from (0 = nothing to make here).
+        private void SetSource(ItemDefinition definition)
         {
-            if (!IsServer || !IsSpawned || player == null || !player.CanStrikeAt(this) || !CanChoose)
-            {
-                return false;
-            }
-            var choices = Choices;
-            var current = CurrentRecipe;
-            var index = 0;
-            for (var i = 0; i < choices.Count; i++)
-            {
-                if (choices[i] == current)
-                {
-                    index = i;
-                }
-            }
-            _choice.Value = choices[(index + 1) % choices.Count].Output.Id;
-            return true;
-        }
-
-        // Host: when an item arrives, pick what the oldest open order needs (else the first choice).
-        private void PickDefaultChoice()
-        {
-            var choices = Choices;
-            if (choices.Count <= 1)
-            {
-                _choice.Value = 0;
-                return;
-            }
-            var orders = OrderManager.Current;
-            if (orders != null && orders.IsSpawned)
-            {
-                // The list is oldest first (ids grow).
-                for (var i = 0; i < orders.Count; i++)
-                {
-                    var wanted = orders.GetItem(orders[i]);
-                    foreach (var recipe in choices)
-                    {
-                        if (_recipes.LeadsTo(recipe.Output, wanted))
-                        {
-                            _choice.Value = recipe.Output.Id;
-                            return;
-                        }
-                    }
-                }
-            }
-            _choice.Value = choices[0].Output.Id;
+            _source.Value = definition != null && _recipes != null && _recipes.TryFind(_kind, definition, out _)
+                ? definition.Id : 0;
         }
 
         protected override bool Accepts(NetworkItem item)
@@ -379,7 +402,6 @@ namespace OverSmithed.Crafting
         public override void OnNetworkDespawn()
         {
             _work.OnValueChanged -= HandleWorkChanged;
-            _choice.OnValueChanged -= HandleChoiceChanged;
             _workers.Clear();
             _activeWorker = null;
             _hostProgress = 0f;
@@ -391,7 +413,8 @@ namespace OverSmithed.Crafting
 
         /// <summary>
         /// Host, tap stations: one press of Use by <paramref name="worker"/> (checked: in reach, empty hands, able to
-        /// act, the station's single worker). Adds one strike; the last one finishes the item. False if refused.
+        /// act, the station's single worker). Adds one strike: reaching a step changes the item into its part, the last
+        /// one finishes the work. False if refused.
         /// </summary>
         public bool TryStrike(PlayerWork worker)
         {
@@ -399,8 +422,8 @@ namespace OverSmithed.Crafting
             {
                 return false;
             }
-            var recipe = CurrentRecipe;
-            if (recipe == null)
+            var steps = Steps;
+            if (steps.Count == 0)
             {
                 return false;
             }
@@ -419,16 +442,28 @@ namespace OverSmithed.Crafting
             _lastStrikeTime = now;
             _strikeCount++;
             _itemStrikes++;
-            var needed = recipe.Strikes;
-            _hostProgress = Mathf.Clamp01(_itemStrikes / (float)needed);
-            if (_itemStrikes >= needed)
+            var last = steps[steps.Count - 1];
+            if (_itemStrikes >= last.Strikes)
             {
-                Complete(recipe);
+                Complete(last);
+                return true;
             }
-            else
+            _hostProgress = Mathf.Clamp01(_itemStrikes / (float)last.Strikes);
+            // A step reached (the furthest one if two share the same strikes): the item becomes its part.
+            var reached = -1;
+            for (var i = 0; i < steps.Count - 1; i++)
             {
-                WriteState(false, 0f);
+                if (steps[i].Strikes == _itemStrikes)
+                {
+                    reached = i;
+                }
             }
+            if (reached >= 0 && Item != null)
+            {
+                Item.SetDefinition(steps[reached].Output);
+                StepReachedRpc(reached);
+            }
+            WriteState(false, 0f);
             return true;
         }
 
@@ -466,11 +501,11 @@ namespace OverSmithed.Crafting
             {
                 return;
             }
-            // A new item (or none) always starts from zero, with a fresh choice.
+            // A new item (or none) always starts from zero.
             _hostProgress = 0f;
             _itemStrikes = 0;
+            SetSource(Item != null ? Item.Definition : null);
             WriteState(false, 0f);
-            PickDefaultChoice();
             if (_autoStart)
             {
                 StartWork();
@@ -556,8 +591,9 @@ namespace OverSmithed.Crafting
                 return;
             }
             item.SetDefinition(recipe.Output);
+            // The output may itself have a recipe here (a chain on the same station), else nothing is left to do.
+            SetSource(recipe.Output);
             CompletedRpc();
-            // The output may itself have a recipe here (a chain of steps on the same station).
             if (_autoStart)
             {
                 StartWork();
@@ -572,8 +608,9 @@ namespace OverSmithed.Crafting
                 ServerTime = NetworkManager.ServerTime.Time,
                 Duration = duration,
                 Running = running,
+                // A worker that left (disconnected, end of the game) is no longer spawned: no reference to it.
                 Worker = new NetworkObjectReference((running || UsesTaps) && _activeWorker != null
-                    ? _activeWorker.NetworkObject : null),
+                    && _activeWorker.IsSpawned ? _activeWorker.NetworkObject : null),
                 Strikes = _strikeCount,
             };
         }
@@ -588,6 +625,12 @@ namespace OverSmithed.Crafting
             }
             _lastStrikeSeen = Time.time;
             Struck?.Invoke(this, count);
+        }
+
+        [Rpc(SendTo.ClientsAndHost)]
+        private void StepReachedRpc(int step)
+        {
+            StepReached?.Invoke(this, step);
         }
 
         [Rpc(SendTo.ClientsAndHost)]

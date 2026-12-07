@@ -25,15 +25,32 @@ namespace OverSmithed.UI
         {
             foreach (var graphic in GetComponentsInChildren<Graphic>(true))
             {
-                if (graphic is TMP_Text text)
-                {
-                    // Instance of the font material (only this text changes).
-                    text.fontMaterial.SetFloat("unity_GUIZTestMode", (float)CompareFunction.Always);
-                }
-                else
-                {
-                    graphic.material = ImageMaterial();
-                }
+                Apply(graphic);
+            }
+        }
+
+        /// <summary>
+        /// Draws <paramref name="graphic"/> over the decor like the rest of its canvas, for a graphic made after Awake
+        /// (the step icons of a station's bar). Nothing if the graphic is not under a WorldUiOnTop canvas.
+        /// </summary>
+        public static void ApplyIfOnTop(Graphic graphic)
+        {
+            if (graphic != null && graphic.GetComponentInParent<WorldUiOnTop>(true) != null)
+            {
+                Apply(graphic);
+            }
+        }
+
+        private static void Apply(Graphic graphic)
+        {
+            if (graphic is TMP_Text text)
+            {
+                // Instance of the font material (only this text changes).
+                text.fontMaterial.SetFloat("unity_GUIZTestMode", (float)CompareFunction.Always);
+            }
+            else
+            {
+                graphic.material = ImageMaterial();
             }
         }
 

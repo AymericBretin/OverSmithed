@@ -15,7 +15,7 @@ namespace OverSmithed.UI
     /// it is (a crystal...): its own icon;</item>
     /// <item>a forge tray with parts on it: the icons of its parts, side by side;</item>
     /// <item>nothing on raw materials that still need a station (wood, ore...), empty / worn trays and piles, or an item
-    /// lying on a station (the progress bar and the choice menu are already there).</item>
+    /// lying on a station (its progress bar is already there).</item>
     /// </list>
     /// Shown on the floor, on counters, in flight and in a player's hands. Each icon on a small dark see-through circle, on one screen
     /// overlay under the HUD, following each item every frame. Created by itself, local look only (no network data):
@@ -29,7 +29,6 @@ namespace OverSmithed.UI
         // (and centered) so it fits inside, CirclePadding from the edge.
         private const float CircleSize = 52f;
         private const float CirclePadding = 1f;
-        private static readonly Color CircleColor = new(0.05f, 0.04f, 0.03f, 0.62f);
         private const float Spacing = 4f;
         // Above the top of the item (m).
         private const float WorldLift = 0.3f;
@@ -59,9 +58,6 @@ namespace OverSmithed.UI
         private ShiftTimer _shift;
         private RectTransform _root;
         private Canvas _canvas;
-        private Sprite _circle;
-        // Per icon sprite: its size in the circle and the offset that centers its drawing.
-        private readonly Dictionary<Sprite, (Vector2 Size, Vector2 Offset)> _fits = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -97,46 +93,6 @@ namespace OverSmithed.UI
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
             _root = (RectTransform)transform;
-            _circle = CreateCircleSprite(128);
-        }
-
-        private void OnDestroy()
-        {
-            if (_circle != null)
-            {
-                Destroy(_circle.texture);
-                Destroy(_circle);
-            }
-        }
-
-        // A white disc with a soft 1-2 px edge, tinted by the Image color.
-        private static Sprite CreateCircleSprite(int size)
-        {
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
-            {
-                name = "ItemIconCircle",
-                wrapMode = TextureWrapMode.Clamp,
-                filterMode = FilterMode.Bilinear,
-                hideFlags = HideFlags.DontSave,
-            };
-            var pixels = new Color32[size * size];
-            var radius = size * 0.5f;
-            for (var y = 0; y < size; y++)
-            {
-                for (var x = 0; x < size; x++)
-                {
-                    var dx = x + 0.5f - radius;
-                    var dy = y + 0.5f - radius;
-                    var distance = Mathf.Sqrt(dx * dx + dy * dy);
-                    var alpha = Mathf.Clamp01((radius - 1f - distance) / 1.5f);
-                    pixels[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(alpha * 255f));
-                }
-            }
-            texture.SetPixels32(pixels);
-            texture.Apply(false, true);
-            var sprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 100f);
-            sprite.hideFlags = HideFlags.DontSave;
-            return sprite;
         }
 
         private void LateUpdate()
@@ -365,19 +321,7 @@ namespace OverSmithed.UI
             while (group.Images.Count < _parts.Count)
             {
                 // Circle first, the icon as its child (drawn on top, centered).
-                var circleGo = new GameObject("Circle", typeof(RectTransform), typeof(Image));
-                circleGo.transform.SetParent(group.Root, false);
-                var circle = circleGo.GetComponent<Image>();
-                circle.sprite = _circle;
-                circle.color = CircleColor;
-                circle.raycastTarget = false;
-                circle.rectTransform.sizeDelta = new Vector2(CircleSize, CircleSize);
-                group.Circles.Add(circle);
-
-                var go = new GameObject("Icon", typeof(RectTransform), typeof(Image));
-                go.transform.SetParent(circleGo.transform, false);
-                var image = go.GetComponent<Image>();
-                image.raycastTarget = false;
+                group.Circles.Add(IconCircle.Create(group.Root, CircleSize, out var image));
                 group.Images.Add(image);
             }
             var width = _parts.Count * CircleSize + (_parts.Count - 1) * Spacing;
@@ -390,99 +334,11 @@ namespace OverSmithed.UI
                 {
                     continue;
                 }
-                var icon = group.Images[i];
-                icon.sprite = _parts[i].Icon;
-                var fit = FitInCircle(icon.sprite);
-                icon.rectTransform.sizeDelta = fit.Size;
-                icon.rectTransform.anchoredPosition = fit.Offset;
+                IconCircle.SetIcon(group.Images[i], _parts[i].Icon, CircleSize, IconSize, CirclePadding);
                 // Centered row, its bottom on the anchor point (the circles sit above the item).
                 circle.rectTransform.anchoredPosition = new Vector2(
                     -width * 0.5f + CircleSize * 0.5f + i * (CircleSize + Spacing), CircleSize * 0.5f);
             }
-        }
-
-        // Size and offset of the sprite's box so its drawing sits centered inside the circle. A drawing that already
-        // fits keeps its old size (IconSize box); a bigger one (a long stick seen from the side) is shrunk to fit.
-        private (Vector2 Size, Vector2 Offset) FitInCircle(Sprite sprite)
-        {
-            if (_fits.TryGetValue(sprite, out var fit))
-            {
-                return fit;
-            }
-            var rect = sprite.rect.size;
-            if (!TryMeasureDrawing(sprite, out var center, out var radius))
-            {
-                center = rect * 0.5f;
-                radius = rect.magnitude * 0.5f;
-            }
-            var scale = Mathf.Min(IconSize / Mathf.Max(rect.x, rect.y), (CircleSize * 0.5f - CirclePadding) / radius);
-            fit = (rect * scale, (rect * 0.5f - center) * scale);
-            _fits[sprite] = fit;
-            return fit;
-        }
-
-        // The drawing's center and radius in pixels (from the sprite box's bottom-left corner), from its opaque pixels
-        // only: some drawn sprites have nearly invisible specks around the drawing, which Unity's Tight mesh counts.
-        // The icon textures are not readable: copied through a RenderTexture once per sprite.
-        private static bool TryMeasureDrawing(Sprite sprite, out Vector2 center, out float radius)
-        {
-            center = default;
-            radius = 0f;
-            var source = sprite.textureRect;
-            var width = Mathf.RoundToInt(source.width);
-            var height = Mathf.RoundToInt(source.height);
-            if (width <= 0 || height <= 0)
-            {
-                return false;
-            }
-            var texture = sprite.texture;
-            var copy = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32,
-                RenderTextureReadWrite.Linear);
-            var previous = RenderTexture.active;
-            Graphics.Blit(texture, copy);
-            RenderTexture.active = copy;
-            var read = new Texture2D(width, height, TextureFormat.RGBA32, false, true);
-            read.ReadPixels(new Rect(source.x, source.y, width, height), 0, 0, false);
-            RenderTexture.active = previous;
-            RenderTexture.ReleaseTemporary(copy);
-            var pixels = read.GetPixels32();
-            Destroy(read);
-
-            const byte opaque = 128;
-            int minX = width, minY = height, maxX = -1, maxY = -1;
-            for (var y = 0; y < height; y++)
-            {
-                for (var x = 0; x < width; x++)
-                {
-                    if (pixels[y * width + x].a > opaque)
-                    {
-                        minX = Mathf.Min(minX, x);
-                        maxX = Mathf.Max(maxX, x);
-                        minY = Mathf.Min(minY, y);
-                        maxY = Mathf.Max(maxY, y);
-                    }
-                }
-            }
-            if (maxX < 0)
-            {
-                return false;
-            }
-            var middle = new Vector2(minX + maxX + 1, minY + maxY + 1) * 0.5f;
-            var farthest = 0f;
-            for (var y = minY; y <= maxY; y++)
-            {
-                for (var x = minX; x <= maxX; x++)
-                {
-                    if (pixels[y * width + x].a > opaque)
-                    {
-                        farthest = Mathf.Max(farthest, (new Vector2(x + 0.5f, y + 0.5f) - middle).sqrMagnitude);
-                    }
-                }
-            }
-            // textureRect may be trimmed inside the sprite's box: back to box pixels.
-            center = middle + sprite.textureRectOffset;
-            radius = Mathf.Sqrt(farthest) + 0.5f;
-            return true;
         }
 
         private void Release(NetworkItem item)

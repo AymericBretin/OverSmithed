@@ -17,4 +17,4 @@ MonoBehaviour:
   _station: 6
   _output: {fileID: 11400000, guid: df713946b94cb49b2a68d47d4fc758f5, type: 2}
   _workTime: 3
-  _strikes: 10
+  _strikes: 5

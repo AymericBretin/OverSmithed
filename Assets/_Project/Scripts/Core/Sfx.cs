@@ -58,7 +58,7 @@ namespace OverSmithed.Core
         ItemBurnt = 108,
         SteamHiss = 109,
         StationDone = 110,
-        StationChoice = 111,
+        StationStep = 111,
         FurnaceAlarm = 112,
 
         // Orders and the shift

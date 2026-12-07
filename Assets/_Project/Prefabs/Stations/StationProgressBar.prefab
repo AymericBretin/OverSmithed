@@ -253,3 +253,24 @@ MonoBehaviour:
   _hideTime: 0.12
   _doneTime: 0.35
   _donePop: 1.25
+  _tileSprite: {fileID: 21300000, guid: bad590fd07fe246d6be19df5d166fc2b, type: 3}
+  _frameSprite: {fileID: 21300000, guid: 3bf837a9a19a64265944607800080f45, type: 3}
+  _checkSprite: {fileID: 21300000, guid: 130291b09ea5b4fc6a2396b7e0e9dfda, type: 3}
+  _pointerSprite: {fileID: 21300000, guid: 53121c76876f24e738f664845b04054a, type: 3}
+  _stepsBarWidth: 420
+  _tileSize: 116
+  _tileSlice: 2
+  _iconFit: 100
+  _iconMax: 124
+  _pointerSize: {x: 30, y: 18}
+  _pointerGap: 2
+  _checkSize: {x: 46, y: 37}
+  _markWidth: 5
+  _markColor: {r: 0.17, g: 0.11, b: 0.07, a: 0.9}
+  _aheadTint: {r: 0.55, g: 0.5, b: 0.6, a: 1}
+  _aheadAlpha: 0.55
+  _aheadScale: 0.85
+  _currentScale: 1
+  _passedScale: 0.85
+  _stepPopScale: 0.35
+  _stepPopTime: 0.28
