@@ -218,12 +218,14 @@ namespace OverSmithed.Levels
         // Host: the values change in the same frame, so they leave in the same network message.
         private void SetStep(ShiftState state, float timeLeft)
         {
+            // Only a shift that was really played is saved (ending it during the 3-2-1 is not a result).
+            var wasPlaying = _state.Value == ShiftState.Playing;
             _hostTimeLeft = timeLeft;
             _timeLeft.Value = timeLeft;
             // Ended: the coins are final (deliveries are refused once the shift is not playing). A new shift clears them.
             _result.Value = state == ShiftState.Ended ? MakeResult() : default;
             _state.Value = state;
-            if (state == ShiftState.Ended)
+            if (state == ShiftState.Ended && wasPlaying)
             {
                 SaveBest(_result.Value);
             }

@@ -1,6 +1,0 @@
-{
-    "name": "OverSmithed.ShiftStarsTests",
-    "references": ["OverSmithed.Runtime", "Unity.Netcode.Runtime", "Unity.Networking.Transport"],
-    "optionalUnityReferences": ["TestAssemblies"],
-    "autoReferenced": false
-}
