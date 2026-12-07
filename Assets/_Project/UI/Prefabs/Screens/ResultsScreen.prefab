@@ -300,6 +300,76 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &1241300860448146710
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2354789155297053095}
+  - component: {fileID: 7813480268414580934}
+  m_Layer: 0
+  m_Name: ThreeStarBurst
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2354789155297053095
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241300860448146710}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6588582330508460691}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 120}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7813480268414580934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241300860448146710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 960fbbd9384824f24af378b9917426be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.ThreeStarCelebration
+  _starSprite: {fileID: 21300000, guid: aeb0cd0c712a54663b92a0ebf06e33a0, type: 3}
+  _shakeTarget: {fileID: 5108982180955737602}
+  _firstWave: 34
+  _secondWave: 18
+  _secondWaveDelay: 0.22
+  _speed: {x: 450, y: 1150}
+  _size: {x: 16, y: 46}
+  _life: {x: 0.9, y: 1.6}
+  _gravity: 1400
+  _colors:
+  - {r: 1, g: 0.84, b: 0.3, a: 1}
+  - {r: 1, g: 0.95, b: 0.7, a: 1}
+  - {r: 1, g: 0.63, b: 0.2, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+  _raysSize: 760
+  _raysColor: {r: 1, g: 0.85, b: 0.45, a: 0.45}
+  _raysTurnSpeed: 18
+  _flashSize: 900
+  _flashColor: {r: 1, g: 0.93, b: 0.65, a: 0.9}
+  _flashTime: 0.45
+  _shakeAmount: 14
+  _shakeTime: 0.4
 --- !u!1 &1536768180134691988
 GameObject:
   m_ObjectHideFlags: 0
@@ -498,6 +568,7 @@ MonoBehaviour:
   - {fileID: 8532890412120635681}
   - {fileID: 5834976092026140491}
   _coinsText: {fileID: 5244132170722962791}
+  _threeStars: {fileID: 7813480268414580934}
   _backToMapButton: {fileID: 1350131468382157631}
   _waitingNote: {fileID: 3982158803498394140}
   _showDelay: 2.6
@@ -2436,6 +2507,7 @@ RectTransform:
   - {fileID: 6519082491095740879}
   - {fileID: 3711756595809554607}
   - {fileID: 3637285288600553509}
+  - {fileID: 2354789155297053095}
   - {fileID: 5108982180955737602}
   - {fileID: 3630295346671658576}
   - {fileID: 3613235275215521053}

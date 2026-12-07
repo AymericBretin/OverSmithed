@@ -11,8 +11,8 @@ namespace OverSmithed.WorldMap
     /// built yet). Scene data only, the same on every machine: nothing goes on the network. <see cref="All"/> lists the spots of the loaded map.
     /// Looks (every machine, local): the number floats; the circle under the walker lights up, breathes and its
     /// number grows; a level not built yet is dimmed; when its level starts, a burst of 3D particles.
-    /// Lock (FLOW-8, from the host's records, <see cref="LevelRecords"/>): a locked level (the one before has no star
-    /// yet) is grayed and shows a lock instead of its number, and can't be entered; a level with at least 1 star shows
+    /// Lock (FLOW-8, from the host's records, <see cref="LevelRecords"/>): a locked level (the one before is not
+    /// finished yet) is grayed and shows a lock instead of its number, and can't be entered; a finished level (any stars) shows
     /// a small flag on its circle.
     /// </summary>
     public class LevelNode : MonoBehaviour
@@ -57,7 +57,7 @@ namespace OverSmithed.WorldMap
         [Header("Lock and done (FLOW-8)")]
         [Tooltip("Shown instead of the number while the level is locked.")]
         [SerializeField] private GameObject _lockIcon;
-        [Tooltip("Small flag planted on the circle once the level has at least 1 star.")]
+        [Tooltip("Small flag planted on the circle once the level was finished (any stars).")]
         [SerializeField] private GameObject _doneFlag;
         [Tooltip("How much a locked circle is grayed and darkened (0 = normal color, 1 = dark gray).")]
         [SerializeField, Range(0f, 1f)] private float _lockedDim = 0.85f;
@@ -99,7 +99,7 @@ namespace OverSmithed.WorldMap
         /// </summary>
         public bool IsLocked => LevelRecords.Current != null && !LevelRecords.Current.IsUnlocked(LevelNumber);
 
-        /// <summary>Every machine: the level has at least 1 star (its flag is up).</summary>
+        /// <summary>Every machine: the level was finished (its flag is up).</summary>
         public bool IsDone => LevelRecords.Current != null && LevelRecords.Current.IsDone(LevelNumber);
 
         // Domain reload is off: the static list must be emptied by hand when Play Mode starts.

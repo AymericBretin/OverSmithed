@@ -44,6 +44,7 @@ namespace OverSmithed.Core
         Trash = 81,
         TrayReturn = 82,
         TrayComplete = 83,
+        CrateRefused = 84,
 
         // Stations
         AnvilStrike = 100,
@@ -70,5 +71,6 @@ namespace OverSmithed.Core
         ShiftEnd = 136,
         ResultsStar = 137,
         ResultsCoin = 138,
+        ResultsThreeStars = 139,
     }
 }

@@ -438,3 +438,19 @@ MonoBehaviour:
     MinInterval: 0.12
     MaxVoices: 3
     PausesWithGame: 1
+  - Id: 84
+    Clips:
+    - {fileID: 8300000, guid: 9452a179d70e44bee8f493614208a2e4, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.04
+    MinInterval: 0.3
+    MaxVoices: 1
+    PausesWithGame: 1
+  - Id: 139
+    Clips:
+    - {fileID: 8300000, guid: 558fa1e178c114f02bbfdef7b225c38b, type: 3}
+    Volume: 0.6
+    PitchJitter: 0
+    MinInterval: 0.5
+    MaxVoices: 1
+    PausesWithGame: 0

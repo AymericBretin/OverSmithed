@@ -29,6 +29,11 @@ namespace OverSmithed.Core
         [SerializeField] private AudioClip _menuAmbience;
         [Tooltip("Seconds for the music to fade out when the loading screen starts to cover the screen.")]
         [SerializeField, Min(0f)] private float _fadeOutUnderLoading = 0.6f;
+        [Header("Hurry (end of the shift)")]
+        [Tooltip("In the last seconds of a shift, the music speeds up little by little (\"hurry!\").")]
+        [SerializeField, Min(0f)] private float _hurryFrom = 30f;
+        [Tooltip("Music speed when the time is up (1.12 = 12 % faster).")]
+        [SerializeField, Range(1f, 1.5f)] private float _hurryPitch = 1.12f;
 
         private void OnEnable()
         {
@@ -37,8 +42,22 @@ namespace OverSmithed.Core
             LoadingScreen.CoverStarted += HandleCoverStarted;
         }
 
+        // Every machine reads the synced shift time: the music speeds up during the last seconds, and comes back to
+        // normal when the shift ends or the level is left.
+        private void Update()
+        {
+            var shift = ShiftTimer.Current;
+            var pitch = 1f;
+            if (shift != null && shift.State == ShiftState.Playing && _hurryFrom > 0f && shift.TimeLeft < _hurryFrom)
+            {
+                pitch = Mathf.Lerp(1f, _hurryPitch, 1f - shift.TimeLeft / _hurryFrom);
+            }
+            AudioManager.MusicPitch = pitch;
+        }
+
         private void OnDisable()
         {
+            AudioManager.MusicPitch = 1f;
             SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
             ShiftTimer.CurrentChanged -= HandleShiftChanged;
             LoadingScreen.CoverStarted -= HandleCoverStarted;

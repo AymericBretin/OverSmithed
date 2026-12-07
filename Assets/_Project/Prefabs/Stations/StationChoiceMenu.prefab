@@ -459,10 +459,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 24
   m_fontSizeMax: 48
   m_fontStyle: 0
@@ -476,7 +476,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -716,7 +716,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 96
   m_MinHeight: 96
-  m_PreferredWidth: 96
+  m_PreferredWidth: -1
   m_PreferredHeight: 96
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -947,6 +947,18 @@ PrefabInstance:
       value: 220
       objectReference: {fileID: 0}
     - target: {fileID: 7300819467338248957, guid: 1bedfb7939f39464a81d99e7d5784231, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.0108
+      objectReference: {fileID: 0}
+    - target: {fileID: 7300819467338248957, guid: 1bedfb7939f39464a81d99e7d5784231, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.0108
+      objectReference: {fileID: 0}
+    - target: {fileID: 7300819467338248957, guid: 1bedfb7939f39464a81d99e7d5784231, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.0108
+      objectReference: {fileID: 0}
+    - target: {fileID: 7300819467338248957, guid: 1bedfb7939f39464a81d99e7d5784231, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -1027,6 +1039,8 @@ MonoBehaviour:
   _slotsParent: {fileID: 2753647628065792388}
   _slotTemplate: {fileID: 358366435492246894}
   _keyText: {fileID: 3145183731979559068}
+  _oneKeySize: 40
+  _severalKeysSize: 30
   _selectedScale: 1.12
   _otherScale: 0.88
   _otherIconAlpha: 0.55

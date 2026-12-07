@@ -94,3 +94,5 @@ Synthesized sounds: made for OverSmithed with a script (filtered noise, sines), 
 - `UI/UI_Shutter_01.ogg`: Kenney Impact Sounds (CC0): impactWood_heavy_000.ogg
 - `UI/UI_Shutter_02.ogg`: Kenney Impact Sounds (CC0): impactWood_heavy_001.ogg
 - `UI/UI_Shutter_03.ogg`: Kenney Impact Sounds (CC0): impactWood_heavy_002.ogg
+- `Counters/Crate_Refused_01.ogg`: synthesized for OverSmithed (polish #157, `Source~/build_sfx_polish.py`, ours)
+- `Orders/Results_ThreeStars_01.ogg`: synthesized for OverSmithed (polish #157, `Source~/build_sfx_polish.py`, ours)

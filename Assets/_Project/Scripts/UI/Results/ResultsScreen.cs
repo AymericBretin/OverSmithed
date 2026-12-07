@@ -44,6 +44,8 @@ namespace OverSmithed.UI
         [Tooltip("The 3 star images, in order: each pops when it fills.")]
         [SerializeField] private RectTransform[] _starPops = new RectTransform[3];
         [SerializeField] private TMP_Text _coinsText;
+        [Tooltip("Big burst played when the third star lands.")]
+        [SerializeField] private UiBurst _threeStars;
 
         [Header("Choice")]
         [Tooltip("Shown on the host only.")]
@@ -144,6 +146,8 @@ namespace OverSmithed.UI
             _waitingNote.SetActive(!isHost);
 
             _content.SetActive(true);
+            // A menu: the mouse cursor shows (hidden again when the screen closes or the level unloads).
+            GameCursor.SetMenuOpen(this, true);
             AnimateShutter();
             AnimatePopIns();
             var selected = isHost ? _backToMapButton.gameObject : null;
@@ -159,6 +163,11 @@ namespace OverSmithed.UI
                 return;
             }
             _open = false;
+            GameCursor.SetMenuOpen(this, false);
+            if (_threeStars != null)
+            {
+                _threeStars.Stop();
+            }
             _content.SetActive(false);
             if (EventSystem.current != null)
             {
@@ -226,6 +235,10 @@ namespace OverSmithed.UI
                 {
                     // Each star a bit higher.
                     AudioManager.Play(Sfx.ResultsStar, 1f, 1f + 0.12f * (stars - 1));
+                    if (stars >= 3 && _threeStars != null)
+                    {
+                        _threeStars.Play();
+                    }
                 }
                 _shownStars = stars;
                 _stars.Value = stars;

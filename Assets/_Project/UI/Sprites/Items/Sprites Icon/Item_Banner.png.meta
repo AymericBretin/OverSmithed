@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b46bf0ca16a0046b1b5c90af1d39908e
+guid: a781aafb5e806492583b23e43ef95e1a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4779885194298404156
-    second: Item_LeatherMask_0
+      213: 617449990076527629
+    second: Item_Banner_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 256
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Item_LeatherMask_0
+      name: Item_Banner_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 256
+        width: 1230
+        height: 1278
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c3d2e416240955240800000000000000
-      internalID: 4779885194298404156
+      spriteID: d04741d9e7f919800800000000000000
+      internalID: 617449990076527629
       vertices: []
       indices: 
       edges: []

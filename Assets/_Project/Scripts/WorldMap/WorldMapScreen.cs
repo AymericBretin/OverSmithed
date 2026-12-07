@@ -143,7 +143,7 @@ namespace OverSmithed.WorldMap
             }
             if (node.IsLocked)
             {
-                return $"Locked: win {LevelRecords.StarsToUnlockNext} star on level {node.LevelNumber - 1}";
+                return $"Locked: finish level {node.LevelNumber - 1} first";
             }
             return _isHost
                 ? $"Press <color={KeyColor}>{InteractKeys()}</color> to play"

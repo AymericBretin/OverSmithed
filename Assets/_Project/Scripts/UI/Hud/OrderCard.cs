@@ -47,6 +47,16 @@ namespace OverSmithed.UI
         [SerializeField] private Color _deliveredTint = new(0.35f, 0.95f, 0.45f);
         [SerializeField] private float _deliveredHold = 0.45f;
 
+        [Header("Hurry (patience almost out)")]
+        [Tooltip("Under this patience (0..1) the card wobbles, faster and stronger as the time runs out.")]
+        [SerializeField, Range(0f, 1f)] private float _hurryFrom = 0.25f;
+        [Tooltip("Wobble angle (degrees) when the patience is empty.")]
+        [SerializeField] private float _hurryAngle = 5f;
+        [Tooltip("Wobbles per second at the start / when the patience is empty.")]
+        [SerializeField] private Vector2 _hurryRate = new(2.5f, 6f);
+
+        private float _hurryPhase;
+
         private readonly List<Image> _panels = new();
         private CanvasGroup _canvasGroup;
 
@@ -69,6 +79,24 @@ namespace OverSmithed.UI
         {
             _canvasGroup = GetComponent<CanvasGroup>();
             _tabTemplate.gameObject.SetActive(false);
+        }
+
+        // The card wobbles when its patience is almost out: "hurry!".
+        private void Update()
+        {
+            var patience = Patience;
+            if (IsLeaving || _hurryFrom <= 0f || patience >= _hurryFrom)
+            {
+                _hurryPhase = 0f;
+                Rect.localRotation = Quaternion.identity;
+                return;
+            }
+            var urgency = 1f - patience / _hurryFrom;
+            _hurryPhase += Time.deltaTime * Mathf.Lerp(_hurryRate.x, _hurryRate.y, urgency) * Mathf.PI * 2f;
+            // Short shakes with a pause between them, rather than a steady swing.
+            var burst = Mathf.Max(0f, Mathf.Sin(_hurryPhase * 0.25f));
+            var angle = Mathf.Sin(_hurryPhase) * _hurryAngle * Mathf.Lerp(0.35f, 1f, urgency) * burst;
+            Rect.localRotation = Quaternion.Euler(0f, 0f, angle);
         }
 
         public void Setup(OrderCardData data)

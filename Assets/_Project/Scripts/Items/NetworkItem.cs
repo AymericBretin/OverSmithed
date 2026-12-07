@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using OverSmithed.Core;
 using OverSmithed.Counters;
 using OverSmithed.Interaction;
@@ -48,6 +49,18 @@ namespace OverSmithed.Items
         private PlayerHands _thrower;
         // Host: game time of the last push off a full counter (one push, then let it fly).
         private float _lastPushOff = float.MinValue;
+
+        private static readonly List<NetworkItem> SpawnedItems = new();
+
+        /// <summary>Every machine: the items spawned right now (for local looks, like the icons above them).</summary>
+        public static IReadOnlyList<NetworkItem> Spawned => SpawnedItems;
+
+        // Domain reload is off: empty the list by hand when Play Mode starts.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            SpawnedItems.Clear();
+        }
 
         /// <summary>The item leaves the network (destroyed, end of level). For example a counter holding it becomes empty.</summary>
         public event System.Action<NetworkItem> Despawned;
@@ -192,6 +205,7 @@ namespace OverSmithed.Items
 
         public override void OnNetworkSpawn()
         {
+            SpawnedItems.Add(this);
             // Every item starts kinematic, without physics interpolation (it would pull a carried item behind the
             // player). Clients never simulate items: they follow the host's positions (NetworkTransform smoothing).
             if (_body != null)
@@ -336,6 +350,12 @@ namespace OverSmithed.Items
                 // On top of a full counter: it would lie loose there and could slide out of reach at the back.
                 PushOffCounter(counter);
             }
+            else if (counter == null && Touches(collision, topOnly: true)
+                     && collision.collider.GetComponentInParent<Crate>() is { } crate)
+            {
+                // On top of a crate: nothing can lie there (it would block the players taking from it), push it off.
+                PushOff(crate);
+            }
             else if (counter == null && Touches(collision, topOnly: true))
             {
                 // On top of the item a counter holds (a strong throw onto a full counter): the same, push it off.
@@ -369,14 +389,17 @@ namespace OverSmithed.Items
 
         // Host: pushes this free item off the top of a counter that cannot take it, toward a free side (the one most
         // toward the nearest player), so it falls on the floor within reach.
-        private void PushOffCounter(Counter counter)
+        private void PushOffCounter(Counter counter) => PushOff(counter);
+
+        // Host: pushes this free item off the top of a counter or a crate (anything with a BoxCollider on its root).
+        private void PushOff(Component holder)
         {
             if (Time.time - _lastPushOff < 0.3f)
             {
                 return;
             }
             _lastPushOff = Time.time;
-            var direction = PushOffDirection(counter);
+            var direction = PushOffDirection(holder);
             _body.linearVelocity = direction * _pushOffSpeed + Vector3.up * _pushOffLift;
             _body.angularVelocity = Vector3.zero;
             SetThrown(false);
@@ -400,7 +423,7 @@ namespace OverSmithed.Items
             return null;
         }
 
-        private Vector3 PushOffDirection(Counter counter)
+        private Vector3 PushOffDirection(Component counter)
         {
             var origin = counter.transform.position;
             var size = counter.TryGetComponent<BoxCollider>(out var box)
@@ -485,9 +508,11 @@ namespace OverSmithed.Items
         }
 
         /// <summary>
-        /// Host only: the item fell off the map (alone, or in the hands of a falling player). A normal item is
-        /// destroyed (crates give new ones). An item with a <see cref="Home"/> counter goes back on it, or on the
-        /// nearest empty counter if that one is taken; destroyed only if no counter is free.
+        /// Host only: the item fell off the map (alone, in the river, in molten metal, or in the hands of a falling
+        /// player). A normal item is destroyed (crates give new ones). A forge tray is never lost: it leaves, and comes
+        /// back WORN on the tray return a few seconds later, like a delivered tray (what lay on it is lost). Another
+        /// special item (the water bucket, with a <see cref="Home"/> counter) goes back on its home counter, or on the
+        /// nearest plain counter that takes it; if none is free it lands on the floor in front of its home counter.
         /// </summary>
         public void FellOff()
         {
@@ -495,30 +520,56 @@ namespace OverSmithed.Items
             {
                 return;
             }
-            var counter = FindReturnCounter();
-            if (counter == null)
+            if (TryGetComponent<Crafting.Tray>(out var tray))
+            {
+                var delivery = Orders.DeliveryPoint.FindForTrays();
+                if (delivery != null && delivery.ScheduleLostTrayReturn(tray.Count))
+                {
+                    NetworkObject.Despawn();
+                    return;
+                }
+            }
+            if (Home == null || !Home.IsSpawned)
             {
                 NetworkObject.Despawn();
                 return;
             }
             StopPhysics();
-            // Teleport: the other machines jump straight there instead of sliding up from under the map.
-            var point = counter.ItemPoint;
-            if (TryGetComponent<NetworkTransform>(out var networkTransform))
+            var counter = FindReturnCounter();
+            if (counter != null)
             {
-                networkTransform.Teleport(point.position, point.rotation, transform.localScale);
+                // Teleport: the other machines jump straight there instead of sliding up from under the map.
+                var point = counter.ItemPoint;
+                TeleportTo(point.position, point.rotation);
+                if (counter.TryPlace(this))
+                {
+                    CameBackRpc(point.position);
+                    return;
+                }
             }
-            counter.TryPlace(this);
-            CameBackRpc(point.position);
+            // No counter takes it: it drops on the floor in front of its home counter, within reach.
+            var home = Home.transform;
+            var front = Flat(home.forward).normalized;
+            var floorPoint = home.position + front * 0.9f + Vector3.up * 0.6f;
+            TeleportTo(floorPoint, Quaternion.LookRotation(front));
+            StartPhysics(Vector3.zero);
+            CameBackRpc(floorPoint);
         }
 
+        private void TeleportTo(Vector3 position, Quaternion rotation)
+        {
+            transform.SetPositionAndRotation(position, rotation);
+            if (TryGetComponent<NetworkTransform>(out var networkTransform))
+            {
+                networkTransform.Teleport(position, rotation, transform.localScale);
+            }
+        }
+
+        // Host: the home counter if it takes the item, else the nearest PLAIN counter that takes it (never a station,
+        // a belt or the tray return: the item must come back somewhere a player can simply pick it up).
         private Counter FindReturnCounter()
         {
-            if (Home == null)
-            {
-                return null;
-            }
-            if (Home.IsSpawned && Home.IsEmpty)
+            if (Home.IsSpawned && Home.CanAccept(this) && Home.IsEmpty)
             {
                 return Home;
             }
@@ -526,8 +577,13 @@ namespace OverSmithed.Items
             var bestDistance = float.MaxValue;
             foreach (var counter in FindObjectsByType<Counter>())
             {
+                if (counter.GetType() != typeof(Counter) || !counter.IsSpawned || !counter.IsEmpty
+                    || !counter.CanAccept(this))
+                {
+                    continue;
+                }
                 var distance = (counter.transform.position - Home.transform.position).sqrMagnitude;
-                if (counter.IsSpawned && counter.IsEmpty && distance < bestDistance)
+                if (distance < bestDistance)
                 {
                     best = counter;
                     bestDistance = distance;
@@ -552,6 +608,7 @@ namespace OverSmithed.Items
 
         public override void OnNetworkDespawn()
         {
+            SpawnedItems.Remove(this);
             Home = null;
             _itemId.OnValueChanged -= HandleItemIdChanged;
             Despawned?.Invoke(this);

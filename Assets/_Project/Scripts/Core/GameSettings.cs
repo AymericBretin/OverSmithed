@@ -167,11 +167,27 @@ namespace OverSmithed.Core
             Changed?.Invoke();
         }
 
-        // In the editor the Game view ignores this: test display settings in a build.
+        /// <summary>Frames per second the game aims for (performance, polish #157): enough for a smooth game.</summary>
+        public const int TargetFrameRate = 60;
+
+        // In the editor the Game view ignores the resolution: test display settings in a build.
         private static void ApplyDisplay()
         {
             var mode = _fullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
             Screen.SetResolution(_resolution.x, _resolution.y, mode);
+            ApplyFrameRate();
+        }
+
+        // Without a limit the game drew as many frames as the machine could (hundreds per second on a small level),
+        // using the GPU and CPU at full power for nothing. VSync waits for the screen: every frame on a 60 Hz
+        // screen, every 2nd frame on a 120 Hz one, so about 60 frames per second. targetFrameRate is the fallback
+        // when the driver ignores VSync (and in the Editor's Game view).
+        private static void ApplyFrameRate()
+        {
+            var refresh = Screen.currentResolution.refreshRateRatio.value;
+            var interval = refresh > TargetFrameRate * 1.5 ? Mathf.Clamp(Mathf.RoundToInt((float)(refresh / TargetFrameRate)), 1, 4) : 1;
+            QualitySettings.vSyncCount = interval;
+            Application.targetFrameRate = TargetFrameRate;
         }
 
         // The monitor's own size: the best default.

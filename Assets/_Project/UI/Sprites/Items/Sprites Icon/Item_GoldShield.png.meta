@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 084d28cfc9a9c47fa85fbb8f4df85e29
+guid: 50e5c0c434a474cbcbbb3b12be69420f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 617449990076527629
-    second: Item_Banner_0
+      213: -1852841984080514940
+    second: Item_GoldShield_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 256
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Item_Banner_0
+      name: Item_GoldShield_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 256
+        width: 1254
+        height: 1254
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d04741d9e7f919800800000000000000
-      internalID: 617449990076527629
+      spriteID: 48073f148026946e0800000000000000
+      internalID: -1852841984080514940
       vertices: []
       indices: 
       edges: []

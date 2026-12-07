@@ -32,6 +32,10 @@ namespace OverSmithed.Crafting
         [SerializeField] private RectTransform _slotTemplate;
         [Tooltip("Text in the key badge: the Throw keys of this machine's players.")]
         [SerializeField] private TMP_Text _keyText;
+        [Tooltip("Font size of the key name with one key, and with several keys (\"Y / F\": local players on one " +
+                 "machine). The badge grows with the text, the arrow stays next to it.")]
+        [SerializeField] private float _oneKeySize = 40f;
+        [SerializeField] private float _severalKeysSize = 30f;
 
         [Header("Looks")]
         [SerializeField] private float _selectedScale = 1.1f;
@@ -218,6 +222,11 @@ namespace OverSmithed.Crafting
                 }
             }
             _keyText.text = _keyNames.Count > 0 ? string.Join(" / ", _keyNames) : "Throw";
+            // A fixed size (no auto size): an auto-sized text asks the layout for its widest size and pushed the arrow
+            // out of the badge with two keys.
+            _keyText.enableAutoSizing = false;
+            _keyText.textWrappingMode = TextWrappingModes.NoWrap;
+            _keyText.fontSize = _keyNames.Count > 1 || _keyNames.Count == 0 ? _severalKeysSize : _oneKeySize;
         }
     }
 }

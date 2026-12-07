@@ -28,6 +28,8 @@ namespace OverSmithed.UI
         [Tooltip("Seconds \"Time's up!\" stays before fading.")]
         [SerializeField] private float _endTime = 3f;
         [SerializeField] private float _fadeTime = 0.3f;
+        [Tooltip("Optional burst of little stars and rays behind \"Go!\".")]
+        [SerializeField] private UiBurst _goBurst;
 
         private ShiftTimer _shift;
         private ShiftState _lastState;
@@ -86,6 +88,10 @@ namespace OverSmithed.UI
             {
                 Show("Go!", _goColor, _goTime);
                 AudioManager.Play(Sfx.ShiftGo);
+                if (_goBurst != null)
+                {
+                    _goBurst.Play();
+                }
             }
             else if (state == ShiftState.Ended)
             {

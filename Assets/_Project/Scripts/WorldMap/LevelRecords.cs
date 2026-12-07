@@ -40,8 +40,11 @@ namespace OverSmithed.WorldMap
             public override int GetHashCode() => HashCode.Combine(LevelNumber, Played, Stars, Coins);
         }
 
-        /// <summary>Stars a level needs to count as done and to open the next level (FLOW-8).</summary>
-        public const int StarsToUnlockNext = 1;
+        /// <summary>
+        /// Stars a level needs to count as done and to open the next level (FLOW-8). 0 (Aymeric, 2026-12-07): finishing
+        /// the shift is enough, whatever the stars.
+        /// </summary>
+        public const int StarsToUnlockNext = 0;
 
         private NetworkList<Record> _records;
 
@@ -111,14 +114,17 @@ namespace OverSmithed.WorldMap
 
         /// <summary>
         /// Every machine: true when the level can be played (FLOW-8). Level 1 always; any other level once the level
-        /// before it has at least <see cref="StarsToUnlockNext"/> star.
+        /// before it was finished (<see cref="IsDone"/>).
         /// </summary>
         public bool IsUnlocked(int levelNumber)
         {
             return levelNumber <= 1 || IsDone(levelNumber - 1);
         }
 
-        /// <summary>Every machine: true when the level has at least <see cref="StarsToUnlockNext"/> star (it shows a flag).</summary>
+        /// <summary>
+        /// Every machine: true when the level was finished (a shift played to the end) with at least
+        /// <see cref="StarsToUnlockNext"/> stars: it shows a flag and opens the next level.
+        /// </summary>
         public bool IsDone(int levelNumber)
         {
             return TryGet(levelNumber, out var stars, out _) && stars >= StarsToUnlockNext;

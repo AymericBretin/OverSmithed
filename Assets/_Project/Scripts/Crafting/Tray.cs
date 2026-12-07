@@ -168,6 +168,20 @@ namespace OverSmithed.Crafting
         }
 
         /// <summary>
+        /// Host: puts a part straight onto this tray, without an item on the network (a player holding the tray takes
+        /// from a crate). False if <see cref="CanAdd"/> refuses it.
+        /// </summary>
+        public bool AddPart(ItemDefinition part)
+        {
+            if (!IsServer || !IsSpawned || !CanAdd(part))
+            {
+                return false;
+            }
+            _contents.Add(part.Id);
+            return true;
+        }
+
+        /// <summary>
         /// Host: takes the top tray off this pile and returns it as a new single tray (created on the pile, so it
         /// flies from there to the hands). Null if this is a single tray.
         /// </summary>
@@ -230,6 +244,12 @@ namespace OverSmithed.Crafting
                 Instantiate(_fuseBurst, transform.position + transform.up * height, Quaternion.identity);
             }
         }
+
+        /// <summary>The tray settings (clean / worn trays, the recipes that use trays).</summary>
+        public TrayConfig Config => _config;
+
+        /// <summary>Every machine: the parts lying on this tray, in the order they were put on.</summary>
+        public void CopyParts(List<ItemDefinition> into) => FillContents(into);
 
         private void FillContents(List<ItemDefinition> into)
         {
