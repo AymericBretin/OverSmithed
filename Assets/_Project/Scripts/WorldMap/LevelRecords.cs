@@ -67,11 +67,13 @@ namespace OverSmithed.WorldMap
         public override void OnNetworkSpawn()
         {
             Current = this;
-            _records.OnListChanged += HandleListChanged;
+            // Host: fill the list before listening, so "Changed" is raised once with every record (not once per
+            // record: a half-filled list made the flags of levels already won pop again).
             if (IsServer)
             {
                 HostRefresh();
             }
+            _records.OnListChanged += HandleListChanged;
             Changed?.Invoke();
         }
 

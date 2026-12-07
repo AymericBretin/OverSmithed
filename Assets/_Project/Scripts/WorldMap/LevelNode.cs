@@ -18,6 +18,9 @@ namespace OverSmithed.WorldMap
     public class LevelNode : MonoBehaviour
     {
         private static readonly List<LevelNode> AllNodes = new();
+        // This machine: levels whose flag was already shown (the flag pops only the first time, not on every map visit).
+        private static readonly HashSet<int> FlagsShown = new();
+        private static bool _flagsKnown;
 
         [Tooltip("The level this circle opens (number, name, scene, preview picture).")]
         [SerializeField] private LevelDefinition _level;
@@ -60,6 +63,8 @@ namespace OverSmithed.WorldMap
         [SerializeField, Range(0f, 1f)] private float _lockedDim = 0.85f;
         [Tooltip("Seconds of the pop when the flag appears.")]
         [SerializeField, Min(0.01f)] private float _flagPopTime = 0.45f;
+        [Tooltip("Seconds between the loading screen going away and the flag popping (so the players see it).")]
+        [SerializeField, Min(0f)] private float _flagPopDelay = 0.4f;
 
         private MaterialPropertyBlock _block;
         private bool _restSaved;
@@ -76,6 +81,7 @@ namespace OverSmithed.WorldMap
         private bool _done;
         private Vector3 _flagRestScale;
         private float _flagPop = -1f;
+        private float _flagDelayLeft;
 
         /// <summary>Every level spot of the loaded map.</summary>
         public static IReadOnlyList<LevelNode> All => AllNodes;
@@ -101,6 +107,8 @@ namespace OverSmithed.WorldMap
         private static void ResetStatics()
         {
             AllNodes.Clear();
+            FlagsShown.Clear();
+            _flagsKnown = false;
         }
 
         /// <summary>The spot <paramref name="position"/> stands on (the closest one if several), else null.</summary>
@@ -178,9 +186,18 @@ namespace OverSmithed.WorldMap
         {
             var locked = IsLocked;
             var done = IsDone;
-            if (_doneFlag != null && done && !_done && animate)
+            RememberFlagsAlreadyWon();
+            if (_doneFlag != null && done && !_done && animate && !FlagsShown.Contains(LevelNumber))
             {
+                // Hidden until it pops (the map opens under the loading screen).
+                SaveRestPose();
                 _flagPop = 0f;
+                _flagDelayLeft = _flagPopDelay;
+                _doneFlag.transform.localScale = Vector3.zero;
+            }
+            if (done)
+            {
+                FlagsShown.Add(LevelNumber);
             }
             var changed = locked != _locked || done != _done;
             _locked = locked;
@@ -200,6 +217,23 @@ namespace OverSmithed.WorldMap
             if (changed)
             {
                 ApplyColor(_active);
+            }
+        }
+
+        // First records seen on this machine: the levels already won get their flag without a pop.
+        private static void RememberFlagsAlreadyWon()
+        {
+            if (_flagsKnown || LevelRecords.Current == null)
+            {
+                return;
+            }
+            _flagsKnown = true;
+            foreach (var node in AllNodes)
+            {
+                if (node.IsDone)
+                {
+                    FlagsShown.Add(node.LevelNumber);
+                }
             }
         }
 
@@ -251,8 +285,19 @@ namespace OverSmithed.WorldMap
             }
             if (_flagPop >= 0f && _doneFlag != null)
             {
-                // Grows from nothing with a small overshoot.
-                _flagPop += deltaTime;
+                // Waits for the loading screen to go away (+ a short delay), then grows from nothing with a small overshoot.
+                if (UI.LoadingScreen.IsVisible)
+                {
+                    _flagDelayLeft = _flagPopDelay;
+                }
+                else if (_flagDelayLeft > 0f)
+                {
+                    _flagDelayLeft -= deltaTime;
+                }
+                else
+                {
+                    _flagPop += deltaTime;
+                }
                 var t = Mathf.Clamp01(_flagPop / _flagPopTime) - 1f;
                 _doneFlag.transform.localScale = _flagRestScale * (1f + 2.70158f * t * t * t + 1.70158f * t * t);
                 if (t >= 0f)
