@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using OverSmithed.Levels;
 using OverSmithed.UI;
 using TMPro;
@@ -49,6 +50,7 @@ namespace OverSmithed.WorldMap
 
         private RectTransform _area;
         private Camera _camera;
+        private readonly MenuLabelBindings _bestLabel = new();
         private LevelNode _node;
         private float _shown;   // 0 hidden .. 1 shown
         private bool _wanted;
@@ -59,6 +61,10 @@ namespace OverSmithed.WorldMap
         private void Awake()
         {
             _area = (RectTransform)transform;
+            if (_bestRow != null)
+            {
+                _bestLabel.Capture(gameObject, new Dictionary<string, string> { { "Best", "map.best" } });
+            }
             if (_card != null)
             {
                 _card.localScale = Vector3.zero;
@@ -69,11 +75,13 @@ namespace OverSmithed.WorldMap
         private void OnEnable()
         {
             LevelRecords.Changed += Refresh;
+            MenuLanguage.Changed += Refresh;
         }
 
         private void OnDisable()
         {
             LevelRecords.Changed -= Refresh;
+            MenuLanguage.Changed -= Refresh;
         }
 
         /// <summary>Shows the card for <paramref name="node"/> with this action line (pops in again for a new level).</summary>
@@ -106,7 +114,8 @@ namespace OverSmithed.WorldMap
             var level = _node.Definition;
             if (_title != null)
             {
-                _title.text = $"{_node.LevelNumber}. {_node.DisplayName}";
+                var name = MenuLanguage.LevelName(_node.DisplayName);
+                _title.text = $"{_node.LevelNumber}. {name}";
             }
             var picture = level != null ? level.Preview : null;
             if (_preview != null)
@@ -125,6 +134,7 @@ namespace OverSmithed.WorldMap
             if (_bestRow != null)
             {
                 _bestRow.SetActive(_node.HasLevel);
+                _bestLabel.Refresh();
             }
             var records = LevelRecords.Current;
             var played = false;

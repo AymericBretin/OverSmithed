@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using OverSmithed.Core;
 using OverSmithed.Levels;
 using TMPro;
@@ -64,6 +65,14 @@ namespace OverSmithed.UI
         [Tooltip("Size at the start of a star pop (1 = normal size).")]
         [SerializeField] private float _starPopFrom = 1.8f;
 
+        private static readonly Dictionary<string, string> LabelKeys = new()
+        {
+            { "Shift over!", "results.shiftOver" },
+            { "Back to map", "pause.map" },
+            { "Waiting for the host...", "results.waitForHost" },
+        };
+
+        private readonly MenuLabelBindings _labels = new();
         private ShiftTimer _shift;
         private ShiftResult _result;
         private float _endedFor = -1f; // real seconds since the shift ended (-1: not ended)
@@ -79,6 +88,7 @@ namespace OverSmithed.UI
 
         private void Awake()
         {
+            _labels.Capture(_content, LabelKeys);
             _backToMapButton.onClick.AddListener(BackToMap);
             _content.SetActive(false);
         }
@@ -129,7 +139,10 @@ namespace OverSmithed.UI
             _result = shift.Result;
 
             var level = shift.Level;
-            _title.text = level != null ? level.DisplayName : "Shift over";
+            _labels.Refresh();
+            _title.text = level != null
+                ? MenuLanguage.LevelName(level.DisplayName)
+                : MenuLanguage.Text("results.shiftOver", "Shift over");
             _stars.Value = 0;
             _coinsText.text = "0";
             foreach (var star in _starPops)

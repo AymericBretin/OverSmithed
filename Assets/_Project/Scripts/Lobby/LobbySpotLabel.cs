@@ -1,4 +1,5 @@
 using OverSmithed.Networking;
+using OverSmithed.UI;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
@@ -87,13 +88,15 @@ namespace OverSmithed.Lobby
                 }
                 if (_freeText != null)
                 {
-                    _freeText.text = OnlineAndAlreadyJoined() ? "Waiting for a player" : "Press to join";
+                    _freeText.text = OnlineAndAlreadyJoined()
+                        ? MenuLanguage.Text("lobby.spot.wait", "Waiting for a player")
+                        : MenuLanguage.Text("lobby.spot.join", "Press to join");
                 }
                 return;
             }
             var skins = SessionRoster.Instance.Skins;
             var skin = skins != null ? skins.Get(entry.SkinIndex) : null;
-            _skinName.text = skin != null ? skin.DisplayName : "?";
+            _skinName.text = skin != null ? MenuLanguage.SkinName(skin.DisplayName) : "?";
 
             var networkManager = NetworkManager.Singleton;
             var isLocal = networkManager != null && entry.ClientId == networkManager.LocalClientId;

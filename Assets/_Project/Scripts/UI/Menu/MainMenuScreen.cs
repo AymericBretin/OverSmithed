@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using OverSmithed.Core;
 using OverSmithed.Networking;
@@ -45,12 +46,55 @@ namespace OverSmithed.UI
 
         [SerializeField] private KeepSelection _keepSelection;
 
+        private static readonly Dictionary<string, string> LabelKeys = new()
+        {
+            { "Play local", "menu.playLocal" },
+            { "Host online", "menu.host" },
+            { "Join with a code", "menu.joinWithCode" },
+            { "Settings", "settings.title" },
+            { "Credits", "menu.credits" },
+            { "Quit", "menu.quit" },
+            { "Join a game", "menu.joinTitle" },
+            { "Type the code shown in the host's lobby.", "menu.joinHint" },
+            { "Game code", "menu.gameCode" },
+            { "Enter text...", "menu.codePlaceholder" },
+            { "Join", "menu.join" },
+            { "Back", "common.back" },
+            { "Team", "menu.team" },
+            { "3D models", "menu.models" },
+            { "Fonts", "menu.fonts" },
+        };
+
+        private static readonly Dictionary<string, string> StatusKeys = new()
+        {
+            { "Starting...", "menu.status.starting" },
+            { "Could not start the local game.", "menu.status.localFailed" },
+            { "Creating the online game...", "menu.status.hosting" },
+            { "Joining the game...", "menu.status.joining" },
+            { "A game is already running.", "menu.status.alreadyRunning" },
+            { "Could not create the online game. Check your connection.", "menu.status.hostFailed" },
+            { "Enter the game code.", "menu.status.enterCode" },
+            { "No game found with this code.", "menu.status.noGame" },
+            { "Could not join: the game is full, already started, or the code is wrong.", "menu.status.joinFailed" },
+            { "The host closed the game.", "menu.status.hostClosed" },
+            { "The connection to the host was lost.", "menu.status.connectionLost" },
+            { "The network stopped.", "menu.status.networkStopped" },
+            { "The game has already started.", "menu.status.alreadyStarted" },
+            { "The game is full.", "menu.status.full" },
+        };
+
+        private readonly MenuLabelBindings _labels = new();
+        private string _statusMessage = string.Empty;
         private GameObject _openPanel;
         private Button _openedBy;
         private bool _busy;
 
         private void Awake()
         {
+            _labels.Capture(_column.gameObject, LabelKeys);
+            _labels.Capture(_joinPanel, LabelKeys, _codeField.textComponent);
+            _labels.Capture(_creditsPanel, LabelKeys);
+
             _playLocalButton.onClick.AddListener(PlayLocal);
             _hostButton.onClick.AddListener(HostOnline);
             _joinButton.onClick.AddListener(() => OpenPanel(_joinPanel, _joinButton, _codeField.gameObject));
@@ -77,11 +121,13 @@ namespace OverSmithed.UI
 
         private void OnEnable()
         {
+            MenuLanguage.Changed += RefreshLanguage;
+            RefreshLanguage();
             // Why we are back here, if we did not leave on purpose (host closed the game, connection lost...).
             var sessionService = SessionService.Instance;
             if (sessionService != null)
             {
-                _statusText.text = sessionService.ConsumeDisconnectMessage() ?? string.Empty;
+                ShowStatus(sessionService.ConsumeDisconnectMessage());
                 sessionService.Disconnected += ShowStatus;
             }
             RefreshInteractable();
@@ -89,6 +135,7 @@ namespace OverSmithed.UI
 
         private void OnDisable()
         {
+            MenuLanguage.Changed -= RefreshLanguage;
             if (SessionService.Instance != null)
             {
                 SessionService.Instance.Disconnected -= ShowStatus;
@@ -124,9 +171,19 @@ namespace OverSmithed.UI
             return cancel != null && cancel.WasPressedThisFrame();
         }
 
+        private void RefreshLanguage()
+        {
+            _labels.Refresh();
+            ShowStatus(_statusMessage);
+        }
+
+        // Translate known reasons on this device; keep the networking messages and unknown details intact.
         private void ShowStatus(string message)
         {
-            _statusText.text = message ?? string.Empty;
+            _statusMessage = message ?? string.Empty;
+            _statusText.text = StatusKeys.TryGetValue(_statusMessage, out var key)
+                ? MenuLanguage.Text(key, _statusMessage)
+                : _statusMessage;
         }
 
         private void OpenPanel(GameObject panel, Button openedBy, GameObject firstSelected)

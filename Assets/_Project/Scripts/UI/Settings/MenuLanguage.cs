@@ -52,6 +52,25 @@ namespace OverSmithed.UI
             return _locales[_selectedIndex].Strings.TryGetValue(key, out var value) ? value : english;
         }
 
+        internal static string LevelName(string english) => english switch
+        {
+            "Village" => Text("map.level.village", english),
+            "Forest" => Text("map.level.forest", english),
+            "Floating Islands" => Text("map.level.islands", english),
+            "Castle Forge" => Text("map.level.castle", english),
+            _ => english,
+        };
+
+        internal static string SkinName(string english) => english switch
+        {
+            "Barbarian" => Text("lobby.skin.barbarian", english),
+            "Knight" => Text("lobby.skin.knight", english),
+            "Mage" => Text("lobby.skin.mage", english),
+            "Ranger" => Text("lobby.skin.ranger", english),
+            "Rogue" => Text("lobby.skin.rogue", english),
+            _ => english,
+        };
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {

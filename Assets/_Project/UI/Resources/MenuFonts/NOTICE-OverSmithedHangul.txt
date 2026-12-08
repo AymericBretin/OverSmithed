@@ -1,0 +1,4 @@
+OverSmithed Hangul is a renamed modification of Noto Sans KR.
+Pinned source: https://raw.githubusercontent.com/google/fonts/1179807583d55291a13604e30b6affd988d08bb4/ofl/notosanskr
+The weight-600 font was made static with fontTools and subset to Hangul.
+The original license is in OFL-OverSmithedHangul.txt.

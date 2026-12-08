@@ -30,6 +30,20 @@ namespace OverSmithed.UI
         [SerializeField] private Button _resetButton;
         [SerializeField] private Button _backButton;
 
+        private static readonly Dictionary<string, string> LabelKeys = new()
+        {
+            { "Settings", "settings.title" },
+            { "Music", "settings.music" },
+            { "Effects", "settings.effects" },
+            { "Display", "settings.display" },
+            { "Resolution", "settings.resolution" },
+            { "Controls", "settings.controls" },
+            { "Change keys", "settings.changeKeys" },
+            { "Reset to default", "settings.reset" },
+            { "Back", "common.back" },
+        };
+
+        private readonly MenuLabelBindings _labels = new();
         private readonly List<Vector2Int> _resolutions = new();
 
         /// <summary>What a gamepad should select when the panel opens.</summary>
@@ -47,6 +61,7 @@ namespace OverSmithed.UI
 
         private void Awake()
         {
+            _labels.Capture(gameObject, LabelKeys);
             foreach (var slider in new[] { _musicSlider, _effectsSlider })
             {
                 slider.minValue = 0f;
@@ -96,6 +111,7 @@ namespace OverSmithed.UI
 
         private void RefreshLanguage()
         {
+            _labels.Refresh();
             _languageLabel.text = MenuLanguage.Text("settings.language", "Language");
             _languageDropdown.SetValueWithoutNotify(MenuLanguage.SelectedIndex);
             _displayDropdown.ClearOptions();
