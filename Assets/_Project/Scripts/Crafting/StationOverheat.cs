@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using OverSmithed.Core;
 using OverSmithed.Counters;
 using OverSmithed.Items;
 using Unity.Netcode;
@@ -132,7 +133,7 @@ namespace OverSmithed.Crafting
             }
             _hostTimer = 0f;
             WriteState(OverheatPhase.Safe);
-            Debug.Log($"[Overheat] '{name}': the fire is out.", this);
+            GameLog.Info($"[Overheat] '{name}': the fire is out.", this);
             return true;
         }
 
@@ -188,7 +189,7 @@ namespace OverSmithed.Crafting
             else if (_hostTimer >= _safeTime && Phase == OverheatPhase.Safe)
             {
                 WriteState(OverheatPhase.Warning);
-                Debug.Log($"[Overheat] '{name}': {item.Definition.DisplayName} is about to burn!", this);
+                GameLog.Info($"[Overheat] '{name}': {item.Definition.DisplayName} is about to burn!", this);
             }
         }
 
@@ -201,7 +202,7 @@ namespace OverSmithed.Crafting
             }
             _hostTimer = 0f;
             WriteState(OverheatPhase.OnFire);
-            Debug.Log($"[Overheat] '{name}' is on fire!", this);
+            GameLog.Info($"[Overheat] '{name}' is on fire!", this);
         }
 
         private void WriteState(OverheatPhase phase)

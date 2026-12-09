@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using OverSmithed.Core;
 using OverSmithed.Items;
 using OverSmithed.Levels;
 using Unity.Netcode;
@@ -403,7 +404,7 @@ namespace OverSmithed.Orders
         {
             if (change.Type == NetworkListEvent<Order>.EventType.Add)
             {
-                Debug.Log($"[Orders] Completed order #{change.Value.Id}: {Describe(change.Value)}");
+                GameLog.Info($"[Orders] Completed order #{change.Value.Id}: {Describe(change.Value)}");
                 OrderCompleted?.Invoke(change.Value);
             }
         }
@@ -412,7 +413,7 @@ namespace OverSmithed.Orders
         {
             if (change.Type == NetworkListEvent<Order>.EventType.Add)
             {
-                Debug.Log($"[Orders] Lost order #{change.Value.Id}: {Describe(change.Value)} (patience expired, {FailedCount} failed)");
+                GameLog.Info($"[Orders] Lost order #{change.Value.Id}: {Describe(change.Value)} (patience expired, {FailedCount} failed)");
                 OrderLost?.Invoke(change.Value);
             }
         }
@@ -423,14 +424,14 @@ namespace OverSmithed.Orders
             {
                 case NetworkListEvent<Order>.EventType.Add:
                     _known.Add(change.Value);
-                    Debug.Log($"[Orders] New order #{change.Value.Id}: {Describe(change.Value)} ({_orders.Count}/{MaxOrders} open, " +
+                    GameLog.Info($"[Orders] New order #{change.Value.Id}: {Describe(change.Value)} ({_orders.Count}/{MaxOrders} open, " +
                               $"difficulty {Difficulty:F2}, patience {change.Value.PatienceDuration:F0} s)");
                     OrderAdded?.Invoke(change.Value);
                     break;
                 case NetworkListEvent<Order>.EventType.Remove:
                 case NetworkListEvent<Order>.EventType.RemoveAt:
                     _known.Remove(change.Value);
-                    Debug.Log($"[Orders] Order #{change.Value.Id} ({Describe(change.Value)}) is gone ({_orders.Count}/{MaxOrders} open)");
+                    GameLog.Info($"[Orders] Order #{change.Value.Id} ({Describe(change.Value)}) is gone ({_orders.Count}/{MaxOrders} open)");
                     OrderRemoved?.Invoke(change.Value);
                     break;
                 case NetworkListEvent<Order>.EventType.Clear:
@@ -442,7 +443,7 @@ namespace OverSmithed.Orders
                     }
                     if (removed.Length > 0)
                     {
-                        Debug.Log($"[Orders] Orders cleared ({removed.Length} removed)");
+                        GameLog.Info($"[Orders] Orders cleared ({removed.Length} removed)");
                     }
                     break;
             }
@@ -461,7 +462,7 @@ namespace OverSmithed.Orders
         {
             if (!IsServer || !IsSpawned || Count == 0)
             {
-                Debug.Log("[Orders] Delivery test needs a host and an open order.", this);
+                GameLog.Info("[Orders] Delivery test needs a host and an open order.", this);
                 return;
             }
             Debug.Log($"[Orders] Delivery accepted: {TryDeliverItem(_orders[0].ItemId)}; team coins: {TeamCoins}", this);
@@ -487,10 +488,10 @@ namespace OverSmithed.Orders
             {
                 return;
             }
-            Debug.Log($"[Orders] {Count} open, {FailedCount} failed.");
+            GameLog.Info($"[Orders] {Count} open, {FailedCount} failed.");
             foreach (var order in _orders)
             {
-                Debug.Log($"[Orders] #{order.Id}: {GetRemainingPatience(order):F1}s / {order.PatienceDuration:F1}s left");
+                GameLog.Info($"[Orders] #{order.Id}: {GetRemainingPatience(order):F1}s / {order.PatienceDuration:F1}s left");
             }
         }
 
@@ -499,7 +500,7 @@ namespace OverSmithed.Orders
         {
             if (IsServer && IsSpawned && !TryAddOrder())
             {
-                Debug.Log("[Orders] No order added (list full or empty menu).", this);
+                GameLog.Info("[Orders] No order added (list full or empty menu).", this);
             }
         }
 

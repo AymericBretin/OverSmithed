@@ -5,6 +5,18 @@ using UnityEngine;
 namespace OverSmithed.Core
 {
     /// <summary>
+    /// Graphics quality of this machine. Each value is a Unity quality level (Project Settings > Quality) with its own
+    /// URP asset: High = the full look (8192 shadow map, full SSAO), Medium = 4096 shadows + SSAO at half resolution
+    /// (looks the same, lighter), Low = 2048 shadows, no SSAO, 3D drawn at 80 % of the screen size (weak PCs).
+    /// </summary>
+    public enum GraphicsQuality
+    {
+        Low = 0,
+        Medium = 1,
+        High = 2,
+    }
+
+    /// <summary>
     /// Player settings of this machine (sound volumes, display), saved in PlayerPrefs so they are still there after
     /// a restart. Local only: nothing goes on the network. Loaded and applied once when the game starts.
     /// The volumes are only stored here; the audio manager (FLOW-10) reads them and listens to <see cref="Changed"/>.
@@ -18,12 +30,14 @@ namespace OverSmithed.Core
         private const string FullscreenKey = "settings.fullscreen";
         private const string WidthKey = "settings.resolutionWidth";
         private const string HeightKey = "settings.resolutionHeight";
+        private const string GraphicsKey = "settings.graphicsQuality";
 
         private static bool _loaded;
         private static float _musicVolume;
         private static float _effectsVolume;
         private static bool _fullscreen;
         private static Vector2Int _resolution;
+        private static GraphicsQuality _graphics;
 
         /// <summary>Raised after any setting changed (also after a reset).</summary>
         public static event Action Changed;
@@ -77,6 +91,25 @@ namespace OverSmithed.Core
             }
         }
 
+        /// <summary>Graphics quality (shadows, ambient occlusion, 3D resolution). Chosen from the graphics card the first time.</summary>
+        public static GraphicsQuality Graphics
+        {
+            get { EnsureLoaded(); return _graphics; }
+            set
+            {
+                EnsureLoaded();
+                if (_graphics == value)
+                {
+                    return;
+                }
+                _graphics = value;
+                PlayerPrefs.SetInt(GraphicsKey, (int)value);
+                PlayerPrefs.Save();
+                ApplyGraphics();
+                Changed?.Invoke();
+            }
+        }
+
         /// <summary>
         /// Sizes the screen supports, biggest first, each size once (the same size at several refresh rates is
         /// listed only once). Always contains the current setting.
@@ -109,11 +142,14 @@ namespace OverSmithed.Core
             _effectsVolume = DefaultVolume;
             _fullscreen = true;
             _resolution = NativeResolution();
+            _graphics = DetectGraphics();
+            PlayerPrefs.SetInt(GraphicsKey, (int)_graphics);
             PlayerPrefs.SetFloat(MusicKey, _musicVolume);
             PlayerPrefs.SetFloat(EffectsKey, _effectsVolume);
             PlayerPrefs.SetInt(FullscreenKey, 1);
             PlayerPrefs.SetInt(WidthKey, _resolution.x);
             PlayerPrefs.SetInt(HeightKey, _resolution.y);
+            ApplyGraphics();
             SaveAndApplyDisplay();
         }
 
@@ -130,6 +166,7 @@ namespace OverSmithed.Core
         private static void LoadAtStart()
         {
             EnsureLoaded();
+            ApplyGraphics();
             ApplyDisplay();
         }
 
@@ -145,7 +182,71 @@ namespace OverSmithed.Core
             _fullscreen = PlayerPrefs.GetInt(FullscreenKey, 1) == 1;
             var native = NativeResolution();
             _resolution = new Vector2Int(PlayerPrefs.GetInt(WidthKey, native.x), PlayerPrefs.GetInt(HeightKey, native.y));
+            _graphics = PlayerPrefs.HasKey(GraphicsKey)
+                ? (GraphicsQuality)Mathf.Clamp(PlayerPrefs.GetInt(GraphicsKey), (int)GraphicsQuality.Low, (int)GraphicsQuality.High)
+                : DetectGraphics();
         }
+
+        // First launch: a guess from the graphics card's memory (integrated chips report little memory). The player
+        // can change it in the settings. Unified-memory Macs report a lot and get High.
+        private static GraphicsQuality DetectGraphics()
+        {
+            var megabytes = SystemInfo.graphicsMemorySize;
+            if (megabytes >= 3500)
+            {
+                return GraphicsQuality.High;
+            }
+            return megabytes >= 1800 ? GraphicsQuality.Medium : GraphicsQuality.Low;
+        }
+
+        // The quality level with the same name as the setting (Project Settings > Quality: High, Medium, Low).
+        private static void ApplyGraphics()
+        {
+            var index = System.Array.IndexOf(QualitySettings.names, _graphics.ToString());
+            if (index < 0)
+            {
+                Debug.LogWarning($"[GameSettings] No quality level named '{_graphics}'.");
+                return;
+            }
+#if UNITY_EDITOR
+            RememberEditorQuality();
+#endif
+            if (QualitySettings.GetQualityLevel() != index)
+            {
+                QualitySettings.SetQualityLevel(index, true);
+            }
+            // A quality level carries its own VSync: put the frame rate limit back.
+            ApplyFrameRate();
+        }
+
+#if UNITY_EDITOR
+        // In the editor the quality level is a project setting: Play Mode must not leave the player's choice in it.
+        private static int _editorQuality = -1;
+
+        private static void RememberEditorQuality()
+        {
+            if (_editorQuality >= 0)
+            {
+                return;
+            }
+            _editorQuality = QualitySettings.GetQualityLevel();
+            UnityEditor.EditorApplication.playModeStateChanged += RestoreEditorQuality;
+        }
+
+        private static void RestoreEditorQuality(UnityEditor.PlayModeStateChange change)
+        {
+            if (change != UnityEditor.PlayModeStateChange.EnteredEditMode)
+            {
+                return;
+            }
+            UnityEditor.EditorApplication.playModeStateChanged -= RestoreEditorQuality;
+            if (_editorQuality >= 0 && QualitySettings.GetQualityLevel() != _editorQuality)
+            {
+                QualitySettings.SetQualityLevel(_editorQuality, true);
+            }
+            _editorQuality = -1;
+        }
+#endif
 
         private static void SetVolume(ref float field, string key, float value)
         {

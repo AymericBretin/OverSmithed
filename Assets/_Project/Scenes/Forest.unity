@@ -35561,18 +35561,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 87390444}
     m_Modifications:
-    - target: {fileID: 721419948523520533, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
-      propertyPath: _itemPrefab
-      value: 
-      objectReference: {fileID: 5584633002331181390, guid: 7cd5e69f329644722ac4ff8232a8891f, type: 3}
-    - target: {fileID: 721419948523520533, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
-      propertyPath: _startingItem
-      value: 
-      objectReference: {fileID: 11400000, guid: 0d3575a8b5fd94331bd683631defb5f0, type: 2}
-    - target: {fileID: 721419948523520533, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
-      propertyPath: _startingStack
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 7982247454416662328, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.5
@@ -35615,7 +35603,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8730225012286117448, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
       propertyPath: m_Name
-      value: Counter_TrayPile (1)
+      value: Counter_21
       objectReference: {fileID: 0}
     - target: {fileID: 8982576394288314697, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
       propertyPath: m_InScenePlaced
@@ -52253,18 +52241,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 87390444}
     m_Modifications:
-    - target: {fileID: 721419948523520533, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
-      propertyPath: _itemPrefab
-      value: 
-      objectReference: {fileID: 5584633002331181390, guid: 7cd5e69f329644722ac4ff8232a8891f, type: 3}
-    - target: {fileID: 721419948523520533, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
-      propertyPath: _startingItem
-      value: 
-      objectReference: {fileID: 11400000, guid: 0d3575a8b5fd94331bd683631defb5f0, type: 2}
-    - target: {fileID: 721419948523520533, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
-      propertyPath: _startingStack
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 7982247454416662328, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.5
@@ -52307,7 +52283,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8730225012286117448, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
       propertyPath: m_Name
-      value: Counter_TrayPile (2)
+      value: Counter_22
       objectReference: {fileID: 0}
     - target: {fileID: 8982576394288314697, guid: 01506b1b7dd5e40f1a50bd369ca196fc, type: 3}
       propertyPath: m_InScenePlaced

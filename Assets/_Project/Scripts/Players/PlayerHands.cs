@@ -51,6 +51,7 @@ namespace OverSmithed.Players
         [SerializeField] [Range(0f, 180f)] private float _catchAngle = 70f;
 
         private readonly NetworkVariable<NetworkObjectReference> _heldItem = new(NoItem);
+        private readonly NetworkItemLookup _heldLookup = new();
 
         private NetworkPlayer _player;
         private PlayerInteractor _interactor;
@@ -65,8 +66,7 @@ namespace OverSmithed.Players
 
         /// <summary>The carried item, or null. Valid on every machine.</summary>
         // Resolve against this peer, including when an integration test runs host and client in one process.
-        public NetworkItem HeldItem => _heldItem.Value.TryGet(out var networkObject, NetworkManager)
-            ? networkObject.GetComponent<NetworkItem>() : null;
+        public NetworkItem HeldItem => _heldLookup.Resolve(_heldItem.Value, NetworkManager);
 
         public bool IsHolding => HeldItem != null;
 
@@ -289,7 +289,13 @@ namespace OverSmithed.Players
                     return false;
                 }
                 Release(held);
-                return delivery.TryDeliver(held);
+                if (delivery.TryDeliver(held))
+                {
+                    return true;
+                }
+                // Refused after all (the order just expired...): back in the hands, not frozen in the air.
+                Regrab(held);
+                return false;
             }
 
             if (target.TryGetComponent<Counter>(out var counter))
@@ -339,12 +345,23 @@ namespace OverSmithed.Players
                         {
                             return false;
                         }
-                        return trayInHands.Absorb(part);
+                        if (trayInHands.Absorb(part))
+                        {
+                            return true;
+                        }
+                        // Refused after all: the part goes back on its counter instead of lying loose there.
+                        counter.TryPlace(part);
+                        return false;
                     }
                     return false;
                 }
                 Release(held);
-                return counter.TryPlace(held);
+                if (counter.TryPlace(held))
+                {
+                    return true;
+                }
+                Regrab(held);
+                return false;
             }
 
             // A crate gives a new item to empty hands, or puts its material straight onto the forge tray in the hands
@@ -453,6 +470,17 @@ namespace OverSmithed.Players
             Watch(item);
             _heldItem.Value = item.NetworkObject;
             return true;
+        }
+
+        // Host: an item let go for an action that failed comes back in the hands (or falls if that fails too), so
+        // it never stays frozen in the air with no hands and no counter.
+        private void Regrab(NetworkItem item)
+        {
+            if (item == null || !item.IsSpawned || Hold(item))
+            {
+                return;
+            }
+            item.StartPhysics(Vector3.zero);
         }
 
         // Host: the item leaves the hands, where it is (the caller then places it).

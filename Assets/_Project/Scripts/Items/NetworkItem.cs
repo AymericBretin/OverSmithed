@@ -52,6 +52,14 @@ namespace OverSmithed.Items
 
         private static readonly List<NetworkItem> SpawnedItems = new();
 
+        // Host, thrown items: reused buffers for the catch / landing sweeps (no new arrays every physics step).
+        private static readonly Collider[] OverlapBuffer = new Collider[16];
+        private static readonly RaycastHit[] SweepBuffer = new RaycastHit[16];
+        private static readonly IComparer<RaycastHit> ByDistance =
+            Comparer<RaycastHit>.Create((a, b) => a.distance.CompareTo(b.distance));
+        // Every layer but the player-only barriers (read once: layers never change while playing).
+        private static int _itemSweepLayers;
+
         /// <summary>Every machine: the items spawned right now (for local looks, like the icons above them).</summary>
         public static IReadOnlyList<NetworkItem> Spawned => SpawnedItems;
 
@@ -252,13 +260,18 @@ namespace OverSmithed.Items
             // Explicit queries still see players. Sweep the real item box over the next physics step so fast
             // throws cannot skip a receiver; stop at walls/counters before considering a player behind them.
             // Player-only barriers stop controllers but must not occlude catch or landing sweeps.
-            var itemSweepLayers = ~LayerMask.GetMask(PlayerBarrier.LayerName);
+            if (_itemSweepLayers == 0)
+            {
+                _itemSweepLayers = ~LayerMask.GetMask(PlayerBarrier.LayerName);
+            }
+            var itemSweepLayers = _itemSweepLayers;
             var center = _body.position + _body.rotation * Vector3.Scale(_collider.center, transform.lossyScale);
             var halfSize = Vector3.Scale(_collider.size * 0.5f, transform.lossyScale);
-            foreach (var contact in Physics.OverlapBox(center, halfSize, _body.rotation, itemSweepLayers,
-                         QueryTriggerInteraction.Ignore))
+            var overlaps = Physics.OverlapBoxNonAlloc(center, halfSize, OverlapBuffer, _body.rotation, itemSweepLayers,
+                QueryTriggerInteraction.Ignore);
+            for (var i = 0; i < overlaps; i++)
             {
-                var hands = contact.GetComponentInParent<PlayerHands>();
+                var hands = OverlapBuffer[i].GetComponentInParent<PlayerHands>();
                 if (hands != null && CanBeCaughtBy(hands) && hands.TryCatch(this))
                 {
                     return;
@@ -271,11 +284,12 @@ namespace OverSmithed.Items
             {
                 return;
             }
-            var hits = Physics.BoxCastAll(center, halfSize, travel.normalized, _body.rotation, travel.magnitude,
-                itemSweepLayers, QueryTriggerInteraction.Ignore);
-            System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
-            foreach (var hit in hits)
+            var hitCount = Physics.BoxCastNonAlloc(center, halfSize, travel.normalized, SweepBuffer, _body.rotation,
+                travel.magnitude, itemSweepLayers, QueryTriggerInteraction.Ignore);
+            System.Array.Sort(SweepBuffer, 0, hitCount, ByDistance);
+            for (var i = 0; i < hitCount; i++)
             {
+                var hit = SweepBuffer[i];
                 if (hit.collider == _collider || hit.collider.GetComponentInParent<NetworkItem>() != null)
                 {
                     continue;
@@ -413,7 +427,7 @@ namespace OverSmithed.Items
             {
                 return null;
             }
-            foreach (var counter in FindObjectsByType<Counter>())
+            foreach (var counter in Counter.Spawned)
             {
                 if (counter.IsSpawned && counter.Item == item)
                 {
@@ -575,7 +589,7 @@ namespace OverSmithed.Items
             }
             Counter best = null;
             var bestDistance = float.MaxValue;
-            foreach (var counter in FindObjectsByType<Counter>())
+            foreach (var counter in Counter.Spawned)
             {
                 if (counter.GetType() != typeof(Counter) || !counter.IsSpawned || !counter.IsEmpty
                     || !counter.CanAccept(this))

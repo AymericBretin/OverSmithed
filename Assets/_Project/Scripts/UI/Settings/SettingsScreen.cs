@@ -8,7 +8,7 @@ namespace OverSmithed.UI
 {
     /// <summary>
     /// The settings panel (prefab UI/Prefabs/Screens/SettingsPanel): music and effects volume, display mode and
-    /// resolution, language, a button to the controls panel (<see cref="ControlsScreen"/>), reset to default. Every change is applied and saved right away through <see cref="GameSettings"/>.
+    /// resolution, graphics quality, language, a button to the controls panel (<see cref="ControlsScreen"/>), reset to default. Every change is applied and saved right away through <see cref="GameSettings"/>.
     /// The screen that opens it (main menu, later the pause menu) selects <see cref="FirstSelectable"/> and listens to
     /// <see cref="BackButton"/>.
     /// </summary>
@@ -23,6 +23,8 @@ namespace OverSmithed.UI
         [SerializeField] private TMP_Text _effectsValue;
         [SerializeField] private TMP_Dropdown _displayDropdown;
         [SerializeField] private TMP_Dropdown _resolutionDropdown;
+        [Tooltip("Graphics quality: Low, Medium, High (the order of GraphicsQuality).")]
+        [SerializeField] private TMP_Dropdown _graphicsDropdown;
         [SerializeField] private TMP_Dropdown _languageDropdown;
         [SerializeField] private TMP_Text _languageLabel;
         [Tooltip("Opens the controls panel (the screen that opened this panel listens to it).")]
@@ -43,6 +45,7 @@ namespace OverSmithed.UI
 
         /// <summary>True while a dropdown list is open (then Cancel closes the list, not the panel).</summary>
         public bool IsDropdownOpen => _displayDropdown.IsExpanded || _resolutionDropdown.IsExpanded ||
+                                      (_graphicsDropdown != null && _graphicsDropdown.IsExpanded) ||
                                       (_languageDropdown != null && _languageDropdown.IsExpanded);
 
         private void Awake()
@@ -75,6 +78,11 @@ namespace OverSmithed.UI
                     GameSettings.Resolution = _resolutions[index];
                 }
             });
+            if (_graphicsDropdown != null)
+            {
+                _graphicsDropdown.onValueChanged.AddListener(index =>
+                    GameSettings.Graphics = (GraphicsQuality)Mathf.Clamp(index, (int)GraphicsQuality.Low, (int)GraphicsQuality.High));
+            }
             _resetButton.onClick.AddListener(() =>
             {
                 GameSettings.ResetToDefaults();
@@ -105,6 +113,17 @@ namespace OverSmithed.UI
                 MenuLanguage.Text("settings.windowed", "Windowed")
             });
             _displayDropdown.SetValueWithoutNotify(GameSettings.Fullscreen ? 0 : 1);
+            if (_graphicsDropdown != null)
+            {
+                _graphicsDropdown.ClearOptions();
+                _graphicsDropdown.AddOptions(new List<string>
+                {
+                    MenuLanguage.Text("settings.graphics.low", "Low"),
+                    MenuLanguage.Text("settings.graphics.medium", "Medium"),
+                    MenuLanguage.Text("settings.graphics.high", "High")
+                });
+                _graphicsDropdown.SetValueWithoutNotify((int)GameSettings.Graphics);
+            }
         }
 
         /// <summary>Shows the saved settings (without changing them).</summary>
@@ -117,6 +136,10 @@ namespace OverSmithed.UI
             ShowPercent(_musicValue, music);
             ShowPercent(_effectsValue, effects);
             _displayDropdown.SetValueWithoutNotify(GameSettings.Fullscreen ? 0 : 1);
+            if (_graphicsDropdown != null)
+            {
+                _graphicsDropdown.SetValueWithoutNotify((int)GameSettings.Graphics);
+            }
 
             _resolutions.Clear();
             _resolutions.AddRange(GameSettings.AvailableResolutions());
