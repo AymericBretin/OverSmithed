@@ -103,7 +103,7 @@ namespace OverSmithed.Counters
         private int CountOnFloor()
         {
             var count = 0;
-            foreach (var item in FindObjectsByType<NetworkItem>())
+            foreach (var item in NetworkItem.Spawned)
             {
                 if (item.IsSpawned && item.HasPhysics && item.transform.parent == null && item.Definition == _material)
                 {

@@ -130,6 +130,12 @@ namespace OverSmithed.UI
         private float _coveredAt;
         private float _waitingForLoadSince = -1f;
         private float _clock;
+        // "Loading" text: rebuilt only when the number of dots changes (4 states), not every frame.
+        private int _shownDots = -1;
+        private static readonly string[] DotSuffixes =
+        {
+            "<alpha=#00>...", ".<alpha=#00>..", "..<alpha=#00>.", "...<alpha=#00>",
+        };
         private float _popStart;
         private int _lastTip = -1;
         private Vector2 _logoRest;
@@ -579,7 +585,11 @@ namespace OverSmithed.UI
             if (_loadingText != null)
             {
                 var dots = Mathf.FloorToInt(_clock * 2.5f) % 4;
-                _loadingText.text = MenuLanguage.Text("loading.status", "Loading") + new string('.', dots) + "<alpha=#00>" + new string('.', 3 - dots);
+                if (dots != _shownDots)
+                {
+                    _shownDots = dots;
+                    _loadingText.text = MenuLanguage.Text("loading.status", "Loading") + DotSuffixes[dots];
+                }
             }
             if (_logo != null)
             {
@@ -592,6 +602,7 @@ namespace OverSmithed.UI
         private void ResetForge()
         {
             _clock = 0f;
+            _shownDots = -1;
             _strikes = 0;
             _lastPhase = 0f;
             _hitFlash = 0f;

@@ -91,8 +91,9 @@ namespace OverSmithed.Crafting
         // Every machine: scratch lists for the recipes of the item on the station.
         private readonly List<RecipeDefinition> _found = new();
         private readonly List<RecipeDefinition> _steps = new();
-        // Every machine: what _steps was built from (read many times a frame by the bar and the effects).
-        private int _stepsFrame = -1;
+        // Every machine: what _steps was built from (read many times a frame by the bar and the effects). Built
+        // again only when one of these changes, not every frame (the recipes and the level menu never change).
+        private bool _stepsBuilt;
         private int _stepsSource;
         private NetworkItem _stepsItem;
         private ItemDefinition _stepsDefinition;
@@ -177,12 +178,12 @@ namespace OverSmithed.Crafting
                 var item = Item;
                 var definition = item != null ? item.Definition : null;
                 var level = ShiftTimer.Current != null ? ShiftTimer.Current.Level : null;
-                if (_stepsFrame == Time.frameCount && _stepsSource == _source.Value && _stepsItem == item
+                if (_stepsBuilt && _stepsSource == _source.Value && _stepsItem == item
                     && _stepsDefinition == definition && _stepsLevel == level)
                 {
                     return _steps;
                 }
-                _stepsFrame = Time.frameCount;
+                _stepsBuilt = true;
                 _stepsSource = _source.Value;
                 _stepsItem = item;
                 _stepsDefinition = definition;
@@ -287,7 +288,21 @@ namespace OverSmithed.Crafting
         /// the last striker, for a short time after the strike.
         /// </summary>
         public PlayerWork ActiveWorker => IsSpawned && (IsWorking || IsTapWorked)
-            && _work.Value.Worker.TryGet(out var worker, NetworkManager) ? worker.GetComponent<PlayerWork>() : null;
+            && _work.Value.Worker.TryGet(out var worker, NetworkManager) ? WorkOf(worker) : null;
+
+        // The PlayerWork of a worker's NetworkObject, remembered (read every frame by the effects and the bar).
+        private NetworkObject _workerObject;
+        private PlayerWork _workerWork;
+
+        private PlayerWork WorkOf(NetworkObject worker)
+        {
+            if (worker != _workerObject || _workerWork == null)
+            {
+                _workerObject = worker;
+                _workerWork = worker.GetComponent<PlayerWork>();
+            }
+            return _workerWork;
+        }
 
         // Every machine: a strike was seen a moment ago.
         private bool IsTapWorked => UsesTaps && Time.time - _lastStrikeSeen < _tapLinger;

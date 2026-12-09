@@ -53,6 +53,9 @@ namespace OverSmithed.Crafting
         private float _spawnedAt;
         private ItemDefinition _result;
         private readonly List<ItemDefinition> _scratch = new();
+        // CanAdd: the level whose menu filters the recipes, read by one predicate made once (no new lambda per call).
+        private LevelDefinition _menuLevel;
+        private System.Predicate<RecipeDefinition> _onMenu;
 
         /// <summary>Number of trays in this pile (1 = a single tray).</summary>
         public int Count => _count.Value;
@@ -130,7 +133,9 @@ namespace OverSmithed.Crafting
             {
                 return _config.Recipes.CanStillMake(StationKind.Tray, _scratch);
             }
-            return _config.Recipes.CanStillMake(StationKind.Tray, _scratch, recipe => IsOnMenu(level, recipe.Output));
+            _menuLevel = level;
+            _onMenu ??= recipe => IsOnMenu(_menuLevel, recipe.Output);
+            return _config.Recipes.CanStillMake(StationKind.Tray, _scratch, _onMenu);
         }
 
         private static bool IsOnMenu(LevelDefinition level, ItemDefinition item)

@@ -75,6 +75,22 @@
       "text": "해상도"
     },
     {
+      "key": "settings.graphics",
+      "text": "그래픽"
+    },
+    {
+      "key": "settings.graphics.low",
+      "text": "낮음"
+    },
+    {
+      "key": "settings.graphics.medium",
+      "text": "보통"
+    },
+    {
+      "key": "settings.graphics.high",
+      "text": "높음"
+    },
+    {
       "key": "settings.controls",
       "text": "조작"
     },

@@ -41,6 +41,19 @@ namespace OverSmithed.Counters
         private static readonly NetworkObjectReference NoItem = new((NetworkObject)null);
 
         private readonly NetworkVariable<NetworkObjectReference> _item = new(NoItem);
+        private readonly NetworkItemLookup _itemLookup = new();
+
+        private static readonly List<Counter> SpawnedCounters = new();
+
+        /// <summary>Every machine: the counters (and stations, belts...) spawned right now. No scene search needed.</summary>
+        public static IReadOnlyList<Counter> Spawned => SpawnedCounters;
+
+        // Domain reload is off: empty the list by hand when Play Mode starts.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            SpawnedCounters.Clear();
+        }
 
         private Interactable _interactable;
         private NetworkItem _attachedItem;
@@ -52,8 +65,7 @@ namespace OverSmithed.Counters
         public event Action<Counter> ItemChanged;
 
         /// <summary>The item on this counter, or null. Valid on every machine (null once the network has stopped).</summary>
-        public NetworkItem Item => IsSpawned && _item.Value.TryGet(out var networkObject, NetworkManager)
-            ? networkObject.GetComponent<NetworkItem>() : null;
+        public NetworkItem Item => IsSpawned ? _itemLookup.Resolve(_item.Value, NetworkManager) : null;
 
         public bool IsEmpty => Item == null;
 
@@ -85,12 +97,14 @@ namespace OverSmithed.Counters
 
         public override void OnNetworkSpawn()
         {
+            SpawnedCounters.Add(this);
             _item.OnValueChanged += HandleItemChanged;
             Resolve();
         }
 
         public override void OnNetworkDespawn()
         {
+            SpawnedCounters.Remove(this);
             _item.OnValueChanged -= HandleItemChanged;
             Watch(null);
             SetAttached(null);

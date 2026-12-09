@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using OverSmithed.Core;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -264,13 +265,13 @@ namespace OverSmithed.Levels
             switch (current)
             {
                 case ShiftState.Countdown:
-                    Debug.Log("[Shift] Get ready!");
+                    GameLog.Info("[Shift] Get ready!");
                     break;
                 case ShiftState.Playing:
-                    Debug.Log($"[Shift] Go! {FormatTime(Duration)} on the clock.");
+                    GameLog.Info($"[Shift] Go! {FormatTime(Duration)} on the clock.");
                     break;
                 case ShiftState.Ended:
-                    Debug.Log($"[Shift] Time's up! The shift is over: {_result.Value}.");
+                    GameLog.Info($"[Shift] Time's up! The shift is over: {_result.Value}.");
                     break;
             }
             StateChanged?.Invoke(current);
@@ -294,7 +295,7 @@ namespace OverSmithed.Levels
                 return;
             }
             _lastLoggedSecond = second;
-            Debug.Log(state == ShiftState.Countdown ? $"[Shift] {second}..." : $"[Shift] {FormatTime(second)} left");
+            GameLog.Info(state == ShiftState.Countdown ? $"[Shift] {second}..." : $"[Shift] {FormatTime(second)} left");
         }
 
         /// <summary>"3:00", "0:09".</summary>
