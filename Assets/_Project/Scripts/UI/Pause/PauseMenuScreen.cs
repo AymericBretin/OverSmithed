@@ -51,6 +51,9 @@ namespace OverSmithed.UI
         [SerializeField] private Button _confirmQuitButton;
         [SerializeField] private Button _confirmCancelButton;
 
+        private string _confirmKey;
+        private string _confirmEnglish;
+
         private const string PauseAction = "Pause";
 
         private readonly Dictionary<LocalPlayerSlot, InputAction> _pauseActions = new();
@@ -76,6 +79,22 @@ namespace OverSmithed.UI
             _confirmCancelButton.onClick.AddListener(() => ShowList(_quitButton));
 
             _content.SetActive(false);
+        }
+
+        private void OnEnable()
+        {
+            MenuLanguage.Changed += RefreshLocale;
+            RefreshLocale();
+        }
+
+        private void OnDisable() => MenuLanguage.Changed -= RefreshLocale;
+
+        private void RefreshLocale()
+        {
+            if (_confirmKey != null)
+            {
+                _confirmText.text = MenuLanguage.Text(_confirmKey, _confirmEnglish);
+            }
         }
 
         private void OnDestroy()
@@ -130,11 +149,12 @@ namespace OverSmithed.UI
             var isHost = NetworkManager.Singleton != null && NetworkManager.Singleton.IsHost;
             _backToMapButton.gameObject.SetActive(isHost && _inLevel);
             _onlineNote.SetActive(!isLocal);
-            _confirmText.text = isLocal
-                ? _inLevel ? "The progress of this level will be lost." : "You will go back to the main menu."
-                : isHost
-                    ? "This ends the game for every player."
-                    : "You will leave this online game.";
+            (_confirmKey, _confirmEnglish) = isLocal
+                ? _inLevel ? ("pause.confirm.level", "The progress of this level will be lost.")
+                    : ("pause.confirm.map", "You will go back to the main menu.")
+                : isHost ? ("pause.confirm.host", "This ends the game for every player.")
+                    : ("pause.confirm.guest", "You will leave this online game.");
+            RefreshLocale();
             SetButtonsInteractable(true);
             BuildListNavigation();
 

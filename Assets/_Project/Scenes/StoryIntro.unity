@@ -1312,6 +1312,7 @@ MonoBehaviour:
   _speaker: {fileID: 0}
   _speakerName: 
   _text: For many years, the old master smith ran the best forge in the land.
+  _textKey: story.intro.master
   _textDelay: 1.6
 --- !u!1001 &78197108
 PrefabInstance:
@@ -12404,6 +12405,7 @@ MonoBehaviour:
   _speaker: {fileID: 0}
   _speakerName: 
   _text: 'So the apprentices took the master''s hammer and set off to search the villages around. First stop: the nearest village!'
+  _textKey: story.intro.search
   _textDelay: 1.2
 --- !u!4 &627714901
 Transform:
@@ -14255,6 +14257,7 @@ MonoBehaviour:
   _speaker: {fileID: 0}
   _speakerName: 
   _text: "One night, he wrote a note, put out the fire\u2026 and left without a word."
+  _textKey: story.intro.departure
   _textDelay: 0.8
 --- !u!1001 &698564811
 PrefabInstance:
@@ -33170,6 +33173,8 @@ MonoBehaviour:
   _speaker: {fileID: 0}
   _speakerName: A note on the anvil
   _text: "\u201CKeep the fires burning, my apprentices. Forge for the people, shop after shop. I will be waiting for you. Find me.\u201D"
+  _textKey: story.intro.letter
+  _speakerNameKey: story.intro.letterSpeaker
   _textDelay: 2.9
 --- !u!1 &1599945840
 GameObject:
@@ -38194,6 +38199,7 @@ MonoBehaviour:
   _speaker: {fileID: 244254699}
   _speakerName: 
   _text: "Master? Master! The forge is cold\u2026"
+  _textKey: story.intro.apprentice
   _textDelay: 2.8
 --- !u!1 &1818921641
 GameObject:

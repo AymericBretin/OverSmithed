@@ -39,7 +39,23 @@ namespace OverSmithed.UI
             {
                 var slash = _actionName.LastIndexOf('/');
                 var name = slash >= 0 ? _actionName.Substring(slash + 1) : _actionName;
-                return CompositePart != null ? $"{name} {CompositePart}" : name;
+                var directionKey = CompositePart switch
+                {
+                    "up" => "controls.up", "down" => "controls.down",
+                    "left" => "controls.left", "right" => "controls.right", _ => null
+                };
+                if (directionKey != null)
+                {
+                    return string.Format(MenuLanguage.Text("controls.moveDirection", "Move {0}"),
+                        MenuLanguage.Text(directionKey, CompositePart));
+                }
+                var key = name switch
+                {
+                    "Interact" => "controls.interact", "Use" => "controls.use",
+                    "Throw" => "controls.throw", "Dash" => "controls.dash",
+                    "Leave" => "controls.leave", _ => null
+                };
+                return key != null ? MenuLanguage.Text(key, name) : name;
             }
         }
 

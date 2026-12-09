@@ -1,3 +1,4 @@
+using OverSmithed.UI;
 using UnityEngine;
 
 namespace OverSmithed.Players
@@ -10,10 +11,15 @@ namespace OverSmithed.Players
     public class SkinDefinition : ScriptableObject
     {
         [SerializeField] private string _displayName;
+        [Tooltip("Key of the name in the locale files (UI/Resources/MenuLocales). Empty: the name is never translated.")]
+        [SerializeField] private string _nameKey;
         [Tooltip("Visual only: no NetworkObject, no collider. Pivot at the feet, facing +Z.")]
         [SerializeField] private GameObject _prefab;
 
         public string DisplayName => string.IsNullOrEmpty(_displayName) ? name : _displayName;
+
+        /// <summary>The name in the menu language of this machine.</summary>
+        public string LocalizedName => MenuLanguage.Text(_nameKey, DisplayName);
         public GameObject Prefab => _prefab;
     }
 }

@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Skin_Barbarian
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Players.SkinDefinition
   _displayName: Barbarian
+  _nameKey: lobby.skin.barbarian
   _prefab: {fileID: 8612615528377335000, guid: 5379d4035e3ae4607b251a7af0a90006, type: 3}

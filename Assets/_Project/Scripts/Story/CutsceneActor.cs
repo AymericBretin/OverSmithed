@@ -54,14 +54,15 @@ namespace OverSmithed.Story
         /// <summary>True while the actor is shown (present and not hidden by a step).</summary>
         public bool IsVisible => _visual != null && _visual.activeSelf;
 
-        /// <summary>Name for the dialogue box: the skin name of the player, or the fixed name.</summary>
-        public string DisplayName { get; private set; }
+        private SkinDefinition _skin;
+
+        /// <summary>Name for the dialogue box: the skin name of the player (in the menu language), or the fixed name.</summary>
+        public string DisplayName => _skin != null ? _skin.LocalizedName : _displayName;
 
         public Animator Animator => _animator;
 
         private void Awake()
         {
-            DisplayName = _displayName;
             BuildVisual();
             if (_hitLight != null)
             {
@@ -79,7 +80,7 @@ namespace OverSmithed.Story
                 if (skin != null)
                 {
                     prefab = skin.Prefab;
-                    DisplayName = skin.DisplayName;
+                    _skin = skin;
                 }
             }
             if (prefab == null)

@@ -24,9 +24,9 @@ namespace OverSmithed.Networking
     /// </summary>
     public class SessionService : MonoBehaviour
     {
-        private const string HostClosedMessage = "The host closed the game.";
-        private const string ConnectionLostMessage = "The connection to the host was lost.";
-        private const string NetworkStoppedMessage = "The network stopped.";
+        private static readonly string HostClosedMessage = SessionMessages.HostClosed.English;
+        private static readonly string ConnectionLostMessage = SessionMessages.ConnectionLost.English;
+        private static readonly string NetworkStoppedMessage = SessionMessages.NetworkStopped.English;
 
         public static SessionService Instance { get; private set; }
 
@@ -128,7 +128,7 @@ namespace OverSmithed.Networking
         {
             if (Mode != SessionMode.None)
             {
-                return "A game is already running.";
+                return SessionMessages.AlreadyRunning.English;
             }
 
             PrepareStart();
@@ -153,7 +153,7 @@ namespace OverSmithed.Networking
             {
                 Debug.LogException(exception);
                 await AbortOnlineAsync();
-                return "Could not create the online game. Check your connection.";
+                return SessionMessages.HostFailed.English;
             }
         }
 
@@ -162,12 +162,12 @@ namespace OverSmithed.Networking
         {
             if (Mode != SessionMode.None)
             {
-                return "A game is already running.";
+                return SessionMessages.AlreadyRunning.English;
             }
             code = code?.Trim().ToUpperInvariant();
             if (string.IsNullOrEmpty(code))
             {
-                return "Enter the game code.";
+                return SessionMessages.EnterCode.English;
             }
 
             PrepareStart();
@@ -193,8 +193,8 @@ namespace OverSmithed.Networking
                 }
                 // Full and locked sessions both surface as Unknown: the service does not keep the reason.
                 return exception is SessionException { Error: SessionError.SessionNotFound }
-                    ? "No game found with this code."
-                    : "Could not join: the game is full, already started, or the code is wrong.";
+                    ? SessionMessages.NoGame.English
+                    : SessionMessages.JoinFailed.English;
             }
         }
 

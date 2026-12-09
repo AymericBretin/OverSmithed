@@ -86,7 +86,7 @@ namespace OverSmithed.UI
             _lastState = state;
             if (state == ShiftState.Playing)
             {
-                Show("Go!", _goColor, _goTime);
+                Show(MenuLanguage.Text("shift.go", "Go!"), _goColor, _goTime);
                 AudioManager.Play(Sfx.ShiftGo);
                 if (_goBurst != null)
                 {
@@ -95,7 +95,7 @@ namespace OverSmithed.UI
             }
             else if (state == ShiftState.Ended)
             {
-                Show("Time's up!", _endColor, _endTime);
+                Show(MenuLanguage.Text("shift.timeUp", "Time's up!"), _endColor, _endTime);
                 AudioManager.Play(Sfx.ShiftEnd);
             }
         }

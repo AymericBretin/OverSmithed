@@ -28,6 +28,16 @@ namespace OverSmithed.UI
         {
             public string Scene;
             public string Title;
+            [Tooltip("Key of the title in the locale files (UI/Resources/MenuLocales). Empty: never translated.")]
+            public string Key;
+        }
+
+        [Serializable]
+        private struct Tip
+        {
+            [Tooltip("Key of the tip in the locale files (UI/Resources/MenuLocales). Empty: never translated.")]
+            public string Key;
+            [TextArea] public string Text;
         }
 
         private enum Phase
@@ -41,20 +51,20 @@ namespace OverSmithed.UI
         private const string CoverMessage = "OverSmithed.LoadingScreen.Cover";
 
         [Header("Texts")]
-        [SerializeField, TextArea] private string[] _tips;
+        [SerializeField] private Tip[] _tips;
         [SerializeField] private TMP_Text _tipText;
         [SerializeField] private TMP_Text _destinationText;
         [SerializeField] private TMP_Text _loadingText;
         [Tooltip("Name shown for each scene. A scene not in the list shows no name.")]
         [SerializeField] private SceneTitle[] _sceneTitles =
         {
-            new() { Scene = SceneNames.Lobby, Title = "Lobby" },
-            new() { Scene = SceneNames.WorldMap, Title = "World Map" },
-            new() { Scene = SceneNames.Game, Title = "The Village" },
-            new() { Scene = "StoryIntro", Title = "The Old Forge" },
-            new() { Scene = "Forest", Title = "The Forest" },
-            new() { Scene = "Islands", Title = "The Floating Islands" },
-            new() { Scene = "Castle", Title = "The Castle Forge" },
+            new() { Scene = SceneNames.Lobby, Title = "Lobby", Key = "loading.title.lobby" },
+            new() { Scene = SceneNames.WorldMap, Title = "World Map", Key = "loading.title.map" },
+            new() { Scene = SceneNames.Game, Title = "The Village", Key = "loading.title.village" },
+            new() { Scene = "StoryIntro", Title = "The Old Forge", Key = "loading.title.story" },
+            new() { Scene = "Forest", Title = "The Forest", Key = "loading.title.forest" },
+            new() { Scene = "Islands", Title = "The Floating Islands", Key = "loading.title.islands" },
+            new() { Scene = "Castle", Title = "The Castle Forge", Key = "loading.title.castle" },
         };
         [SerializeField] private string _joiningTitle = "Joining the game";
 
@@ -531,7 +541,7 @@ namespace OverSmithed.UI
             string title = null;
             if (string.IsNullOrEmpty(sceneName))
             {
-                title = _joiningTitle;
+                title = MenuLanguage.Text("loading.title.joining", _joiningTitle);
             }
             else
             {
@@ -539,7 +549,7 @@ namespace OverSmithed.UI
                 {
                     if (entry.Scene == sceneName)
                     {
-                        title = entry.Title;
+                        title = MenuLanguage.Text(entry.Key, entry.Title);
                         break;
                     }
                 }
@@ -560,7 +570,7 @@ namespace OverSmithed.UI
                 index = (index + 1) % _tips.Length;
             }
             _lastTip = index;
-            _tipText.text = _tips[index];
+            _tipText.text = MenuLanguage.Text(_tips[index].Key, _tips[index].Text);
         }
 
         // "Loading" + 0..3 dots; the hidden dots keep their room so the word never moves.
@@ -569,7 +579,7 @@ namespace OverSmithed.UI
             if (_loadingText != null)
             {
                 var dots = Mathf.FloorToInt(_clock * 2.5f) % 4;
-                _loadingText.text = "Loading" + new string('.', dots) + "<alpha=#00>" + new string('.', 3 - dots);
+                _loadingText.text = MenuLanguage.Text("loading.status", "Loading") + new string('.', dots) + "<alpha=#00>" + new string('.', 3 - dots);
             }
             if (_logo != null)
             {

@@ -54,6 +54,8 @@ namespace OverSmithed.UI
         [Tooltip("Seconds to press the new key before the line gives up.")]
         [SerializeField] private float _listenTime = 5f;
 
+        private TMPro.TMP_Text _gamepadMoveLabel;
+        private string _gamepadMoveEnglish;
         private InputActionAsset _edit;
         private string _scheme;
         private RemapRow _listeningRow;
@@ -78,6 +80,9 @@ namespace OverSmithed.UI
 
         private void Awake()
         {
+            _gamepadMoveLabel = _gamepadMoveText != null
+                ? _gamepadMoveText.GetComponentInChildren<TMPro.TMP_Text>(true) : null;
+            _gamepadMoveEnglish = _gamepadMoveLabel != null ? _gamepadMoveLabel.text : null;
             _edit = Instantiate(_actions);
             _scheme = Gamepad.current != null ? ControlHints.Gamepad : ControlHints.KeyboardLeft;
 
@@ -111,12 +116,15 @@ namespace OverSmithed.UI
         private void OnEnable()
         {
             // Start from what is saved (the keys may have changed since the last time the panel was open).
+            MenuLanguage.Changed += RefreshLocale;
             ControlBindings.Apply(_edit);
+            RefreshLocale();
             ShowScheme(_scheme);
         }
 
         private void OnDisable()
         {
+            MenuLanguage.Changed -= RefreshLocale;
             StopListening();
             if (_restoreNavigation)
             {
@@ -184,13 +192,45 @@ namespace OverSmithed.UI
                     row.ShowKey(KeyName(row));
                 }
             }
+            RefreshTabLabels();
+        }
+
+        private void RefreshTabLabels()
+        {
             foreach (var tab in _tabs)
             {
                 if (tab.Label != null)
                 {
-                    tab.Label.text = ControlHints.SchemeLabel(_edit, tab.Scheme);
+                    tab.Label.text = SchemeName(tab.Scheme);
                 }
             }
+        }
+
+        private void RefreshLocale()
+        {
+            if (_gamepadMoveLabel != null)
+            {
+                _gamepadMoveLabel.text = MenuLanguage.Text("controls.gamepadMove", _gamepadMoveEnglish);
+            }
+            RefreshTabLabels();
+            if (_listeningRow != null)
+            {
+                ShowWaitingText(_listeningRow);
+            }
+        }
+
+        private string SchemeName(string scheme) => scheme switch
+        {
+            ControlHints.Gamepad => MenuLanguage.Text("lobby.controls.pad", "Gamepad"),
+            ControlHints.KeyboardRight => MenuLanguage.Text("lobby.controls.arrows", "Arrows"),
+            _ => ControlHints.SchemeLabel(_edit, scheme)
+        };
+
+        private void ShowWaitingText(RemapRow row)
+        {
+            row.ShowWaiting(_scheme == ControlHints.Gamepad
+                ? MenuLanguage.Text("controls.waitButton", "Press a button...")
+                : MenuLanguage.Text("controls.waitKey", "Press a key..."));
         }
 
         private string KeyName(RemapRow row)
@@ -210,7 +250,7 @@ namespace OverSmithed.UI
             _listeningRow = row;
             _listenStartFrame = Time.frameCount;
             _listenLeft = _listenTime;
-            row.ShowWaiting(_scheme == ControlHints.Gamepad ? "Press a button..." : "Press a key...");
+            ShowWaitingText(row);
 
             // The menu must not react to the keys pressed now (moving, clicking, going back).
             if (!_restoreNavigation)
@@ -287,7 +327,8 @@ namespace OverSmithed.UI
                 if (FindUser(otherSide, newPath, out var otherRow, out _, out _))
                 {
                     StopListening();
-                    row.ShowMessage($"{ControlHints.SchemeLabel(_edit, otherSide)}: {otherRow.DisplayName}", UiColor.Danger);
+                    row.ShowMessage(string.Format(MenuLanguage.Text("controls.conflict", "{0}: {1}"),
+                        SchemeName(otherSide), otherRow.DisplayName), UiColor.Danger);
                     return;
                 }
             }

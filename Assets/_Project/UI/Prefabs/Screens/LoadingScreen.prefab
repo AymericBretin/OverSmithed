@@ -3790,29 +3790,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LoadingScreen
   _tips:
-  - Throw items to your teammates to save time!
-  - 'Keep an eye on the timer: the shift does not wait for anyone.'
-  - Fell off the map? You will be back in a few seconds.
-  - 'Talk to your team: who forges, who delivers?'
-  - Empty hands can catch a thrown item.
+  - Key: loading.tip.throw
+    Text: Throw items to your teammates to save time!
+  - Key: loading.tip.timer
+    Text: 'Keep an eye on the timer: the shift does not wait for anyone.'
+  - Key: loading.tip.fall
+    Text: Fell off the map? You will be back in a few seconds.
+  - Key: loading.tip.roles
+    Text: 'Talk to your team: who forges, who delivers?'
+  - Key: loading.tip.catch
+    Text: Empty hands can catch a thrown item.
   _tipText: {fileID: 8329371626196176687}
   _destinationText: {fileID: 9018665672451280002}
   _loadingText: {fileID: 3239911013941858515}
   _sceneTitles:
   - Scene: Lobby
     Title: Lobby
+    Key: loading.title.lobby
   - Scene: WorldMap
     Title: World Map
+    Key: loading.title.map
   - Scene: Game
     Title: The Village
+    Key: loading.title.village
   - Scene: StoryIntro
     Title: The Old Forge
+    Key: loading.title.story
   - Scene: Forest
     Title: The Forest
+    Key: loading.title.forest
   - Scene: Islands
     Title: The Floating Islands
+    Key: loading.title.islands
   - Scene: Castle
     Title: The Castle Forge
+    Key: loading.title.castle
   _joiningTitle: Joining the game
   _curtain: {fileID: 9168592818904654954}
   _beamHeight: 60
@@ -4021,13 +4033,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4083687269539777655}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!224 &3513214232763141925 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
   m_PrefabInstance: {fileID: 2686701742335295072}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8866758852557942403 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+  m_PrefabInstance: {fileID: 2686701742335295072}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4083687269539777655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8866758852557942403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: loading.tip.label
 --- !u!1001 &2869389693932455517
 PrefabInstance:
   m_ObjectHideFlags: 0

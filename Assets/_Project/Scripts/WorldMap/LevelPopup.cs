@@ -69,11 +69,13 @@ namespace OverSmithed.WorldMap
         private void OnEnable()
         {
             LevelRecords.Changed += Refresh;
+            MenuLanguage.Changed += Refresh;
         }
 
         private void OnDisable()
         {
             LevelRecords.Changed -= Refresh;
+            MenuLanguage.Changed -= Refresh;
         }
 
         /// <summary>Shows the card for <paramref name="node"/> with this action line (pops in again for a new level).</summary>
@@ -106,7 +108,7 @@ namespace OverSmithed.WorldMap
             var level = _node.Definition;
             if (_title != null)
             {
-                _title.text = $"{_node.LevelNumber}. {_node.DisplayName}";
+                _title.text = $"{_node.LevelNumber}. {_node.LocalizedName}";
             }
             var picture = level != null ? level.Preview : null;
             if (_preview != null)

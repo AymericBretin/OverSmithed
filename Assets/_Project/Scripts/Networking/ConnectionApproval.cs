@@ -33,12 +33,12 @@ namespace OverSmithed.Networking
             string refusal = null;
             if (roster != null && roster.IsLocked)
             {
-                refusal = "The game has already started.";
+                refusal = SessionMessages.AlreadyStarted.English;
             }
             else if ((roster != null && roster.Count >= NetworkConstants.MaxPlayers)
                      || networkManager.ConnectedClientsIds.Count >= NetworkConstants.MaxConnections)
             {
-                refusal = "The game is full.";
+                refusal = SessionMessages.Full.English;
             }
 
             response.Approved = refusal == null;

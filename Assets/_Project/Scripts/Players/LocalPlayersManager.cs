@@ -314,8 +314,6 @@ namespace OverSmithed.Players
             return false;
         }
 
-        public const string OnlineOnePlayerMessage = "Online games: one player per computer.";
-
         private static bool IsOnline =>
             SessionService.Instance != null && SessionService.Instance.Mode == SessionMode.Online;
 

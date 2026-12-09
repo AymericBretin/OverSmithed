@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using OverSmithed.Orders;
+using OverSmithed.UI;
 using UnityEngine;
 
 namespace OverSmithed.Levels
@@ -20,6 +21,8 @@ namespace OverSmithed.Levels
         [Tooltip("Number on the world map (1 = first level). Also the key of the level's records in the save.")]
         [SerializeField, Min(1)] private int _number = 1;
         [SerializeField] private string _displayName = "Village";
+        [Tooltip("Key of the name in the locale files (UI/Resources/MenuLocales). Empty: the name is never translated.")]
+        [SerializeField] private string _nameKey;
         [Tooltip("Scene loaded for this level. It must be in the build list, and its Shift object must point to this " +
                  "asset. Empty: the level is not built yet.")]
         [SerializeField] private string _sceneName;
@@ -56,6 +59,9 @@ namespace OverSmithed.Levels
 
         public int Number => _number;
         public string DisplayName => _displayName;
+
+        /// <summary>The name in the menu language of this machine.</summary>
+        public string LocalizedName => MenuLanguage.Text(_nameKey, _displayName);
         public string SceneName => _sceneName;
         public bool IsBuilt => !string.IsNullOrEmpty(_sceneName);
         public Sprite Preview => _preview;

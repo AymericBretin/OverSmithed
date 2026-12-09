@@ -52,6 +52,10 @@ namespace OverSmithed.Story
         [Tooltip("Name shown when there is no speaker actor (empty: no name, the narrator).")]
         [SerializeField] private string _speakerName;
         [SerializeField, TextArea(2, 5)] private string _text;
+        [Tooltip("Optional locale key for the authored dialogue text.")]
+        [SerializeField] private string _textKey;
+        [Tooltip("Optional locale key for the authored speaker name, never a player name.")]
+        [SerializeField] private string _speakerNameKey;
         [Tooltip("Seconds before the dialogue box appears.")]
         [SerializeField, Min(0f)] private float _textDelay = 0.8f;
 
@@ -65,6 +69,8 @@ namespace OverSmithed.Story
         public CutsceneMood Mood => _mood;
         public bool FadeFromBlack => _fadeFromBlack;
         public string Text => _text;
+        public string TextKey => _textKey;
+        public string SpeakerNameKey => _speaker != null && _speaker.IsPresent ? null : _speakerNameKey;
         public float TextDelay => _textDelay;
         public CutsceneActor FollowTarget => _followTarget;
 

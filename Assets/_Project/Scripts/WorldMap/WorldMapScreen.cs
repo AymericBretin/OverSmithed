@@ -110,7 +110,9 @@ namespace OverSmithed.WorldMap
             }
             if (showHint)
             {
-                ShowHint(_isHost ? "Walk to a level" : "The host walks to a level...");
+                ShowHint(_isHost
+                    ? MenuLanguage.Text("map.hint.walk", "Walk to a level")
+                    : MenuLanguage.Text("map.hint.hostWalk", "The host walks to a level..."));
             }
 
             // The pause menu is open (or this press just closed it): Interact belongs to the menu.
@@ -139,15 +141,16 @@ namespace OverSmithed.WorldMap
         {
             if (!node.HasLevel)
             {
-                return "Coming soon";
+                return MenuLanguage.Text("map.hint.soon", "Coming soon");
             }
             if (node.IsLocked)
             {
-                return $"Locked: finish level {node.LevelNumber - 1} first";
+                return string.Format(MenuLanguage.Text("map.hint.locked", "Locked: finish level {0} first"), node.LevelNumber - 1);
             }
             return _isHost
-                ? $"Press <color={KeyColor}>{InteractKeys()}</color> to play"
-                : "The host starts the level";
+                ? string.Format(MenuLanguage.Text("map.hint.play", "Press {0} to play"),
+                    $"<color={KeyColor}>{InteractKeys()}</color>")
+                : MenuLanguage.Text("map.hint.hostPlay", "The host starts the level");
         }
 
         private void ShowHint(string hint)

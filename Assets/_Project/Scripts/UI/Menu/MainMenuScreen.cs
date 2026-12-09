@@ -45,6 +45,7 @@ namespace OverSmithed.UI
 
         [SerializeField] private KeepSelection _keepSelection;
 
+        private string _statusMessage = string.Empty;
         private GameObject _openPanel;
         private Button _openedBy;
         private bool _busy;
@@ -77,11 +78,13 @@ namespace OverSmithed.UI
 
         private void OnEnable()
         {
+            MenuLanguage.Changed += RefreshLanguage;
+            RefreshLanguage();
             // Why we are back here, if we did not leave on purpose (host closed the game, connection lost...).
             var sessionService = SessionService.Instance;
             if (sessionService != null)
             {
-                _statusText.text = sessionService.ConsumeDisconnectMessage() ?? string.Empty;
+                ShowStatus(sessionService.ConsumeDisconnectMessage());
                 sessionService.Disconnected += ShowStatus;
             }
             RefreshInteractable();
@@ -89,6 +92,7 @@ namespace OverSmithed.UI
 
         private void OnDisable()
         {
+            MenuLanguage.Changed -= RefreshLanguage;
             if (SessionService.Instance != null)
             {
                 SessionService.Instance.Disconnected -= ShowStatus;
@@ -124,9 +128,16 @@ namespace OverSmithed.UI
             return cancel != null && cancel.WasPressedThisFrame();
         }
 
+        private void RefreshLanguage()
+        {
+            ShowStatus(_statusMessage);
+        }
+
+        // Statuses and refusals are English SessionMessages (some come from the host): shown in this machine's language.
         private void ShowStatus(string message)
         {
-            _statusText.text = message ?? string.Empty;
+            _statusMessage = message ?? string.Empty;
+            _statusText.text = SessionMessages.Localize(_statusMessage);
         }
 
         private void OpenPanel(GameObject panel, Button openedBy, GameObject firstSelected)
@@ -191,10 +202,10 @@ namespace OverSmithed.UI
 
         private void PlayLocal()
         {
-            SetBusy(true, "Starting...");
+            SetBusy(true, SessionMessages.Starting.English);
             if (!SessionService.Instance.StartLocal())
             {
-                SetBusy(false, "Could not start the local game.");
+                SetBusy(false, SessionMessages.LocalFailed.English);
             }
         }
 
@@ -202,7 +213,7 @@ namespace OverSmithed.UI
         private void HostOnline()
         {
             LocalPlayersManager.Instance.QueueAutoJoinFromLastInput();
-            _ = RunOnlineAsync("Creating the online game...", SessionService.Instance.HostOnlineAsync(), _hostButton);
+            _ = RunOnlineAsync(SessionMessages.Hosting.English, SessionService.Instance.HostOnlineAsync(), _hostButton);
         }
 
         private void JoinWithCode()
@@ -212,7 +223,7 @@ namespace OverSmithed.UI
                 return;
             }
             LocalPlayersManager.Instance.QueueAutoJoinFromLastInput();
-            _ = RunOnlineAsync("Joining the game...", SessionService.Instance.JoinByCodeAsync(_codeField.text),
+            _ = RunOnlineAsync(SessionMessages.Joining.English, SessionService.Instance.JoinByCodeAsync(_codeField.text),
                 _joinConfirmButton);
         }
 

@@ -48,6 +48,10 @@ namespace OverSmithed.UI
         /// <summary>Looks up a UI key, preserving its authored English text if a translation is missing.</summary>
         public static string Text(string key, string english)
         {
+            if (string.IsNullOrEmpty(key))
+            {
+                return english;
+            }
             EnsureLoaded();
             return _locales[_selectedIndex].Strings.TryGetValue(key, out var value) ? value : english;
         }

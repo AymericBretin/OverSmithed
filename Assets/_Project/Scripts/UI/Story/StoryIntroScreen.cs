@@ -88,12 +88,14 @@ namespace OverSmithed.UI
         {
             _director.ShotStarted += HandleShotStarted;
             _director.Ending += HandleEnding;
+            MenuLanguage.Changed += RefreshLanguage;
         }
 
         private void OnDisable()
         {
             _director.ShotStarted -= HandleShotStarted;
             _director.Ending -= HandleEnding;
+            MenuLanguage.Changed -= RefreshLanguage;
         }
 
         private void Start()
@@ -218,17 +220,35 @@ namespace OverSmithed.UI
             _boxClock = 0f;
             // Active first: TMP does not update the text info of an inactive object (the count would be the old text's).
             _box.gameObject.SetActive(true);
-            var speaker = _shot.SpeakerName;
-            _speakerText.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
-            _speakerText.text = speaker;
-            _bodyText.text = _shot.Text;
-            _bodyText.ForceMeshUpdate(true, true);
-            _letterCount = _bodyText.textInfo.characterCount;
             _typed = 0f;
-            _bodyText.maxVisibleCharacters = 0;
+            RefreshDialogue(keepFullyRevealed: false);
             _hintClock = 0f;
             SetHintAlpha(0f);
         }
+
+        private void RefreshLanguage()
+        {
+            _hintsReady = false;
+            if (_boxShown && _shot != null)
+            {
+                RefreshDialogue(keepFullyRevealed: IsTyped);
+            }
+        }
+
+        private void RefreshDialogue(bool keepFullyRevealed)
+        {
+            var speaker = Localized(_shot.SpeakerNameKey, _shot.SpeakerName);
+            _speakerText.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
+            _speakerText.text = speaker;
+            _bodyText.text = Localized(_shot.TextKey, _shot.Text);
+            _bodyText.ForceMeshUpdate(true, true);
+            _letterCount = _bodyText.textInfo.characterCount;
+            _typed = keepFullyRevealed ? _letterCount : Mathf.Min(_typed, _letterCount);
+            _bodyText.maxVisibleCharacters = Mathf.FloorToInt(_typed);
+        }
+
+        private static string Localized(string key, string english) =>
+            string.IsNullOrEmpty(key) ? english : MenuLanguage.Text(key, english);
 
         private void SetBars(float shown)
         {
@@ -299,13 +319,19 @@ namespace OverSmithed.UI
             if (!_hintsReady || nextKeys != _shownNextKeys)
             {
                 _shownNextKeys = nextKeys;
-                _nextHint.text = _isHost ? $"<color=#{ColorUtility.ToHtmlStringRGB(_boxKeyColor)}>{nextKeys}</color>  next" : "The host turns the pages";
+                _nextHint.text = _isHost
+                    ? string.Format(MenuLanguage.Text("story.hint.next", "{0}  next"),
+                        $"<color=#{ColorUtility.ToHtmlStringRGB(_boxKeyColor)}>{nextKeys}</color>")
+                    : MenuLanguage.Text("story.hint.hostNext", "The host turns the pages");
             }
             var skipKeys = _isHost ? KeyNames(PauseAction) : null;
             if (!_hintsReady || skipKeys != _shownSkipKeys)
             {
                 _shownSkipKeys = skipKeys;
-                _skipHint.text = _isHost ? $"<color=#{ColorUtility.ToHtmlStringRGB(_barKeyColor)}>{skipKeys}</color>  skip" : "The host can skip";
+                _skipHint.text = _isHost
+                    ? string.Format(MenuLanguage.Text("story.hint.skip", "{0}  skip"),
+                        $"<color=#{ColorUtility.ToHtmlStringRGB(_barKeyColor)}>{skipKeys}</color>")
+                    : MenuLanguage.Text("story.hint.hostSkip", "The host can skip");
             }
             _hintsReady = true;
         }

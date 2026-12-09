@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using OverSmithed.Core;
@@ -73,6 +74,8 @@ namespace OverSmithed.UI
         private float _toastLeft;
         private float _copiedLeft;
         private string _controlsKey;
+        // The toast text in the menu language of this machine (built again when the language changes).
+        private Func<string> _message;
 
         private void Awake()
         {
@@ -91,7 +94,8 @@ namespace OverSmithed.UI
         {
             var networkManager = NetworkManager.Singleton;
             _isHost = networkManager != null && networkManager.IsHost;
-            _leaveLabel.text = _isHost ? "Close game" : "Leave";
+            MenuLanguage.Changed += RefreshLanguage;
+            RefreshLanguage();
             _toast.gameObject.SetActive(false);
             _startBar.gameObject.SetActive(false);
 
@@ -112,7 +116,7 @@ namespace OverSmithed.UI
             var localPlayers = LocalPlayersManager.Instance;
             if (localPlayers != null)
             {
-                localPlayers.Notification += ShowMessage;
+                localPlayers.Notification += ShowJoinNotice;
                 localPlayers.SetJoiningEnabled(true);
             }
             SessionRoster.InstanceChanged += BindRoster;
@@ -121,6 +125,7 @@ namespace OverSmithed.UI
 
         private void OnDisable()
         {
+            MenuLanguage.Changed -= RefreshLanguage;
             _copyButton.onClick.RemoveListener(CopyCode);
             _leaveButton.onClick.RemoveListener(Leave);
             if (SessionService.Instance != null)
@@ -130,7 +135,7 @@ namespace OverSmithed.UI
             var localPlayers = LocalPlayersManager.Instance;
             if (localPlayers != null)
             {
-                localPlayers.Notification -= ShowMessage;
+                localPlayers.Notification -= ShowJoinNotice;
                 localPlayers.SetJoiningEnabled(false);
             }
             SessionRoster.InstanceChanged -= BindRoster;
@@ -140,6 +145,18 @@ namespace OverSmithed.UI
             {
                 eventSystem.sendNavigationEvents = true;
             }
+        }
+
+        private void RefreshLanguage()
+        {
+            _leaveLabel.text = _isHost ? MenuLanguage.Text("lobby.close", "Close game") : MenuLanguage.Text("lobby.leave", "Leave");
+            RefreshCopyLabel();
+            if (_toastLeft > 0f) RefreshMessage();
+        }
+
+        private void RefreshCopyLabel()
+        {
+            _copyLabel.text = _copiedLeft > 0f ? MenuLanguage.Text("lobby.code.copied", "Copied!") : MenuLanguage.Text("lobby.code.copy", "Copy");
         }
 
         private void BindRoster(SessionRoster roster)
@@ -238,7 +255,7 @@ namespace OverSmithed.UI
                 _copiedLeft -= Time.unscaledDeltaTime;
                 if (_copiedLeft <= 0f)
                 {
-                    _copyLabel.text = "Copy";
+                    RefreshCopyLabel();
                 }
             }
         }
@@ -342,7 +359,7 @@ namespace OverSmithed.UI
         {
             if (!_isHost)
             {
-                _startText.text = "Waiting for the host to start...";
+                _startText.text = MenuLanguage.Text("lobby.start.wait", "Waiting for the host to start...");
                 _leaderText.gameObject.SetActive(false);
                 _startBar.gameObject.SetActive(false);
                 return;
@@ -371,7 +388,7 @@ namespace OverSmithed.UI
             if (canStart)
             {
                 var key = ControlHints.KeyName(_actions, "Player/" + StartActionName, leader.ControlScheme, leader.Device);
-                _startText.text = $"Hold <color=#B8801F>{key}</color> to start";
+                _startText.text = string.Format(MenuLanguage.Text("lobby.start.hold", "Hold <color=#B8801F>{0}</color> to start"), key);
                 // With several players on this machine, say who the leader is (by their skin: nothing above heads).
                 var skins = _roster.Skins;
                 var skin = skins != null ? skins.Get(leaderEntry.SkinIndex) : null;
@@ -379,12 +396,13 @@ namespace OverSmithed.UI
                 _leaderText.gameObject.SetActive(several && skin != null);
                 if (several && skin != null)
                 {
-                    _leaderText.text = $"{skin.DisplayName} starts the game";
+                    _leaderText.text = string.Format(MenuLanguage.Text("lobby.start.leader", "{0} starts the game"),
+                        skin.LocalizedName);
                 }
             }
             else
             {
-                _startText.text = "Join to play!";
+                _startText.text = MenuLanguage.Text("lobby.start.join", "Join to play!");
                 _leaderText.gameObject.SetActive(false);
             }
             _startBar.gameObject.SetActive(canStart);
@@ -400,7 +418,7 @@ namespace OverSmithed.UI
                 {
                     _leaving = false;
                     _holdProgress = 0f;
-                    ShowMessage("Could not start the game.");
+                    ShowMessage(() => MenuLanguage.Text("lobby.start.failed", "Could not start the game."));
                 }
             }
         }
@@ -513,18 +531,23 @@ namespace OverSmithed.UI
             // A small table: one line per device, columns Join / Skin / Leave (TMP <pos> tags place the columns).
             const string join = "<pos=27%>", skinColumn = "<pos=45%>", leaveColumn = "<pos=77%>";
             var text = new StringBuilder();
-            text.Append($"<color=#8B5A2B>{join}Join{skinColumn}Skin{leaveColumn}Leave</color>");
+            text.Append("<color=#8B5A2B>").Append(join).Append(MenuLanguage.Text("lobby.controls.join", "Join"))
+                .Append(skinColumn).Append(MenuLanguage.Text("lobby.controls.skin", "Skin"))
+                .Append(leaveColumn).Append(MenuLanguage.Text("lobby.leave", "Leave")).Append("</color>");
             foreach (var scheme in schemes)
             {
                 devices.TryGetValue(scheme, out var device);
                 var joinKey = ControlHints.KeyName(_actions, "Join/Join", scheme, device);
                 var leaveKey = ControlHints.KeyName(_actions, "Player/Leave", scheme, device);
                 var skinKeys = scheme == ControlHints.Gamepad
-                    ? "Stick"
+                    ? MenuLanguage.Text("lobby.controls.stick", "Stick")
                     : ControlHints.KeyName(_actions, "Player/Move", scheme, device, "left") + " / " +
                       ControlHints.KeyName(_actions, "Player/Move", scheme, device, "right");
                 text.Append('\n');
-                text.Append($"<color=#8B5A2B>{ControlHints.SchemeLabel(_actions, scheme)}</color>");
+                var deviceLabel = scheme == ControlHints.Gamepad ? MenuLanguage.Text("lobby.controls.pad", "Gamepad")
+                    : scheme == ControlHints.KeyboardRight ? MenuLanguage.Text("lobby.controls.arrows", "Arrows")
+                    : ControlHints.SchemeLabel(_actions, scheme);
+                text.Append($"<color=#8B5A2B>{deviceLabel}</color>");
                 text.Append($"{join}{joinKey}{skinColumn}{skinKeys}{leaveColumn}{leaveKey}");
             }
             var value = text.ToString();
@@ -551,16 +574,28 @@ namespace OverSmithed.UI
 
         private void AnnounceDeparture(RosterEntry entry)
         {
-            ShowMessage($"Player {entry.PlayerNumber} left.");
+            var number = entry.PlayerNumber;
+            ShowMessage(() => string.Format(MenuLanguage.Text("lobby.notice.left", "Player {0} left."), number));
         }
 
-        private void ShowMessage(string message)
+        // The host sends refusal reasons in English: each machine shows them in its own menu language.
+        private void ShowJoinNotice(string reason)
         {
-            if (string.IsNullOrEmpty(message))
+            if (!string.IsNullOrEmpty(reason))
             {
-                return;
+                ShowMessage(() => SessionMessages.Localize(reason));
             }
-            _toastText.text = message;
+        }
+
+        private void RefreshMessage()
+        {
+            _toastText.text = _message != null ? _message() : string.Empty;
+        }
+
+        private void ShowMessage(Func<string> message)
+        {
+            _message = message;
+            RefreshMessage();
             _toast.gameObject.SetActive(true);
             _toast.alpha = 1f;
             _toastLeft = _toastTime;
@@ -583,8 +618,8 @@ namespace OverSmithed.UI
         private void CopyCode()
         {
             GUIUtility.systemCopyBuffer = SessionService.Instance.SessionCode;
-            _copyLabel.text = "Copied!";
             _copiedLeft = 1.5f;
+            RefreshCopyLabel();
         }
 
         private void Leave()

@@ -129,7 +129,9 @@ namespace OverSmithed.UI
             _result = shift.Result;
 
             var level = shift.Level;
-            _title.text = level != null ? level.DisplayName : "Shift over";
+            _title.text = level != null
+                ? level.LocalizedName
+                : MenuLanguage.Text("results.shiftOver", "Shift over");
             _stars.Value = 0;
             _coinsText.text = "0";
             foreach (var star in _starPops)
