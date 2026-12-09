@@ -8,7 +8,7 @@ namespace OverSmithed.UI
 {
     /// <summary>
     /// The settings panel (prefab UI/Prefabs/Screens/SettingsPanel): music and effects volume, display mode and
-    /// resolution, a button to the controls panel (<see cref="ControlsScreen"/>), reset to default. Every change is applied and saved right away through <see cref="GameSettings"/>.
+    /// resolution, language, a button to the controls panel (<see cref="ControlsScreen"/>), reset to default. Every change is applied and saved right away through <see cref="GameSettings"/>.
     /// The screen that opens it (main menu, later the pause menu) selects <see cref="FirstSelectable"/> and listens to
     /// <see cref="BackButton"/>.
     /// </summary>
@@ -23,6 +23,8 @@ namespace OverSmithed.UI
         [SerializeField] private TMP_Text _effectsValue;
         [SerializeField] private TMP_Dropdown _displayDropdown;
         [SerializeField] private TMP_Dropdown _resolutionDropdown;
+        [SerializeField] private TMP_Dropdown _languageDropdown;
+        [SerializeField] private TMP_Text _languageLabel;
         [Tooltip("Opens the controls panel (the screen that opened this panel listens to it).")]
         [SerializeField] private Button _controlsButton;
         [SerializeField] private Button _resetButton;
@@ -40,7 +42,8 @@ namespace OverSmithed.UI
         public Button ControlsButton => _controlsButton;
 
         /// <summary>True while a dropdown list is open (then Cancel closes the list, not the panel).</summary>
-        public bool IsDropdownOpen => _displayDropdown.IsExpanded || _resolutionDropdown.IsExpanded;
+        public bool IsDropdownOpen => _displayDropdown.IsExpanded || _resolutionDropdown.IsExpanded ||
+                                      (_languageDropdown != null && _languageDropdown.IsExpanded);
 
         private void Awake()
         {
@@ -50,8 +53,9 @@ namespace OverSmithed.UI
                 slider.maxValue = SliderSteps;
                 slider.wholeNumbers = true;
             }
-            _displayDropdown.ClearOptions();
-            _displayDropdown.AddOptions(new List<string> { "Fullscreen", "Windowed" });
+            _languageDropdown.ClearOptions();
+            _languageDropdown.AddOptions(MenuLanguage.GetDisplayNames());
+            _languageDropdown.onValueChanged.AddListener(MenuLanguage.Select);
 
             _musicSlider.onValueChanged.AddListener(value =>
             {
@@ -80,7 +84,27 @@ namespace OverSmithed.UI
 
         private void OnEnable()
         {
+            MenuLanguage.Changed += RefreshLanguage;
+            RefreshLanguage();
             Refresh();
+        }
+
+        private void OnDisable()
+        {
+            MenuLanguage.Changed -= RefreshLanguage;
+        }
+
+        private void RefreshLanguage()
+        {
+            _languageLabel.text = MenuLanguage.Text("settings.language", "Language");
+            _languageDropdown.SetValueWithoutNotify(MenuLanguage.SelectedIndex);
+            _displayDropdown.ClearOptions();
+            _displayDropdown.AddOptions(new List<string>
+            {
+                MenuLanguage.Text("settings.fullscreen", "Fullscreen"),
+                MenuLanguage.Text("settings.windowed", "Windowed")
+            });
+            _displayDropdown.SetValueWithoutNotify(GameSettings.Fullscreen ? 0 : 1);
         }
 
         /// <summary>Shows the saved settings (without changing them).</summary>
