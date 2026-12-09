@@ -89,6 +89,9 @@ namespace OverSmithed.WorldMap
         public LevelDefinition Definition => _level;
         public int LevelNumber => _level != null ? _level.Number : 0;
         public string DisplayName => _level != null ? _level.DisplayName : name;
+
+        /// <summary>The level name in the menu language of this machine.</summary>
+        public string LocalizedName => _level != null ? _level.LocalizedName : name;
         public string SceneName => _level != null ? _level.SceneName : null;
         public bool HasLevel => _level != null && _level.IsBuilt;
         public float Radius => _radius;

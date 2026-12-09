@@ -10010,13 +10010,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1336589291}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!224 &1336589289 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
   m_PrefabInstance: {fileID: 1336589288}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1336589290 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+  m_PrefabInstance: {fileID: 1336589288}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1336589291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1336589290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: lobby.code.title
 --- !u!1001 &1359478777
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11343,13 +11364,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1506607953}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!224 &1506607951 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
   m_PrefabInstance: {fileID: 1506607950}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1506607952 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+  m_PrefabInstance: {fileID: 1506607950}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1506607953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1506607952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: lobby.controls.title
 --- !u!1 &1533334798
 GameObject:
   m_ObjectHideFlags: 0

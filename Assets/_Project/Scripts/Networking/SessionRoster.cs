@@ -137,16 +137,16 @@ namespace OverSmithed.Networking
             string refusal = null;
             if (_isLocked.Value)
             {
-                refusal = "The game has already started.";
+                refusal = SessionMessages.AlreadyStarted.English;
             }
             else if (_entries.Count >= NetworkConstants.MaxPlayers)
             {
-                refusal = $"The game is full ({NetworkConstants.MaxPlayers} players).";
+                refusal = SessionMessages.FullPlayers.English;
             }
             else if (IsOnlineSession() && HasEntryFrom(clientId))
             {
                 // Online: one player per computer (several players on one computer is the local mode).
-                refusal = LocalPlayersManager.OnlineOnePlayerMessage;
+                refusal = SessionMessages.OnePlayerPerComputer.English;
             }
 
             if (refusal != null)

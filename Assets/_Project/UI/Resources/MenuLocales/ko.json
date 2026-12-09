@@ -227,10 +227,6 @@
       "text": "온라인에서는 컴퓨터 한 대당 한 명만 참가할 수 있어요."
     },
     {
-      "key": "lobby.notice.started",
-      "text": "이미 시작한 게임이에요."
-    },
-    {
       "key": "lobby.notice.full",
       "text": "이 방은 만원이에요. (정원: {0}명)"
     },
@@ -545,10 +541,6 @@
     {
       "key": "lobby.skin.rogue",
       "text": "도적"
-    },
-    {
-      "key": "menu.codePlaceholder",
-      "text": "코드 입력…"
     }
   ]
 }

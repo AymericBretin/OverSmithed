@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Levels.LevelDefinition
   _number: 4
   _displayName: Castle Forge
+  _nameKey: map.level.castle
   _sceneName: Castle
   _preview: {fileID: 21300000, guid: 5d17188d449f940a18ff726b85ada973, type: 3}
   _shiftDuration: 210

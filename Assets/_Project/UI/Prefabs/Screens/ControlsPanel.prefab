@@ -1573,8 +1573,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6099821652208591779, guid: 0c1e619b030de4609addf055cbc8a395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 458072116007146443}
   m_SourcePrefab: {fileID: 100100000, guid: 0c1e619b030de4609addf055cbc8a395, type: 3}
+--- !u!1 &5952431767396750797 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6099821652208591779, guid: 0c1e619b030de4609addf055cbc8a395, type: 3}
+  m_PrefabInstance: {fileID: 449694065643894382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &458072116007146443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5952431767396750797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.back
 --- !u!224 &6066884227420306461 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5912176626711431795, guid: 0c1e619b030de4609addf055cbc8a395, type: 3}
@@ -1857,6 +1878,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7034490905337468402}
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3520023407804064592}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!224 &1069687263540101435 stripped
 RectTransform:
@@ -1890,6 +1914,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &3520023407804064592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4977662242438045853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.dash
 --- !u!1001 &1988803456644202833
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1993,6 +2030,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8502546744190090240}
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5356650503761879804}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!224 &1013806277135446036 stripped
 RectTransform:
@@ -2026,6 +2066,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &5356650503761879804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5034387739656425906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.up
 --- !u!1001 &2476176161164089261
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2817,6 +2870,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4505756580672417686}
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2668772390318613011}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!224 &4305585669417279660 stripped
 RectTransform:
@@ -2850,6 +2906,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &2668772390318613011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8074106217012953354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.leave
 --- !u!1001 &3420433856785601840
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3156,13 +3225,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6873204390290719367}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!224 &3131506660146498316 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
   m_PrefabInstance: {fileID: 4538852116217576009}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6969645048018823850 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+  m_PrefabInstance: {fileID: 4538852116217576009}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6873204390290719367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6969645048018823850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.actions
 --- !u!1001 &4864520384557438689
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3584,6 +3674,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7727114063574883725}
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1961772366038779152}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!1 &1814125809187772436 stripped
 GameObject:
@@ -3612,6 +3705,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &1961772366038779152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814125809187772436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.down
 --- !u!224 &5972175827980581298 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
@@ -3915,8 +4021,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5889164935288090056}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+--- !u!1 &1487656407121308755 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+  m_PrefabInstance: {fileID: 5395643667180027056}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5889164935288090056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487656407121308755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.move
 --- !u!224 &6875105570152058357 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
@@ -4351,6 +4478,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 266735620950247729}
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2993483720715811097}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!1 &476927755664207891 stripped
 GameObject:
@@ -4379,6 +4509,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &2993483720715811097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 476927755664207891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.use
 --- !u!224 &5571547358146466229 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
@@ -4633,6 +4776,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4996977840869663779}
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5830060386860278507}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!1 &4054416803845016371 stripped
 GameObject:
@@ -4661,6 +4807,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &5830060386860278507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4054416803845016371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.left
 --- !u!224 &8324993056679602837 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
@@ -4769,6 +4928,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5228050496161490958}
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2165223741487116907}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!1 &3850583317341747086 stripped
 GameObject:
@@ -4797,6 +4959,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &2165223741487116907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3850583317341747086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.interact
 --- !u!224 &9132309014431307304 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
@@ -4905,6 +5080,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2083165806633089470}
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 793517656903878843}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!1 &3648168822216499221 stripped
 GameObject:
@@ -4933,6 +5111,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &793517656903878843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3648168822216499221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.throw
 --- !u!224 &8749537220897735091 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
@@ -5204,7 +5395,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6099821652208591779, guid: 0c1e619b030de4609addf055cbc8a395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1945230560296098511}
   m_SourcePrefab: {fileID: 100100000, guid: 0c1e619b030de4609addf055cbc8a395, type: 3}
 --- !u!114 &558202758917044889 stripped
 MonoBehaviour:
@@ -5222,6 +5416,24 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5912176626711431795, guid: 0c1e619b030de4609addf055cbc8a395, type: 3}
   m_PrefabInstance: {fileID: 8298722998127404428}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2849678916629464623 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6099821652208591779, guid: 0c1e619b030de4609addf055cbc8a395, type: 3}
+  m_PrefabInstance: {fileID: 8298722998127404428}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1945230560296098511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2849678916629464623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.reset
 --- !u!1001 &8749773816564605259
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5325,6 +5537,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6237496251058796230}
+    - targetCorrespondingSourceObject: {fileID: 6792583606735032547, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4494864320136934993}
   m_SourcePrefab: {fileID: 100100000, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
 --- !u!1 &2821903330212426152 stripped
 GameObject:
@@ -5353,6 +5568,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &4494864320136934993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2821903330212426152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.right
 --- !u!224 &7846701743163838478 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1551601418167710021, guid: 694e5e4f71d2946eba0d2f160c9e939f, type: 3}
@@ -5620,10 +5848,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3185184186779193531, guid: 9440917f26b4b4b67a066e9e537df05c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6290761067327293454}
   m_SourcePrefab: {fileID: 100100000, guid: 9440917f26b4b4b67a066e9e537df05c, type: 3}
 --- !u!224 &5221671817206296559 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4033433474904279647, guid: 9440917f26b4b4b67a066e9e537df05c, type: 3}
   m_PrefabInstance: {fileID: 9191486999568655792}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6033333243187787019 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3185184186779193531, guid: 9440917f26b4b4b67a066e9e537df05c, type: 3}
+  m_PrefabInstance: {fileID: 9191486999568655792}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6290761067327293454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6033333243187787019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0147132592a4a82a6cfc0a10b1ed2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.UI.LocalizedLabel
+  _key: controls.title

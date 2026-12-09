@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Skin_Ranger
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Players.SkinDefinition
   _displayName: Ranger
+  _nameKey: lobby.skin.ranger
   _prefab: {fileID: 4029824662819101611, guid: c10667896e527458397dfa15a86fbac3, type: 3}

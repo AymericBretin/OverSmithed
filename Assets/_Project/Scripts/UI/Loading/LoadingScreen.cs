@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using OverSmithed.Core;
 using TMPro;
 using Unity.Collections;
@@ -29,6 +28,16 @@ namespace OverSmithed.UI
         {
             public string Scene;
             public string Title;
+            [Tooltip("Key of the title in the locale files (UI/Resources/MenuLocales). Empty: never translated.")]
+            public string Key;
+        }
+
+        [Serializable]
+        private struct Tip
+        {
+            [Tooltip("Key of the tip in the locale files (UI/Resources/MenuLocales). Empty: never translated.")]
+            public string Key;
+            [TextArea] public string Text;
         }
 
         private enum Phase
@@ -42,21 +51,20 @@ namespace OverSmithed.UI
         private const string CoverMessage = "OverSmithed.LoadingScreen.Cover";
 
         [Header("Texts")]
-        [SerializeField, TextArea] private string[] _tips;
+        [SerializeField] private Tip[] _tips;
         [SerializeField] private TMP_Text _tipText;
-        private readonly MenuLabelBindings _tipLabel = new();
         [SerializeField] private TMP_Text _destinationText;
         [SerializeField] private TMP_Text _loadingText;
         [Tooltip("Name shown for each scene. A scene not in the list shows no name.")]
         [SerializeField] private SceneTitle[] _sceneTitles =
         {
-            new() { Scene = SceneNames.Lobby, Title = "Lobby" },
-            new() { Scene = SceneNames.WorldMap, Title = "World Map" },
-            new() { Scene = SceneNames.Game, Title = "The Village" },
-            new() { Scene = "StoryIntro", Title = "The Old Forge" },
-            new() { Scene = "Forest", Title = "The Forest" },
-            new() { Scene = "Islands", Title = "The Floating Islands" },
-            new() { Scene = "Castle", Title = "The Castle Forge" },
+            new() { Scene = SceneNames.Lobby, Title = "Lobby", Key = "loading.title.lobby" },
+            new() { Scene = SceneNames.WorldMap, Title = "World Map", Key = "loading.title.map" },
+            new() { Scene = SceneNames.Game, Title = "The Village", Key = "loading.title.village" },
+            new() { Scene = "StoryIntro", Title = "The Old Forge", Key = "loading.title.story" },
+            new() { Scene = "Forest", Title = "The Forest", Key = "loading.title.forest" },
+            new() { Scene = "Islands", Title = "The Floating Islands", Key = "loading.title.islands" },
+            new() { Scene = "Castle", Title = "The Castle Forge", Key = "loading.title.castle" },
         };
         [SerializeField] private string _joiningTitle = "Joining the game";
 
@@ -163,7 +171,6 @@ namespace OverSmithed.UI
         private void Awake()
         {
             Instance = this;
-            _tipLabel.Capture(gameObject, new Dictionary<string, string> { { "Tip", "loading.tip.label" } });
             _group = GetComponent<CanvasGroup>();
             _group.interactable = false;
             if (_logo != null)
@@ -542,17 +549,7 @@ namespace OverSmithed.UI
                 {
                     if (entry.Scene == sceneName)
                     {
-                        title = sceneName switch
-                        {
-                            "Lobby" => MenuLanguage.Text("loading.title.lobby", entry.Title),
-                            "WorldMap" => MenuLanguage.Text("loading.title.map", entry.Title),
-                            "Game" => MenuLanguage.Text("loading.title.village", entry.Title),
-                            "StoryIntro" => MenuLanguage.Text("loading.title.story", entry.Title),
-                            "Forest" => MenuLanguage.Text("loading.title.forest", entry.Title),
-                            "Islands" => MenuLanguage.Text("loading.title.islands", entry.Title),
-                            "Castle" => MenuLanguage.Text("loading.title.castle", entry.Title),
-                            _ => entry.Title,
-                        };
+                        title = MenuLanguage.Text(entry.Key, entry.Title);
                         break;
                     }
                 }
@@ -573,17 +570,7 @@ namespace OverSmithed.UI
                 index = (index + 1) % _tips.Length;
             }
             _lastTip = index;
-            _tipLabel.Refresh();
-            var english = _tips[index];
-            _tipText.text = english switch
-            {
-                "Throw items to your teammates to save time!" => MenuLanguage.Text("loading.tip.throw", english),
-                "Keep an eye on the timer: the shift does not wait for anyone." => MenuLanguage.Text("loading.tip.timer", english),
-                "Fell off the map? You will be back in a few seconds." => MenuLanguage.Text("loading.tip.fall", english),
-                "Talk to your team: who forges, who delivers?" => MenuLanguage.Text("loading.tip.roles", english),
-                "Empty hands can catch a thrown item." => MenuLanguage.Text("loading.tip.catch", english),
-                _ => english,
-            };
+            _tipText.text = MenuLanguage.Text(_tips[index].Key, _tips[index].Text);
         }
 
         // "Loading" + 0..3 dots; the hidden dots keep their room so the word never moves.

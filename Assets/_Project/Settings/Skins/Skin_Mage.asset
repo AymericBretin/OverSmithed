@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Skin_Mage
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Players.SkinDefinition
   _displayName: Mage
+  _nameKey: lobby.skin.mage
   _prefab: {fileID: 1308843074682173595, guid: b20594171872449bcbe5f4c933e76ed1, type: 3}

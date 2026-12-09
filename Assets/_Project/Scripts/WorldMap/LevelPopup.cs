@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using OverSmithed.Levels;
 using OverSmithed.UI;
 using TMPro;
@@ -50,7 +49,6 @@ namespace OverSmithed.WorldMap
 
         private RectTransform _area;
         private Camera _camera;
-        private readonly MenuLabelBindings _bestLabel = new();
         private LevelNode _node;
         private float _shown;   // 0 hidden .. 1 shown
         private bool _wanted;
@@ -61,10 +59,6 @@ namespace OverSmithed.WorldMap
         private void Awake()
         {
             _area = (RectTransform)transform;
-            if (_bestRow != null)
-            {
-                _bestLabel.Capture(gameObject, new Dictionary<string, string> { { "Best", "map.best" } });
-            }
             if (_card != null)
             {
                 _card.localScale = Vector3.zero;
@@ -114,8 +108,7 @@ namespace OverSmithed.WorldMap
             var level = _node.Definition;
             if (_title != null)
             {
-                var name = MenuLanguage.LevelName(_node.DisplayName);
-                _title.text = $"{_node.LevelNumber}. {name}";
+                _title.text = $"{_node.LevelNumber}. {_node.LocalizedName}";
             }
             var picture = level != null ? level.Preview : null;
             if (_preview != null)
@@ -134,7 +127,6 @@ namespace OverSmithed.WorldMap
             if (_bestRow != null)
             {
                 _bestRow.SetActive(_node.HasLevel);
-                _bestLabel.Refresh();
             }
             var records = LevelRecords.Current;
             var played = false;

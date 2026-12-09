@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Skin_Rogue
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Players.SkinDefinition
   _displayName: Rogue
+  _nameKey: lobby.skin.rogue
   _prefab: {fileID: 2736201770987303927, guid: c5d26ce21ce60405f949a6c94a23545c, type: 3}

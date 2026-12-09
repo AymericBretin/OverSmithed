@@ -51,21 +51,6 @@ namespace OverSmithed.UI
         [SerializeField] private Button _confirmQuitButton;
         [SerializeField] private Button _confirmCancelButton;
 
-        private static readonly Dictionary<string, string> LabelKeys = new()
-        {
-            { "Paused", "pause.title" },
-            { "Resume", "pause.resume" },
-            { "Settings", "settings.title" },
-            { "Controls", "controls.title" },
-            { "Back to map", "pause.map" },
-            { "Quit to menu", "pause.quitMenu" },
-            { "Quit to menu?", "pause.quitTitle" },
-            { "Quit", "pause.quit" },
-            { "Cancel", "pause.cancel" },
-            { "Online: the game keeps running.", "pause.onlineNote" }
-        };
-
-        private readonly MenuLabelBindings _labels = new();
         private string _confirmKey;
         private string _confirmEnglish;
 
@@ -80,9 +65,6 @@ namespace OverSmithed.UI
 
         private void Awake()
         {
-            _labels.Capture(_listPanel, LabelKeys);
-            _labels.Capture(_confirmPanel, LabelKeys, _confirmText);
-            _labels.Capture(_onlineNote, LabelKeys);
             _resumeButton.onClick.AddListener(Close);
             _settingsButton.onClick.AddListener(() =>
                 OpenPanel(_settingsScreen.gameObject, _settingsScreen.FirstSelectable.gameObject));
@@ -109,7 +91,6 @@ namespace OverSmithed.UI
 
         private void RefreshLocale()
         {
-            _labels.Refresh();
             if (_confirmKey != null)
             {
                 _confirmText.text = MenuLanguage.Text(_confirmKey, _confirmEnglish);

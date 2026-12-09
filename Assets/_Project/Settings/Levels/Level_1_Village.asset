@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Levels.LevelDefinition
   _number: 1
   _displayName: Village
+  _nameKey: map.level.village
   _sceneName: Game
   _preview: {fileID: 21300000, guid: 611f325816a944cd6b3aba0f641527b6, type: 3}
   _shiftDuration: 180

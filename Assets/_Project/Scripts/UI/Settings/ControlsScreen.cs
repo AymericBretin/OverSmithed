@@ -54,21 +54,6 @@ namespace OverSmithed.UI
         [Tooltip("Seconds to press the new key before the line gives up.")]
         [SerializeField] private float _listenTime = 5f;
 
-        private static readonly Dictionary<string, string> LabelKeys = new()
-        {
-            { "Controls", "controls.title" },
-            { "Move", "controls.move" },
-            { "Actions", "controls.actions" },
-            { "Up", "controls.up" }, { "Down", "controls.down" },
-            { "Left", "controls.left" }, { "Right", "controls.right" },
-            { "Interact", "controls.interact" }, { "Use", "controls.use" },
-            { "Throw", "controls.throw" }, { "Dash", "controls.dash" },
-            { "Leave (lobby)", "controls.leave" },
-            { "Reset to default", "controls.reset" },
-            { "Back", "controls.back" }
-        };
-
-        private readonly MenuLabelBindings _labels = new();
         private TMPro.TMP_Text _gamepadMoveLabel;
         private string _gamepadMoveEnglish;
         private InputActionAsset _edit;
@@ -95,7 +80,6 @@ namespace OverSmithed.UI
 
         private void Awake()
         {
-            _labels.Capture(gameObject, LabelKeys);
             _gamepadMoveLabel = _gamepadMoveText != null
                 ? _gamepadMoveText.GetComponentInChildren<TMPro.TMP_Text>(true) : null;
             _gamepadMoveEnglish = _gamepadMoveLabel != null ? _gamepadMoveLabel.text : null;
@@ -224,7 +208,6 @@ namespace OverSmithed.UI
 
         private void RefreshLocale()
         {
-            _labels.Refresh();
             if (_gamepadMoveLabel != null)
             {
                 _gamepadMoveLabel.text = MenuLanguage.Text("controls.gamepadMove", _gamepadMoveEnglish);

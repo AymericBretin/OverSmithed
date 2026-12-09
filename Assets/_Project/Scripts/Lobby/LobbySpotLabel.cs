@@ -96,7 +96,7 @@ namespace OverSmithed.Lobby
             }
             var skins = SessionRoster.Instance.Skins;
             var skin = skins != null ? skins.Get(entry.SkinIndex) : null;
-            _skinName.text = skin != null ? MenuLanguage.SkinName(skin.DisplayName) : "?";
+            _skinName.text = skin != null ? skin.LocalizedName : "?";
 
             var networkManager = NetworkManager.Singleton;
             var isLocal = networkManager != null && entry.ClientId == networkManager.LocalClientId;

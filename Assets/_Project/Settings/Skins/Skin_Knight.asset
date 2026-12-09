@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Skin_Knight
   m_EditorClassIdentifier: OverSmithed.Runtime::OverSmithed.Players.SkinDefinition
   _displayName: Knight
+  _nameKey: lobby.skin.knight
   _prefab: {fileID: 4181918653933788078, guid: b6b3f7b8d492d40eaa47939f4d1b6079, type: 3}

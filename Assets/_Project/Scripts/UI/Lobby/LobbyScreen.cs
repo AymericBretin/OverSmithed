@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using OverSmithed.Core;
@@ -73,20 +74,14 @@ namespace OverSmithed.UI
         private float _toastLeft;
         private float _copiedLeft;
         private string _controlsKey;
-        private TMP_Text _codeHeading;
-        private TMP_Text _controlsHeading;
-        private string _messageKey;
-        private string _messageEnglish;
-        private object _messageArgument;
+        // The toast text in the menu language of this machine (built again when the language changes).
+        private Func<string> _message;
 
         private void Awake()
         {
             // Own copy with the keys chosen in the controls screen, so the hints show the real keys.
             _actions = Instantiate(_actions);
             ControlBindings.Register(_actions);
-            // The shared UI prefab labels are authored in English; cache only the two card headings.
-            _codeHeading = _codeCard.transform.Find("Label")?.GetComponent<TMP_Text>();
-            _controlsHeading = _controlsText.transform.parent.Find("Title")?.GetComponent<TMP_Text>();
         }
 
         private void OnDestroy()
@@ -154,8 +149,6 @@ namespace OverSmithed.UI
 
         private void RefreshLanguage()
         {
-            if (_codeHeading != null) _codeHeading.text = MenuLanguage.Text("lobby.code.title", "Game code");
-            if (_controlsHeading != null) _controlsHeading.text = MenuLanguage.Text("lobby.controls.title", "Controls");
             _leaveLabel.text = _isHost ? MenuLanguage.Text("lobby.close", "Close game") : MenuLanguage.Text("lobby.leave", "Leave");
             RefreshCopyLabel();
             if (_toastLeft > 0f) RefreshMessage();
@@ -404,7 +397,7 @@ namespace OverSmithed.UI
                 if (several && skin != null)
                 {
                     _leaderText.text = string.Format(MenuLanguage.Text("lobby.start.leader", "{0} starts the game"),
-                        MenuLanguage.SkinName(skin.DisplayName));
+                        skin.LocalizedName);
                 }
             }
             else
@@ -425,7 +418,7 @@ namespace OverSmithed.UI
                 {
                     _leaving = false;
                     _holdProgress = 0f;
-                    ShowMessage("lobby.start.failed", "Could not start the game.");
+                    ShowMessage(() => MenuLanguage.Text("lobby.start.failed", "Could not start the game."));
                 }
             }
         }
@@ -581,33 +574,27 @@ namespace OverSmithed.UI
 
         private void AnnounceDeparture(RosterEntry entry)
         {
-            ShowMessage("lobby.notice.left", "Player {0} left.", entry.PlayerNumber);
+            var number = entry.PlayerNumber;
+            ShowMessage(() => string.Format(MenuLanguage.Text("lobby.notice.left", "Player {0} left."), number));
         }
 
-        // The host sends refusal reasons in English. Only localize the displayed reasons we know.
+        // The host sends refusal reasons in English: each machine shows them in its own menu language.
         private void ShowJoinNotice(string reason)
         {
-            if (reason == LocalPlayersManager.OnlineOnePlayerMessage)
-                ShowMessage("lobby.notice.onePerDevice", LocalPlayersManager.OnlineOnePlayerMessage);
-            else if (reason == "The game has already started.")
-                ShowMessage("lobby.notice.started", "The game has already started.");
-            else if (reason == $"The game is full ({NetworkConstants.MaxPlayers} players).")
-                ShowMessage("lobby.notice.full", "The game is full ({0} players).", NetworkConstants.MaxPlayers);
-            else if (!string.IsNullOrEmpty(reason))
-                ShowMessage(null, reason);
+            if (!string.IsNullOrEmpty(reason))
+            {
+                ShowMessage(() => SessionMessages.Localize(reason));
+            }
         }
 
         private void RefreshMessage()
         {
-            var message = _messageKey == null ? _messageEnglish : MenuLanguage.Text(_messageKey, _messageEnglish);
-            _toastText.text = _messageArgument == null ? message : string.Format(message, _messageArgument);
+            _toastText.text = _message != null ? _message() : string.Empty;
         }
 
-        private void ShowMessage(string key, string english, object argument = null)
+        private void ShowMessage(Func<string> message)
         {
-            _messageKey = key;
-            _messageEnglish = english;
-            _messageArgument = argument;
+            _message = message;
             RefreshMessage();
             _toast.gameObject.SetActive(true);
             _toast.alpha = 1f;
