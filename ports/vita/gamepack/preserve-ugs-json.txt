@@ -1,0 +1,61 @@
+# Json.NET uses a temporary List<T> when populating the project configuration array.
+[Unity.Services.Core.Configuration] Radical.UgsJsonRoots::ProjectConfigurationValues
+
+# Constructors and named properties read or assigned from original SDK attributes.
+[Newtonsoft.Json] Newtonsoft.Json.JsonRequiredAttribute::.ctor
+[Newtonsoft.Json] Newtonsoft.Json.JsonIgnoreAttribute::.ctor
+[Newtonsoft.Json] Newtonsoft.Json.JsonPropertyAttribute
+[Newtonsoft.Json] Newtonsoft.Json.JsonConverterAttribute
+System.Runtime.Serialization.DataContractAttribute::.ctor
+System.Runtime.Serialization.DataContractAttribute::get_Name
+System.Runtime.Serialization.DataContractAttribute::set_Name
+System.Runtime.Serialization.DataMemberAttribute::.ctor
+System.Runtime.Serialization.DataMemberAttribute::get_Name
+System.Runtime.Serialization.DataMemberAttribute::set_Name
+System.Runtime.Serialization.DataMemberAttribute::get_EmitDefaultValue
+System.Runtime.Serialization.DataMemberAttribute::set_EmitDefaultValue
+System.Runtime.Serialization.DataMemberAttribute::get_IsRequired
+System.Runtime.Serialization.DataMemberAttribute::set_IsRequired
+System.Runtime.Serialization.EnumMemberAttribute::.ctor
+System.Runtime.Serialization.EnumMemberAttribute::get_Value
+System.Runtime.Serialization.EnumMemberAttribute::set_Value
+
+# Anonymous sign-in, persisted session refresh, and their JSON responses.
+[Unity.Services.Authentication] Unity.Services.Authentication.SignInAnonymouslyRequest
+[Unity.Services.Authentication] Unity.Services.Authentication.SessionTokenRequest
+[Unity.Services.Authentication] Unity.Services.Authentication.SignInResponse
+[Unity.Services.Authentication] Unity.Services.Authentication.AuthenticationErrorResponse
+[Unity.Services.Authentication] Unity.Services.Authentication.BaseJwt
+[Unity.Services.Authentication] Unity.Services.Authentication.AccessToken
+[Unity.Services.Authentication] Unity.Services.Authentication.User
+[Unity.Services.Authentication] Unity.Services.Authentication.ExternalIdentity
+
+# Matchmaking session join-by-code model graph and lobby event subscription token.
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.JoinByCodeRequest
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.Lobby
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.Player
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.PlayerProfile
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.DataObject
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.PlayerDataObject
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.TokenRequest
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.TokenData
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.ErrorStatus
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Models.Detail
+[Unity.Services.Multiplayer] Unity.Services.Multiplayer.NetworkMetadata
+
+# Relay allocation join model graph and converters created by attribute.
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.JoinRequest
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.JoinResponseBody
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.JoinData
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.JoinAllocation
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.JoinAllocationAllOf
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.RelayServer
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.RelayServerEndpoint
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.ErrorResponseBody
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.ResponseLinks
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.ResponseMeta
+[Unity.Services.Multiplayer] Unity.Services.Relay.Models.KeyValuePair
+[Newtonsoft.Json] Newtonsoft.Json.Converters.StringEnumConverter::.ctor
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Http.JsonObjectConverter::.ctor
+[Unity.Services.Multiplayer] Unity.Services.Lobbies.Http.JsonObjectCollectionConverter::.ctor
+[Unity.Services.Multiplayer] Unity.Services.Relay.Http.JsonObjectConverter::.ctor

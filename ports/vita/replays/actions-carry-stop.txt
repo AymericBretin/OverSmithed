@@ -1,0 +1,32 @@
+frame -1 connect joystick1 "PS Vita"
+frame 80 button joystick1 0 down
+frame 84 button joystick1 0 up
+frame 145 button joystick1 0 down
+frame 149 button joystick1 0 up
+frame 235 button joystick1 3 down
+frame 355 button joystick1 3 up
+frame 460 button joystick1 7 down
+frame 464 button joystick1 7 up
+frame 555 button joystick1 0 down
+frame 560 button joystick1 0 up
+frame 625 button joystick1 0 down
+frame 630 button joystick1 0 up
+frame 672 button joystick1 0 down
+frame 677 button joystick1 0 up
+
+# Game. RADICAL_FIXED_DT=12 gives a deterministic 83.33 ms per frame.
+# Pick up one ore from the crate and let the original pickup arc finish.
+frame 700 axis joystick1 0 1
+frame 706 axis joystick1 0 0
+frame 710 axis joystick1 1 -1
+frame 718 axis joystick1 1 0
+frame 721 button joystick1 0 down
+frame 724 button joystick1 0 up
+
+# Walk, stop, strafe, stop, and walk toward the furnace without feeding it.
+frame 730 axis joystick1 1 1
+frame 733 axis joystick1 1 0
+frame 737 axis joystick1 0 -1
+frame 745 axis joystick1 0 0
+frame 748 axis joystick1 1 -1
+frame 765 axis joystick1 1 0

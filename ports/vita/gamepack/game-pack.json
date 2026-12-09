@@ -1,0 +1,331 @@
+{
+  "format": 1,
+  "name": "oversmithed-vita",
+  "game": {
+    "scripting": "mono",
+    "binary": "OverSmithed.exe",
+    "managed_dir": "OverSmithed_Data/Managed",
+    "builds": [
+      {
+        "name": "Unity 6000.6.6f1 local build",
+        "files": {
+          "OverSmithed_Data/Managed/Mono.Security.dll": "a7128a85c5ce748cfcc64be97b7fab4119f4636c917a0303bfa2582f86282ed8",
+          "OverSmithed_Data/Managed/mscorlib.dll": "acbfa8295da5b5e5a2c68c7b2dbc9cd7a5829c0ae031af22be4f6a49fd626f8f",
+          "OverSmithed_Data/Managed/netstandard.dll": "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5",
+          "OverSmithed_Data/Managed/Newtonsoft.Json.dll": "a56146202232958f46bd6a28b5a7da166aea123ee0d646735a46e5c341dfbf1f",
+          "OverSmithed_Data/Managed/OverSmithed.Runtime.dll": "3f49e8d3e15f7f02b1c2474a2137b5d20851926d7bf7778a163df1bf5f4983c2",
+          "OverSmithed_Data/Managed/System.Buffers.dll": "762f8fdbe975e05b76be5fe996c53ce7c75e4a2830f2f50b02a5948ef6ba0aeb",
+          "OverSmithed_Data/Managed/System.Collections.Immutable.dll": "5b1b1c83ba3d135c2fdfe425842fbe9c7432878b7e468623acb554c69b4c130f",
+          "OverSmithed_Data/Managed/System.ComponentModel.Composition.dll": "d949bd6214c26b38a190e66fe976038e3845aea6c6980d3eb58e78b75edf98a5",
+          "OverSmithed_Data/Managed/System.Configuration.dll": "7170a8fa3363a8ebd59e8b9931509f595df009f11e1885707a3c3bc0a3ff5648",
+          "OverSmithed_Data/Managed/System.Core.dll": "15081eac9f71fd7817a7d42a963651c89c666a4c21499f2076fb3ab7aacd9b9a",
+          "OverSmithed_Data/Managed/System.Data.DataSetExtensions.dll": "da75ceebbef879968aaa721090df162e7a6fe1c7ba32f4bb5d05523385c53e8c",
+          "OverSmithed_Data/Managed/System.Data.dll": "557bd378caa400c4de52bd73225a948f1a1e41586c52e307aaa042f77b33d648",
+          "OverSmithed_Data/Managed/System.dll": "0c49d192fc91f2eade9c12c3960d8b90161560507d96ebcc9d878a2390a2cac6",
+          "OverSmithed_Data/Managed/System.Drawing.dll": "1657e6eb247364cd232fc6c80df1ab6804732b6644639f18c80e48af1174fd63",
+          "OverSmithed_Data/Managed/System.EnterpriseServices.dll": "7fcc7078f244ab3a5e8549a8acd2905b71aa8a31dda917ab60817c5b13924d64",
+          "OverSmithed_Data/Managed/System.IO.Compression.dll": "35242ddc40f673d10767e3ab3381718864170cffbc710501374e911df700fda0",
+          "OverSmithed_Data/Managed/System.IO.Compression.FileSystem.dll": "e7f2784c57088326f8de52a79426102a2250c2f31922030e9fed0cb64740e242",
+          "OverSmithed_Data/Managed/System.Memory.dll": "c4f030a2cba7da7cdcf493257c24560e203d355904aee490d645a935842f834a",
+          "OverSmithed_Data/Managed/System.Net.Http.dll": "a6227de2834bc7019a10e69a7ca0bb0908d5092b8bc279ed428b27ecf583a681",
+          "OverSmithed_Data/Managed/System.Numerics.dll": "711616207139cfbf471f4f344a32ade842077314f03c19a0846a98ecace3fc5d",
+          "OverSmithed_Data/Managed/System.Reflection.Metadata.dll": "afcfd6c166fe0d59f45cc6363082806f6a7ea8ceed9dc6c75eec9fd79ccb5717",
+          "OverSmithed_Data/Managed/System.Runtime.CompilerServices.Unsafe.dll": "fd67abc4c4af10affbcd42fd68a2a7bc361b26714afe6965d4d0d139459d8297",
+          "OverSmithed_Data/Managed/System.Runtime.Serialization.dll": "aa96283b3009b39c4ed8dfcde146b0e0bcafa09f9be24a959d0c16dd6f54ae8a",
+          "OverSmithed_Data/Managed/System.Security.dll": "21c2cc73f1cecc8b5bfc42171a22412dfd8e04ac42978de90c00ecb507583d62",
+          "OverSmithed_Data/Managed/System.ServiceModel.Internals.dll": "c90168f6f28b2355c6c11d38ee39fa18f44ea839c877ccce8934bee50e7fb479",
+          "OverSmithed_Data/Managed/System.Transactions.dll": "e5ff61cc9163810aa4c1fd9a00e929070e6733eca6d6669b7ece5169ec3739ef",
+          "OverSmithed_Data/Managed/System.Xml.dll": "ee620f038a3a2589a118f0e7a030fe398b082015fbf83ac1474fb55b521d0bd7",
+          "OverSmithed_Data/Managed/System.Xml.Linq.dll": "638f8c5f44aab1fd5755fdf2873683f3ca0f0fb0a3aaecfdbf1d2c2280c5983e",
+          "OverSmithed_Data/Managed/unity-websocket-sharp.dll": "136bfed3557b7f8084fd18f3b8cd8bb197d8b0399da9c406a4f8a0c64b8dca04",
+          "OverSmithed_Data/Managed/Unity.AI.MCP.Runtime.dll": "a146925cfdf5b7b53da6aa7523e78121bb7ca4709750d0da7bf10aad8871e33f",
+          "OverSmithed_Data/Managed/Unity.AI.Tracing.dll": "b97b2b5407649464463d6fc0b54f42ad486db672c681b115f920a7d52969b2c6",
+          "OverSmithed_Data/Managed/Unity.AppUI.TextMateLib.dll": "990bfdeaeded1309c4218bde4b523b746a8ea6d5887cbf5b7df75824ad0dc1ae",
+          "OverSmithed_Data/Managed/Unity.Burst.dll": "ae7c268f178e6a85d131ed961377e9fb881eed7eab9950c5b0bcee4adc54b9bf",
+          "OverSmithed_Data/Managed/Unity.Collections.dll": "ba0d01be6a21fa240a2a0c7a861f62b978158d5fe557d2e5ad5d421e3418537c",
+          "OverSmithed_Data/Managed/Unity.Collections.LowLevel.ILSupport.dll": "ff50383f807f9692e4913b97e47d86fefcb8faa33d6d48cd3e3fd6fc7ffb448d",
+          "OverSmithed_Data/Managed/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll": "56ee13660326c45665fdea2bd0b455605fde0e7717b6b5e5ab4d0b7a9db1200e",
+          "OverSmithed_Data/Managed/Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll": "f4e476bc3b64ed7226937adf4b861c3627846988e12eebee43f88aaa82d3f364",
+          "OverSmithed_Data/Managed/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll": "25b68eca0f1b692bacefc8be91f4e910089dc48112c63463fe2612a3c19d48bc",
+          "OverSmithed_Data/Managed/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll": "6805bae84424a2db47382f53cf015678f562de653d66338b255f10abe5d4af56",
+          "OverSmithed_Data/Managed/Unity.InferenceEngine.dll": "2281162c1ad4e6c2142cd0cfbaef185baf2c3382250bb84673f3c6b52755e1ac",
+          "OverSmithed_Data/Managed/Unity.InferenceEngine.Tokenization.dll": "06eb52def04eb199885f99b07577fd51023cfcfd42f4ee68287da57cd0997bae",
+          "OverSmithed_Data/Managed/Unity.InputSystem.dll": "e1c230c094727ee6be1232183e79b6e4a8eace13de0925084c0cf6a7115fa5ab",
+          "OverSmithed_Data/Managed/Unity.InputSystem.ForUI.dll": "b85a5cb675cbc23f4992c84f3aeb927342aedd1903523b542569462ad822be41",
+          "OverSmithed_Data/Managed/Unity.InternalAPIEngineBridge.004.dll": "11f505c4e2cb6ff3e7c717f1502fb86233baa5da374efceb3cf759d6b7865357",
+          "OverSmithed_Data/Managed/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll": "228576645aec52bbbaebd21c35287dd8af9a6a2f4faa9291e61b0d39fb4d2bdb",
+          "OverSmithed_Data/Managed/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll": "a0b87dea9992afba9ed7e9e43832e366572aea2162d00aaf9dc953ff8366c1f9",
+          "OverSmithed_Data/Managed/Unity.Mathematics.dll": "e082be8b92d10657abe887cb746e135cdb88d2e4e56307526b5ea6bc6b72ed05",
+          "OverSmithed_Data/Managed/Unity.Netcode.Runtime.dll": "5583c8944c3cdead50b6613c49824c5936d627b14a77f66906dde96a1375566c",
+          "OverSmithed_Data/Managed/Unity.Networking.Transport.dll": "1c26f96012e36519c41366841697738b6a5e1eaf9f800fad22b2baf8ed98abcf",
+          "OverSmithed_Data/Managed/Unity.Networking.Transport.NetcodeInterop.dll": "4beeb25d75b6f23f5b678eed6a64d3e3710f0242693ff63d538c52c70634f187",
+          "OverSmithed_Data/Managed/Unity.PathTracing.Runtime.dll": "2b767220fc88dea0fca8047ac46880a33f2b09f43e60e5bc1e00702e09381dfa",
+          "OverSmithed_Data/Managed/Unity.Pipeline.Attributes.dll": "ef7638790045a32b9e514aaae624fbc035c79687ab9c1853fb46dff92a699ef9",
+          "OverSmithed_Data/Managed/Unity.Profiling.Core.dll": "52957be5bbb10e3a54e1830a9e37f6866ccbd47d2d8e43e60d13526e6d1d9f94",
+          "OverSmithed_Data/Managed/Unity.RenderPipeline.Universal.ShaderLibrary.dll": "c2dde6ce6c6d372700ab52c7db117fdf8f727d897511efc29468e859017567c2",
+          "OverSmithed_Data/Managed/Unity.RenderPipelines.Core.Runtime.dll": "877717083d96c70b39b3a9f0da402e72bc1764bfc8faf39ef29883c7f1dfdb80",
+          "OverSmithed_Data/Managed/Unity.RenderPipelines.Core.Runtime.Shared.dll": "c814f9ab6bbe84e1af2edb13dd87141888574a6563ef24f2fd356ba43c6209e7",
+          "OverSmithed_Data/Managed/Unity.RenderPipelines.Core.ShaderLibrary.dll": "1e43b4b7dd8eb4f91859de7ff58693d17a19941e64861388a8cf0a55d3469811",
+          "OverSmithed_Data/Managed/Unity.RenderPipelines.GPUDriven.Runtime.dll": "3cbcd80ab0572559b9be44770a882a312311c5d831531d0c335c973b9796b983",
+          "OverSmithed_Data/Managed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll": "c14e1226376ba2051dc6935ec494d0f41e6714abafd2c1fae4c60b102a4a9fab",
+          "OverSmithed_Data/Managed/Unity.RenderPipelines.Universal.2D.Runtime.dll": "7e5173ff7914ba730d56c2255724246aeeb5f2f70e38d04113f506fd10ac842c",
+          "OverSmithed_Data/Managed/Unity.RenderPipelines.Universal.Config.Runtime.dll": "9b1f357f5407caef49c123c22f12f5e4176420e7c939e17c6d7d7ca640ef2dd9",
+          "OverSmithed_Data/Managed/Unity.RenderPipelines.Universal.Runtime.dll": "8a661b8ced654d4bf3bb5b75b2a3d59e4e6183329167e8726b7f72e65d51325d",
+          "OverSmithed_Data/Managed/Unity.RenderPipelines.Universal.Shaders.dll": "2a58051a7b7948a7a661e008aa0e83fd3b55de06b3985575ef6131f0353e3c93",
+          "OverSmithed_Data/Managed/Unity.Scripting.dll": "89397042e07d4c83638e21f1e0599c86400b3b04d369fe2144a026875056fdf2",
+          "OverSmithed_Data/Managed/Unity.Services.Authentication.dll": "9846e0cd3301c6f7dc4c274f3ec0f72c8351520b5331346799592fb508811e59",
+          "OverSmithed_Data/Managed/Unity.Services.Authentication.PlayerAccounts.dll": "f104f9a98df3e3e548193edb38dd4f380536be21b2532c949db9a53cb8a2adfa",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Analytics.dll": "6d5d16e7365330139feccee4a9ecece5a87dbe237bfabfa8a4fba7e5e113e68b",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Components.dll": "82a024b4f18809a7e62b7f7f2cf6f0f458ea2ab6556a17e4b714e2b9b43ad282",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Configuration.dll": "40b40e8f39af752805e552e01afed736737cd7d62eb22bf8e8f8d4a1588996ee",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Device.dll": "ac9c967d6dc949ea68b3bb82561be91799d74f5f484afcbfb81a61d2196622b2",
+          "OverSmithed_Data/Managed/Unity.Services.Core.dll": "21beb3a7bd1f97ab06d45765c4c3348e2f3156049de0dd79304711c98f140fa9",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Environments.dll": "fc6bf0a3127297d7c60755143d92715a5d88cef0bb897ed9dbb4bf108918177d",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Environments.Internal.dll": "a52eada8a37c453c71136dfabe7dd8743c27e999061799bd7c9f44c60efc4098",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Internal.dll": "ebf4541373c894c8d38b23dfbf83e1295ad55f874405270460a7ca3955495171",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Networking.dll": "0ee22af46214c05beef26688dc7c6f3a856dbdf44ddfd528ec4258a3c92af848",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Registration.dll": "3227a3e2ae1e26308387fd7e7456d42aedd74b5e1df7166d1440ae0b461bfdd1",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Scheduler.dll": "8fd1f252950a616711b2a87064b1aa09a3d9c4df7798491f3b2cbcc2fb0fb3c6",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Telemetry.dll": "a96d24431032ca4d619e3badcdd60b8da33a1639d19362b2a85df364538ace47",
+          "OverSmithed_Data/Managed/Unity.Services.Core.Threading.dll": "850bed71cc10d9a42516f05ba1e1b691081f618e1e0985a9a124f18d707a7adf",
+          "OverSmithed_Data/Managed/Unity.Services.Multiplayer.dll": "ca78f22de83e12d623e3eb7fb73b314ab058873abe6f2275d555eae8d2dbcc0d",
+          "OverSmithed_Data/Managed/Unity.Services.QoS.dll": "9437babe5f5357b4fdf9a3c901baf270a61374d81657d4805a3f886e6b6d1dee",
+          "OverSmithed_Data/Managed/Unity.Services.Wire.Internal.dll": "3179063ce58d3e07d2d68d1304d78f2b19efade36ffda9e2ec0cdc309403cbb2",
+          "OverSmithed_Data/Managed/Unity.SurfaceCache.Runtime.dll": "1a3b2633718603769984e89a54f210a6796f57c3926d11f222f2e953d7c7e422",
+          "OverSmithed_Data/Managed/Unity.TextMeshPro.dll": "c062851635a2a3d6796618e0382196f9738f179c3a1865171bc551136404c700",
+          "OverSmithed_Data/Managed/Unity.UnifiedRayTracing.Runtime.dll": "1ef6b209816e3dfdeebe4b177a9a3452b25dae88eeb7d6fe637f94c10165dad7",
+          "OverSmithed_Data/Managed/UnityEngine.AccessibilityModule.dll": "33063ec44090fc4c4c94b135f7be9bf95f622891fa9c1b4f412c37df0694b19b",
+          "OverSmithed_Data/Managed/UnityEngine.AdaptivePerformanceModule.dll": "966c9e11a746eb780400d75fef93ccfe1435feea980275271ca19fd5b8c49d3b",
+          "OverSmithed_Data/Managed/UnityEngine.AIModule.dll": "fabb30ee8f502a6603ce62df68fbdecec7044bfca5db48312e371cc44e40ecdd",
+          "OverSmithed_Data/Managed/UnityEngine.AMDModule.dll": "171d0fd851e6718e32e6dc68bb53989191e44cc8fd88e57fc44dfc0747f5ef64",
+          "OverSmithed_Data/Managed/UnityEngine.AndroidJNIModule.dll": "b258c696d358fd16968e5d7a742fbbcaeb975502df92b35f81a7e7146e5f0a08",
+          "OverSmithed_Data/Managed/UnityEngine.AnimationModule.dll": "db4770a1e500cbafdf57686c836a104db5608d9c751e70980181d28e8ddbfffd",
+          "OverSmithed_Data/Managed/UnityEngine.ARModule.dll": "ba76de1ec8b3629a6c82ec2c1ddaec546d67ca8e0a69c442062361c93b3ca11d",
+          "OverSmithed_Data/Managed/UnityEngine.AssetBundleModule.dll": "381e0a2154bc8f2120bd69b537e86921c34938e312cd6b58b0e70b1f6062a9a2",
+          "OverSmithed_Data/Managed/UnityEngine.AudioModule.dll": "92acb5e0cd37470726e8948a359692639586e03bd8e0eb38befb178921d13cae",
+          "OverSmithed_Data/Managed/UnityEngine.BurstModule.dll": "8b0b3dae477bccd371c435d28dba7761721c8757a23c832e8b8ca1367207b75f",
+          "OverSmithed_Data/Managed/UnityEngine.ClothModule.dll": "6099ed21db2d24214852316423eaefbc173566e8b8896a66d86c75e5422f8657",
+          "OverSmithed_Data/Managed/UnityEngine.ClusterInputModule.dll": "150cbf40e9a1c98eed20e9ac653609fbb8100767305f0d72060c7395318a0daa",
+          "OverSmithed_Data/Managed/UnityEngine.ClusterRendererModule.dll": "67113901013a72ac95037c0db54e1fb0625e930aa30df732abc400f2fee8f47e",
+          "OverSmithed_Data/Managed/UnityEngine.ContentLoadModule.dll": "7fed3ba1973b6715ddd4c7ecb0003d82b24c4e277af6dc35ef45d9084eac78c1",
+          "OverSmithed_Data/Managed/UnityEngine.CoreModule.dll": "475d30f7881b7d8fb64af3c01a4130a227136d6d3269046995b60097ca76b210",
+          "OverSmithed_Data/Managed/UnityEngine.CrashReportingModule.dll": "1c1a5317db30d04ea5b6e3cf28fc0799891652f814c25f2bb2d8c3d264450f0d",
+          "OverSmithed_Data/Managed/UnityEngine.DirectorModule.dll": "9ac651d2681725f1743bfa966172208734fd428cd8ae88781109888a2fefe6ca",
+          "OverSmithed_Data/Managed/UnityEngine.dll": "f3f0959a3da9732807fb8b86b8a40dd8a090f99ff78f702b67d3ad8ba1bdb741",
+          "OverSmithed_Data/Managed/UnityEngine.DSPGraphModule.dll": "09cb9311fda0cdcc7e4f2c9bf3281fd3cd44756b9e5bebc3cbf7eba120f11acd",
+          "OverSmithed_Data/Managed/UnityEngine.GameCenterModule.dll": "6509c8006bc46be53286d33a601d33ee24d2bd9ac90e738122f54cc81965b3ca",
+          "OverSmithed_Data/Managed/UnityEngine.GIModule.dll": "33c7cb8e79aa9f4e86ba1a2fe0a82d2015760ed0e42247be5a80970813b8fba6",
+          "OverSmithed_Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll": "d2c82e0661966d2b781f9e769822186962a0a6a1c2faf7b40e034b662d20b6a2",
+          "OverSmithed_Data/Managed/UnityEngine.GridModule.dll": "83663ec5dc07699257cea98ee9e83c51345bdba0e49107fd97f535de0f8d684b",
+          "OverSmithed_Data/Managed/UnityEngine.HierarchyCoreModule.dll": "5161bdf99e968db7dcd0f72a61ea2577b12345685688db101ad828c34c0cecbe",
+          "OverSmithed_Data/Managed/UnityEngine.HierarchyModule.dll": "99fc2bad895cb4a13190461d61069741497955a3fad19303c5d3727b089d5869",
+          "OverSmithed_Data/Managed/UnityEngine.HotReloadModule.dll": "ea39c0c91edc9cd831397e6ea6f07c5e6da3690554fb5f5076f9dd0511dbb413",
+          "OverSmithed_Data/Managed/UnityEngine.IdentifiersModule.dll": "c66659360d1534f0fe3510f85be8b451af90175920ef0962f0de0434b19a60c9",
+          "OverSmithed_Data/Managed/UnityEngine.ImageConversionModule.dll": "7ad3b08d5d0345f0d00af98b34ec99c3fac1efd9e13696c61327f2eda6e798dc",
+          "OverSmithed_Data/Managed/UnityEngine.IMGUIModule.dll": "52fc035a43c31861193be7eb5b82fbcfb1e0ee3ee461dd3ef63fdec96e765177",
+          "OverSmithed_Data/Managed/UnityEngine.InputForUIModule.dll": "8631e7f6081d2f0c684a7e0a19f2055657d2083975cdde7a55aeb9e6b09da97a",
+          "OverSmithed_Data/Managed/UnityEngine.InputLegacyModule.dll": "8610ee7399befc5012073c28f9de40d6357a2172fccf0c3ef4bb25b9ad7ea282",
+          "OverSmithed_Data/Managed/UnityEngine.InputModule.dll": "178f55a73e392c670a6fae89bb919b3b926f762d0c8003fb027f4773eef7d5c7",
+          "OverSmithed_Data/Managed/UnityEngine.InsightsModule.dll": "c130b90591367b252bdf2ef66fbb1e4821d8c9bd779f4ae7e80eb5ac97637951",
+          "OverSmithed_Data/Managed/UnityEngine.JSONSerializeModule.dll": "26d2f75df8e556fc871cf15d62a372c848583079c098c7adab85888c4885411f",
+          "OverSmithed_Data/Managed/UnityEngine.LocalizationModule.dll": "77db06b780b1516a250706ac14bd1b9dfa5bc4ec4e89c4b2423032afe2041449",
+          "OverSmithed_Data/Managed/UnityEngine.ManagedKernelModule.dll": "d5c51bbfd838aad8ebfd627c6af4cb911ccc474254976743c98d899d1cb217d1",
+          "OverSmithed_Data/Managed/UnityEngine.MarshallingModule.dll": "af0f51a2de61f3180078c21b62505012887da47f0ea62b106f559b0db0feeb21",
+          "OverSmithed_Data/Managed/UnityEngine.MathematicsModule.dll": "70583c367b4ea50cd45ac363129c14c4959da7cd8b85b952172adf54bc1895f9",
+          "OverSmithed_Data/Managed/UnityEngine.MultiplayerModule.dll": "75638c7292665d6ffe08e9b6fedad5caa2e4c965d49a23fbb8718e51b2b70a48",
+          "OverSmithed_Data/Managed/UnityEngine.NVIDIAModule.dll": "6376382d84463819f773fb056637d4109eb638e4cfae7b17a6f88b552d35c1d3",
+          "OverSmithed_Data/Managed/UnityEngine.ParticleSystemModule.dll": "ffc494f43de192b4b383a2f7a7a9cb58a9737645dd1218652f6c474be3611971",
+          "OverSmithed_Data/Managed/UnityEngine.PerformanceReportingModule.dll": "c7f6dc8e2ca441744d0353042f52d80592917eaf4150a32a2b44eb8bca10720e",
+          "OverSmithed_Data/Managed/UnityEngine.Physics2DModule.dll": "b1fa470f5880dc3c0fd6863868721c27a4d075dde27d40297a8825a773e5102b",
+          "OverSmithed_Data/Managed/UnityEngine.PhysicsBackendPhysXModule.dll": "1ad90ed75c29138ff64dc8d05b421935bbf2f738c9514ffcde0665817bad94d8",
+          "OverSmithed_Data/Managed/UnityEngine.PhysicsCore2DModule.dll": "a917efc910e8e9778923c97e893af27b4022f9e0e2a623921c76695b64a340d2",
+          "OverSmithed_Data/Managed/UnityEngine.PhysicsModule.dll": "404e249b07d4e5ecbfb9c6695102930d00ec0f47db7b1c7f5816f72fb87e8b2f",
+          "OverSmithed_Data/Managed/UnityEngine.PropertiesModule.dll": "8d46df97aaed87bd7cbfac9dc2b5ee44b9bc8eb8fa60201f852bb39f3f19bb98",
+          "OverSmithed_Data/Managed/UnityEngine.RenderAs2DModule.dll": "410bbb1d050ffe2832788219f62544a867b71634c328c59b1f3c711a2c0b87fc",
+          "OverSmithed_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll": "55529dd118209b17ac207c3a62a092ff6cfe9f257e8a7f0c515e04cc7842db28",
+          "OverSmithed_Data/Managed/UnityEngine.ScreenCaptureModule.dll": "2e78852e92f3a186f7ee1c48c90a960a01b487abea71e3a28ca33e9ad0225229",
+          "OverSmithed_Data/Managed/UnityEngine.ScriptingModule.dll": "6112f7e4ebfe122a4b4d544ad374d69cc850d15b49f8f0003a4c9c702c6465f9",
+          "OverSmithed_Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll": "0b63b9cd70c28384d2bdbd76b60122e1c4af032c22fa969c39dfc5a97fbc8154",
+          "OverSmithed_Data/Managed/UnityEngine.SpriteMaskModule.dll": "a171f1abd9780af9eaf985a83185d4c1871a6dbe4f89b825b7860554bda74558",
+          "OverSmithed_Data/Managed/UnityEngine.SpriteShapeModule.dll": "4eaee6a54c1c73b488a51144aa7a6e0c707c089b89c501dd474cc5a11cfa7f34",
+          "OverSmithed_Data/Managed/UnityEngine.StreamingModule.dll": "f5a434a32d27e5802e86e26cff9cc8386e8045132a748a09dec009e94bad65f3",
+          "OverSmithed_Data/Managed/UnityEngine.SubstanceModule.dll": "f73d8a7f923368d12514e25ab255cbb7ee89992cb743026f74c961f39096c327",
+          "OverSmithed_Data/Managed/UnityEngine.SubsystemsModule.dll": "130946d50820d9c47e1cbd655bb79e3edd0972f1c39403675b5715b8c62f11d8",
+          "OverSmithed_Data/Managed/UnityEngine.TerrainModule.dll": "7ec5ce8db7663a83f5ec6ff52617d6001f550b60602929518984be0a0c006704",
+          "OverSmithed_Data/Managed/UnityEngine.TerrainPhysicsModule.dll": "7bdd1fec1f63fde8292a88f9141f37da6782e1cc9430c7c4bd5d8e0ba223245d",
+          "OverSmithed_Data/Managed/UnityEngine.TetgenModule.dll": "3d0d3913d714f3e75802d87f38d5a45192c6a6a3e3ef6f059d4625a72952d5bd",
+          "OverSmithed_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll": "d704bf3e849514616b17223d061c85f206503bda8f056e902f77d56f6fd3982d",
+          "OverSmithed_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll": "7b0a4af8a8d298e7a64cd95e331aa80f229805f0904036ab1bf825d1ecadb9db",
+          "OverSmithed_Data/Managed/UnityEngine.TextRenderingModule.dll": "26f93517d54977da41a7df56dd495cab5ff4da30b72a3fe55ac90fa90ee5ee93",
+          "OverSmithed_Data/Managed/UnityEngine.TilemapModule.dll": "bcf804af5db885b9c7a6d8d054b1d5fa8b0a68c823118658b4874725d57af02e",
+          "OverSmithed_Data/Managed/UnityEngine.TimelineFoundationModule.dll": "1fcee8f6c4bcf72936a3c2c0b0cc6f784ce8b27a99d642aec6f545500b883f6c",
+          "OverSmithed_Data/Managed/UnityEngine.TLSModule.dll": "2f203d3af1fb2a8ffa44120681676f417c6fb0d2630263bf9fea672a7683e164",
+          "OverSmithed_Data/Managed/UnityEngine.U2DRuntimeModule.dll": "22e3e34af975fbff2b767d079e7f716aaaeb070be980fb9ae180edabc4d05c08",
+          "OverSmithed_Data/Managed/UnityEngine.UI.dll": "1c905ce93d56248ed5990b9b69fd9e9d2a9fa2a0319b9ec6246742cb3d941da7",
+          "OverSmithed_Data/Managed/UnityEngine.UIElementsModule.dll": "a53892f6cfc5a3e5054c4f976c5c6c7a0824f8db0f74275c3eb68ba0f7c9a653",
+          "OverSmithed_Data/Managed/UnityEngine.UIModule.dll": "59732ba394af24cb3fa7e1b348141692f3438cabdfc8a9752c522c9494998839",
+          "OverSmithed_Data/Managed/UnityEngine.UmbraModule.dll": "7241f761700a2768b1c66ac9c59584059abae57ba60df39685008bafc2a9b0a1",
+          "OverSmithed_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll": "314f01de3b5984bfea013faf0c24bd9390bd05d4fbd28555b1c3345cdfed4b03",
+          "OverSmithed_Data/Managed/UnityEngine.UnityAnalyticsModule.dll": "c3e887253bfb22153807d45a7e5da330f6f86504c6dff4907d4f5a787b07246f",
+          "OverSmithed_Data/Managed/UnityEngine.UnityConnectModule.dll": "909cc553f2c74820a8ce4cd0865927cbe85b563f4f37d451be8bbd2ce39465c9",
+          "OverSmithed_Data/Managed/UnityEngine.UnityConsentModule.dll": "8602ec6d96f1645990e6b22901dc6c57c67366f7f44de39a7026e940c2eeaaf7",
+          "OverSmithed_Data/Managed/UnityEngine.UnityCurlModule.dll": "63ff6ae9a4755d3923f01c136d4ec8b00db402d5eaddab41fe1e16ffa62757f7",
+          "OverSmithed_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll": "b089503bb19a4d0a6192fdf05f887d19e58b6a5ef05fd4db9ce0fc082988fc02",
+          "OverSmithed_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll": "346407ee4cb13f3fe9a914ad3a1d67012df7b0df1c393c7fde2f1c283c6273fb",
+          "OverSmithed_Data/Managed/UnityEngine.UnityWebRequestModule.dll": "c59d256be067e490165c6d915ac0ad7fabb4293e5d947e4fae01d71c78042244",
+          "OverSmithed_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll": "6fec381bc549b83f58fc4aacdb764cbd5f76947a113dafeafca62b148cbdba5b",
+          "OverSmithed_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll": "675ca4848f60ed2118a8d7da6a5646013dbff592c9d75c1458a3b428c5668c2f",
+          "OverSmithed_Data/Managed/UnityEngine.VectorGraphicsModule.dll": "41efb72b8a866ac23c452c3121b30ab5217ac60e8730640fff378d07021ef378",
+          "OverSmithed_Data/Managed/UnityEngine.VehiclesModule.dll": "51a346760e2f57efffea2adf354f34a1bd5ce54ce4687bd22f0bf99a973c1a6d",
+          "OverSmithed_Data/Managed/UnityEngine.VFXModule.dll": "e62ecee81bb0f4f6a3450068b186edc4b87a464ff1a3a50bb6106e29d9d20263",
+          "OverSmithed_Data/Managed/UnityEngine.VideoModule.dll": "e921d91d298443b4e5dd0c3ce644bf5fd8da321d2b30a17cdcb37773179a3604",
+          "OverSmithed_Data/Managed/UnityEngine.VirtualTexturingModule.dll": "2146ccd447dbc5d4716176978c75e70f2fca2f3cc09bd2674bdd833914e2771e",
+          "OverSmithed_Data/Managed/UnityEngine.WindModule.dll": "8d5e41c5f079941020873bc657369d150cda046e3b1dc1c21c8baec7d2ca55d7",
+          "OverSmithed_Data/Managed/UnityEngine.XRModule.dll": "20b292daf9e002558350a68692b0de5150db44faac365122d19b8c16655066e1",
+          "OverSmithed_Data/Managed/websocket-sharp.dll": "0113ac17878d4fe992fa487c4fd9a8fa3850d4fa4b64cab45ecf782a3d6fef7a"
+        }
+      }
+    ]
+  },
+  "assemblies": [
+    {
+      "name": "OverSmithed.Runtime",
+      "passes": [
+        "EmbeddedMenuLocale",
+        "PlayerBodySpring",
+        "VitaControlHintCachePass"
+      ]
+    },
+    {
+      "name": "Unity.Collections",
+      "passes": [
+        "MonoStringPinning",
+        "CollectionsDebugLayout"
+      ]
+    },
+    {
+      "name": "Unity.InputSystem",
+      "passes": [
+        "BuiltInInputTypes",
+        "VitaInputLayouts",
+        "VitaInputStateFormats",
+        "InputStateOffsets",
+        "InputPointerIds",
+        "VitaPackedLayouts"
+      ],
+      "forbid": [
+        "UnityEngine.UIElementsModule"
+      ]
+    },
+    {
+      "name": "Unity.Netcode.Runtime",
+      "passes": [
+        "MonoStringPinning",
+        "VitaRelayTransportPass"
+      ]
+    },
+    {
+      "name": "Unity.Networking.Transport",
+      "passes": [
+        "VitaPackedLayouts",
+        "VitaRelayTransportPass"
+      ]
+    },
+    {
+      "name": "Unity.Services.Multiplayer",
+      "passes": ["VitaRelayTransportPass", "VitaSyncContextTaskSchedulerPass"],
+      "dn2cpp_root_methods": false
+    },
+    {
+      "name": "Unity.Services.Core",
+      "passes": ["VitaSyncContextTaskSchedulerPass"],
+      "dn2cpp_root_methods": false
+    },
+    {
+      "name": "Unity.Services.Core.Internal",
+      "passes": ["VitaSyncContextTaskSchedulerPass"],
+      "dn2cpp_root_methods": false
+    },
+    {
+      "name": "Unity.Services.Core.Registration",
+      "dn2cpp_root_methods": false
+    },
+    {
+      "name": "Unity.Services.Core.Configuration",
+      "passes": ["VitaUgsJsonPass"],
+      "dn2cpp_root_methods": false
+    },
+    {
+      "name": "Unity.Services.QoS",
+      "passes": ["VitaSyncContextTaskSchedulerPass"],
+      "dn2cpp_root_methods": false
+    },
+    {
+      "replacement": {
+        "unsafe": true,
+        "new_assembly": true,
+        "sources": [
+          "VitaRelayTransport.cs",
+          "VitaSyncContextTaskScheduler.cs"
+        ],
+        "references": [
+          "mscorlib.dll",
+          "System.dll",
+          "System.Core.dll",
+          "netstandard.dll",
+          "Unity.Networking.Transport.dll",
+          "Unity.Collections.dll",
+          "Unity.Mathematics.dll",
+          "UnityEngine.CoreModule.dll"
+        ]
+      },
+      "name": "OverSmithed.VitaTransport"
+    },
+    {
+      "name": "OverSmithed.VitaInput",
+      "replacement": {
+        "new_assembly": true,
+        "sources": ["VitaControlHintCache.cs"],
+        "references": [
+          "mscorlib.dll",
+          "netstandard.dll",
+          "Unity.InputSystem.dll",
+          "UnityEngine.CoreModule.dll"
+        ]
+      }
+    },
+    {
+      "name": "UnityEngine.CoreModule",
+      "passes": ["VitaKeyboardSupport"],
+      "dn2cpp_root_methods": false
+    },
+    {
+      "name": "Unity.TextMeshPro",
+      "passes": ["VitaTmpKeyboardPolicy"],
+      "dn2cpp_root_methods": false
+    }
+  ],
+  "pass_sources": [
+    "MonoStringPinning.cs",
+    "BuiltInInputTypes.cs",
+    "VitaInputLayouts.cs",
+    "VitaInputStateFormats.cs",
+    "InputStateOffsets.cs",
+    "CollectionsDebugLayout.cs",
+    "InputPointerIds.cs",
+    "VitaPackedLayouts.cs",
+    "EmbeddedMenuLocale.cs",
+    "PlayerBodySpring.cs",
+    "VitaControlHintCachePass.cs",
+    "VitaRelayTransportPass.cs",
+    "VitaUgsJsonPass.cs",
+    "VitaKeyboardPolicy.cs",
+    "VitaSyncContextTaskSchedulerPass.cs"
+  ],
+  "vita": {
+    "title_id": "OSVT30001",
+    "title": "OverSmithed 3D",
+    "data": "ux0:radical-data/oversmithed/Data",
+    "platform": "WindowsPlayer"
+  }
+}

@@ -1,0 +1,7 @@
+OverSmithed.Networking.SessionService::JoinByCodeAsync
+OverSmithed.Networking.SessionService::HostOnlineAsync
+OverSmithed.Networking.ServicesInitializer::EnsureSignedInAsync
+Unity.Services.Core.Registration.CorePackageInitializer::InitializeOnLoad
+Unity.Services.Core.Configuration.ConfigurationResetter::RegisterCallbacks
+UnityEngineInternal.Input.NativeInputSystem::NotifyBeforeUpdate
+UnityEngineInternal.Input.NativeInputSystem::ProcessInputUpdate

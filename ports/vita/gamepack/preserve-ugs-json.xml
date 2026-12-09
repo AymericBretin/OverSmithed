@@ -1,0 +1,7 @@
+<linker>
+  <!-- Json.NET constructs the project configuration through reflection, including boxing the struct. -->
+  <assembly fullname="Unity.Services.Core.Configuration">
+    <type fullname="Unity.Services.Core.Configuration.SerializableProjectConfiguration" preserve="all" />
+    <type fullname="Unity.Services.Core.Configuration.ConfigurationEntry" preserve="all" />
+  </assembly>
+</linker>
